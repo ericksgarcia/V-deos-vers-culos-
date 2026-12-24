@@ -3,3 +3,4 @@ __pycache__/
 .env
 narracao/narracao.wav
 narracao/resposta_gemini.json
+estilos/codigo/build/
