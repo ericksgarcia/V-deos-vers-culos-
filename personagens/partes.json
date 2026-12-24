@@ -1,0 +1,152 @@
+[
+ {
+  "personagem": "carneiro",
+  "parte": "corpo_la",
+  "pontos": 183586,
+  "arquivo": "carneiro/corpo_la.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "rabo",
+  "pontos": 22425,
+  "arquivo": "carneiro/rabo.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "perna_frente_esq",
+  "pontos": 28316,
+  "arquivo": "carneiro/perna_frente_esq.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "perna_frente_dir",
+  "pontos": 28096,
+  "arquivo": "carneiro/perna_frente_dir.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "perna_tras_esq",
+  "pontos": 28194,
+  "arquivo": "carneiro/perna_tras_esq.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "perna_tras_dir",
+  "pontos": 28056,
+  "arquivo": "carneiro/perna_tras_dir.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "cabeca",
+  "pontos": 152184,
+  "arquivo": "carneiro/cabeca.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "orelha_esq",
+  "pontos": 23992,
+  "arquivo": "carneiro/orelha_esq.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "orelha_dir",
+  "pontos": 24233,
+  "arquivo": "carneiro/orelha_dir.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "olhos_cilios",
+  "pontos": 5001,
+  "arquivo": "carneiro/olhos_cilios.ply"
+ },
+ {
+  "personagem": "carneiro",
+  "parte": "topete",
+  "pontos": 8040,
+  "arquivo": "carneiro/topete.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "tunica",
+  "pontos": 141317,
+  "arquivo": "pastor/tunica.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "manto",
+  "pontos": 378494,
+  "arquivo": "pastor/manto.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "cinto",
+  "pontos": 9947,
+  "arquivo": "pastor/cinto.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "manga_direita",
+  "pontos": 17613,
+  "arquivo": "pastor/manga_direita.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "manga_esquerda",
+  "pontos": 10346,
+  "arquivo": "pastor/manga_esquerda.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "veu",
+  "pontos": 89275,
+  "arquivo": "pastor/veu.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "pes_sandalias",
+  "pontos": 6063,
+  "arquivo": "pastor/pes_sandalias.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "cajado",
+  "pontos": 10566,
+  "arquivo": "pastor/cajado.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "mao_direita",
+  "pontos": 4983,
+  "arquivo": "pastor/mao_direita.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "mao_esquerda",
+  "pontos": 3592,
+  "arquivo": "pastor/mao_esquerda.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "rosto",
+  "pontos": 9792,
+  "arquivo": "pastor/rosto.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "barba",
+  "pontos": 19532,
+  "arquivo": "pastor/barba.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "cabelo",
+  "pontos": 32401,
+  "arquivo": "pastor/cabelo.ply"
+ },
+ {
+  "personagem": "pastor",
+  "parte": "cordao",
+  "pontos": 4303,
+  "arquivo": "pastor/cordao.ply"
+ }
+]
