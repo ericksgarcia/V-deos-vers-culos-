@@ -14,6 +14,10 @@ Uma base articulada única. Cada personagem é só uma ficha: cores, cabelo (`lo
 | `cena_demo.py` | Cena de teste: campo de trigo à noite |
 | `testa_base.py` | Confere quadro a quadro: cotovelo, punho, alcance da mão, saltos, pés e manto |
 | `testa_desenho.py` | Desenha todos os movimentos em vários ângulos e acusa falhas |
+| `personagens.py` | O elenco: 76 fichas (`ELENCO`), por grupo (`GRUPOS`) |
+| `acessorios.py` | Coroas, turbantes, elmos, asas, auréola, armaduras, estampas e objetos |
+| `elenco.py`, `elenco_acao.py` | Folhas do elenco parado e em movimento |
+| `testa_elenco.py` | Todo o elenco em 12 ângulos e a simetria do rosto de frente |
 | `demo.py` | Vídeo que mostra desenho, ossos e malha lado a lado |
 | `folha.py` | Imagem com uma pose de cada movimento |
 
@@ -55,11 +59,33 @@ python testa_base.py 0 5
 python testa_desenho.py 0 6
 ```
 
+```bash
+python testa_elenco.py 0 4
+```
+
 O primeiro número é a parte (a partir de 0) e o segundo é o total de partes.
+
+## Usar o elenco
+
+```python
+from elenco import *
+desenhar(canvas, Q[0], ELENCO["Moisés"])
+desenhar(canvas, segura("Moisés"), ELENCO["Moisés"])   # com o objeto dele na mão
+```
+
+O controle `asa` abre as asas dos anjos: 0 recolhida, 1 aberta.
 
 ## Novo personagem
 
-Copie uma ficha de `cabeca.py` e mude as cores, `cabelo` e `barba` (0 a 1).
+Acrescente uma linha em `personagens.py`. Opções da ficha:
+
+- `cabelo`: `longo`, `curto`, `calvo`, `veu`, `lenco`; `estilo`: `cacho` ou `liso`
+- `barba` (0 a 1.4), `idade` (0 a 1), `jovem`, `fem`, `olho`, `labio`, `sobr`
+- `chapeu`: `coroa`, `tiara`, `turbante`, `mitra`, `elmo`, `louro`, `faixa`, `cordao`, `nemes`, `espinhos`
+- `manto_t`: `faixa`, `capa`, `nenhum`
+- `armadura`: `escamas`, `faixas`, `couro`; `peitoral`
+- `textura`: `pelo`, `folhas`, `remendo`; `listras`, `faixas`
+- `asas` (cor), `aureola`, `escala` (largura, altura)
 
 ## Novo movimento
 

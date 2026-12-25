@@ -46,6 +46,11 @@ class Pena:
         s.c.drawPath(k,pt)
         if w:s.risco(p,w,contorno,fecha=True,suave=False,trem=trem)
         return k
+    def dobra(s,E,w=2.2,esc=(60,30,30),lu=(255,240,210),off=4.,a=120,ponta=(.15,.45)):
+        """prega de tecido: faixa de sombra de um lado, luz do outro e o traco no meio"""
+        q=curva(s.W(E),n=8);d=np.gradient(q,axis=0);N=np.c_[-d[:,1],d[:,0]]/(np.linalg.norm(d,axis=1)[:,None]+1e-6)
+        if not s.malha:s.risco(q+N*off,w*3.6,esc,a,(.35,.4),suave=False);s.risco(q-N*off*.8,w*1.7,lu,a*.55,(.4,.5),suave=False)
+        s.risco(q,w,ponta=ponta,suave=False)
     def dentro(s,k):s.c.save();s.c.clipPath(k,skia.ClipOp.kIntersect,True)
     def fora(s):s.c.restore()
     def hachura(s,A,B,n,dx,dy,w=1.1,a=150,c=TINTA,curv=0.):

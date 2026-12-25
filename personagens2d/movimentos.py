@@ -144,7 +144,7 @@ def vira_cabeca(Q,fps):
     """escolhe o desenho da cabeca (3/4 ou perfil) com folga, para nunca tremer entre os dois, e pisca na troca, como na animacao classica"""
     e=None;T=[]
     for i,q in enumerate(Q):
-        x=lados(q['volta'])[0]+q['giro']*20;n=x>64 if e is None else (x>58 if e else x>67);T+=[i] if e is not None and n!=e else [];e=n;q['perfil']=float(n)
+        x=lados(q['volta'])[0]+q['giro']*20;n=x>57 if e is None else (x>51 if e else x>60);T+=[i] if e is not None and n!=e else [];e=n;q['perfil']=float(n)
     for i in T:
         m=int(.13*fps)
         for j in range(max(0,i-m),min(len(Q),i+m+1)):Q[j]['piscar']=max(Q[j]['piscar'],min(1.,1.25*(1-abs(j-i+.5)/m)))
