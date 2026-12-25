@@ -37,7 +37,7 @@ def esqueleto(q):
         return np.array(o)
     J['T']=T;J['peito'],J['pescoco']=T([(0,60),(0,0)]);J['ang']=g+cv;J['cabeca']=J['pescoco']+np.array([q['cab_x'],q['cab_y']]);oy=q['ombros']*-12
     for l,ox,hy in(('f',-44,34),('t',44,27)):
-        J['ombro_'+l]=T([(ox,hy+oy)])[0];m_=T([q['mao_'+l]])[0];o_=m_-J['ombro_'+l];m_=m_+np.array([50*math.exp(-(o_[0]**2+o_[1]**2)/54**2),36*math.exp(-(o_[0]**2+o_[1]**2)/54**2)]);J['cotovelo_'+l],J['pulso_'+l]=ik(J['ombro_'+l],m_,CX['braco'],CX['ante'],q['cot_'+l])
+        J['ombro_'+l]=T([(ox,hy+oy)])[0];m_=T([q['mao_'+l]])[0];o_=m_-J['ombro_'+l];m_=m_+np.array([25*math.exp(-(o_[0]**2+o_[1]**2)/32**2),17*math.exp(-(o_[0]**2+o_[1]**2)/32**2)]);J['cotovelo_'+l],J['pulso_'+l]=ik(J['ombro_'+l],m_,CX['braco'],CX['ante'],q['cot_'+l])
         s=-14 if l=='f' else 14;J['coxa_'+l]=H+rot([(s,6)],g*.3)[0];p=q['pe_'+l];an=np.array([p[0],p[1]])+rot([(0,-16)],p[2])[0];J['joelho_'+l],J['tornozelo_'+l]=ik(J['coxa_'+l],an,CX['coxa'],CX['canela'],q['joe_'+l],1.12);J['ponta_'+l]=J['tornozelo_'+l]+rot([(34,14)],p[2])[0]
     return J
 def cap(a,b,ra,rb):return MultiPoint([a,b]).convex_hull if False else unary_union([Point(*a).buffer(ra,8),Point(*b).buffer(rb,8)]).convex_hull
@@ -112,7 +112,7 @@ def desenhar(c,q,F,semente=0,ossos=False,malha=False):
         if q['obj_'+l]>.5:M=J['pulso_'+l]+rot([(9,4)],q['ang_'+l]+J['ang'])[0];objeto(p,int(q['obj_'+l]),M,q,l,J)
     def braco(l):
         O,Co,M=J['ombro_'+l],J['cotovelo_'+l],J['pulso_'+l];colo=int(q['obj_'+l])==9;_=None if colo else obj(l);mao(p,M[0],M[1],F,q['ang_'+l]+J['ang'],q['dedos_'+l],1.,1 if l=='f' else 1);manga(p,O,Co,M,F['tunica'] if l=='t' else mix(F['tunica'],F['tun_s'],.12),F['tun_s'],28,32,q['vento']);_=obj(l) if colo else None
-        if l=='t' and q['cam_t']>.5:
+        if l=='t' and q['cam_t']>.5 and not alto(l):
             w0=T([(38,34)])[0];c.drawCircle(float(w0[0]),float(w0[1]),14,skia.Paint(AntiAlias=True,Color=cor(mix(F['tunica'],F['tun_s'],.05)),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,2.5)))
     def cabelo_atras():
         c.save();c.translate(*map(float,J['cabeca']));c.rotate(float(q['cab']+J['ang']*.35));c.translate(-q['giro']*34,0);p.re(1);cabelo_tras(p,F,q['cabelo'],q['t']*2.2);c.restore()
