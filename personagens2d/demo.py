@@ -18,7 +18,7 @@ for i in range(k,len(Q),n):
     for x,y,e_,m in((540,1200,1.72,0),(275,1738,.80,1),(805,1738,.80,2)):
         c.save();c.translate(x+e_*(-math.sin(math.radians(q['rot']))*245-q['x']*min(1,abs(q['rot'])/86)),y);c.scale(e_,e_);u=max(.15,1+q['y']/320)
         if abs(q['rot'])<40:c.drawOval(skia.Rect.MakeLTRB(-84*u+q['x'],-10,90*u+q['x'],17),skia.Paint(AntiAlias=True,Color=cor((30,16,12),130*u),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,5)))
-        if m==1:c.save();c.translate(q['x'],q['y']);c.scale(float(q['lado']),1);c.rotate(q['rot']);desenha_ossos(c,None,q);c.restore()
+        if m==1:c.save();c.translate(q['x'],q['y']);c.scale(float(q['lado'])*lados(q['volta'])[1],1);c.rotate(q['rot']);desenha_ossos(c,None,q);c.restore()
         else:desenhar(c,q,pr,1,malha=m==2)
         c.restore()
     f=F(66);t=N[i];w=f.measureText(t);c.drawString(t,540-w/2,150,f,skia.Paint(AntiAlias=True,Color=cor((250,228,190))));f=F(34)

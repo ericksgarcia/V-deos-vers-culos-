@@ -9,7 +9,7 @@ Vídeos verticais (1080×1920) para TikTok, com personagens 3D, texto palavra po
 | `videos/` | Vídeos prontos. `salmo-23-4-tiktok.mp4` tem 17 s |
 | `personagens/` | Carneiro e pastor em 3D, separados por partes do corpo (`.ply`), e `ficha.png` com os closes |
 | `codigo/` | Código dos personagens, da cena, dos textos e da trilha |
-| `personagens2d/` | Personagens em desenho 2D: base articulada, biblioteca de movimentos e física. Veja o `LEIA-ME.md` da pasta |
+| `personagens2d/` | Personagens em nanquim 2.5D: base articulada que gira 360°, cena com câmera e luz, biblioteca de movimentos e física. Veja o `LEIA-ME.md` da pasta |
 | `narracao/` | Programa que gera a narração com o Gemini em uma única chamada |
 | `PADRAO-DE-QUALIDADE.txt` | Nível mínimo para os próximos personagens e cenários |
 
