@@ -11,7 +11,15 @@ def curva(P,fecha=False,n=10):
     for i in range(1,len(Q)-2):
         a,b,c,d=Q[i-1],Q[i],Q[i+1],Q[i+2];o.append(.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t**2+(-a+3*b-3*c+d)*t**3))
     o=np.vstack(o);return o if fecha else np.vstack([o,Q[-2]])
+MOLDE=[None]# deformacao suave aplicada a tudo que a cabeca desenha: da a cada pessoa o seu formato de rosto
+def ponto(x,y):
+    if MOLDE[0] is None:return float(x),float(y)
+    a=MOLDE[0](np.array([[x,y]],float))[0];return float(a[0]),float(a[1])
+class sem_molde:
+    def __enter__(s):s.v=MOLDE[0];MOLDE[0]=None
+    def __exit__(s,*a):MOLDE[0]=s.v
 def caminho(p,fecha=True):
+    if MOLDE[0] is not None:p=MOLDE[0](np.asarray(p,float))
     k=skia.Path();k.moveTo(*map(float,p[0]));[k.lineTo(float(a),float(b)) for a,b in p[1:]]
     if fecha:k.close()
     return k
@@ -58,7 +66,7 @@ class Pena:
             t=(i+.5+s.r.normal(0,.18))/n;x=A[0]+(B[0]-A[0])*t;y=A[1]+(B[1]-A[1])*t;k=s.r.uniform(.6,1.15);s.risco([(x,y),(x+dx*k*.5+curv,y+dy*k*.5),(x+dx*k,y+dy*k)],w,c,a,(.1,.6),n=5)
     def mancha(s,x,y,rx,ry,c,a=90,bl=4):
         if s.malha:return
-        x,y=s.W([(x,y)])[0];s.c.drawOval(skia.Rect.MakeLTRB(x-rx,y-ry,x+rx,y+ry),skia.Paint(AntiAlias=True,Color=cor(c,a),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,bl)))
+        x,y=ponto(*s.W([(x,y)])[0]);s.c.drawOval(skia.Rect.MakeLTRB(x-rx,y-ry,x+rx,y+ry),skia.Paint(AntiAlias=True,Color=cor(c,a),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,bl)))
 
     def pano(s,G,claro,escuro,dobras=5,fase=0.,forca=1.,contorno=3.2,linhas=True,recorte=None,luz=.0):
         """malha de tecido: G[linha,coluna]=(x,y). Sombreia cada vertice pela dobra e risca os vales"""

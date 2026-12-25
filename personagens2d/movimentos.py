@@ -161,22 +161,28 @@ def _vida(q,t):
     n=int(t/.93);R_=np.random.default_rng(n*7+3);so('olhar',np.array([R_.normal(0,.07),R_.normal(0,.05)]) if R_.random()<.6 else np.zeros(2));return q
 def sequencia(L,fps=60,troca=.56,comeco=None,vida=True):
     """encadeia movimentos por inercializacao: o novo ja comeca andando e a diferenca some suavemente (sem parar no meio)"""
-    Q=[];N=[];tg=0.;of=None
+    Q=[];N=[];tg=0.;of=None;VK=('pe_f','pe_t','quadril','tronco','curva','mao_f','mao_t','cab','cab_x','cab_y','torce');dv={}
     for n,f,d in L:
         q0=f(0.);q0.setdefault('vel',0.)
         if Q:u=Q[-1];of={k:np.array(u[k],float)-np.array(q0[k],float) for k in _fusao(u,0)};of['volta']=(of['volta']+180)%360-180
+        if len(Q)>1 and N[-1]==N[-2]:# leva tambem a velocidade: o corpo nao freia nem da tranco na emenda
+            q1=f(1/fps)
+            for k in VK:
+                va=(np.array(Q[-1][k],float)-np.array(Q[-2][k],float))*fps;vb=(np.array(q1[k],float)-np.array(q0[k],float))*fps;va=np.clip(va,-700,700);vb=np.clip(vb,-700,700);of[k]=of[k]+va/fps;dv[k]=va-vb
+        else:dv={}
         for i in range(int(round(d*fps))):
             t=i/fps;q=f(t);q.setdefault('vel',0.);q=dict(q)
             if vida:q=_vida(q,tg)
             if of and t<troca*1.3:
                 s=min(1,t/troca)
                 for k,v in of.items():
-                    u=min(1,t/(troca*TEMPO.get(k,1.)));w=1-(u*u*u*(u*(6*u-15)+10));w+=ANTEC.get(k,0)*S(PI*min(1,u/.42))**2*(u<.42);z=np.array(q[k],float)+v*w
+                    u=min(1,t/(troca*TEMPO.get(k,1.)));w=1-(u*u*u*(u*(6*u-15)+10));w+=ANTEC.get(k,0)*S(PI*min(1,u/.42))**2*(u<.42);z=np.array(q[k],float)+v*w+(dv[k]*t*(1-u)**4 if k in dv else 0)
                     if k[:4]=='mao_':D_=np.hypot(*v);z=z+(np.array([v[1],-v[0]])*(1 if v[0]>0 else -1)*.13*S(PI*u)**2 if D_>24 else 0)# a mao descreve um arco
                     q[k]=tuple(z) if z.ndim else float(z)
                 for l in 'ft':
                     D=np.hypot(*of['pe_'+l][:2])
-                    if D>9 and q['y']>-5 and abs(q['rot'])<20:p=q['pe_'+l];q['pe_'+l]=(p[0],p[1]-min(16,D*.35)*S(PI*s),p[2])
+                    if D>9 and q['y']>-5 and abs(q['rot'])<20:p=q['pe_'+l];q['pe_'+l]=(p[0],p[1]-min(16,D*.35)*S(PI*s)**2,p[2])
+                    p=q['pe_'+l];q['pe_'+l]=(p[0],min(p[1],max(0.,of['pe_'+l][1]*0)),p[2])
                 if s<.42:
                     for k in('cam_f','cam_t'):q[k]=max(q[k],A[k]) if A[k]!=q[k] and q['mao_'+k[-1]][1]>18 else q[k]
             if Q:q['volta']+=360*round((Q[-1]['volta']-q['volta'])/360)

@@ -117,13 +117,12 @@ def manga(p,O,Co,M,c,cs,tor=None,parte='tudo',vento=0,ang=0.,coberto=0.):
     lado=W+n*13;lu=mix(c,(255,248,224),.55);LL=np.linalg.norm(W-Co)
     if LL>16:
         p.dobra([Co+n*7+u*2,Co*.5+W*.5+n*9+cai*.15,W+n*12+cai*.4-u*8],1.9,cs,lu,3.4,105);p.dobra([Co-n*4+u*8,Co*.55+W*.45+n*1,W+n*3-u*12],1.5,cs,lu,2.8,90)
-        for t in(.3,):a=Co*(1-t)+W*t;p.risco([a-n*13,a-n*6+u*4,a+n*1+u*4],1.4,a=130,ponta=(.05,.7))
     if not p.malha:
         for s_,w_ in((9,4.2),(14.5,1.5)):p.risco([W-n*17-u*s_,W-u*(s_+1),W+n*17-u*s_+cai*.2,W+n*27-u*s_+cai*.8],w_,p.barra,235,(0,0))
     if parte=='tudo':
         w=np.array([-v1[1],v1[0]]);w=w if np.dot(w,u)>=0 else -w
-        for t,z in((.0,9),(.13,6)):p.risco([Co+w*(11-t*20)+v1*(2+t*50),Co+w*4+v1*(4+t*50),Co-w*z*.3+v1*(3+t*56)],1.6,a=200,ponta=(.05,.7))
-        for t in(.42,.7):a=O*(1-t)+Co*t;p.dobra([a-w*13,a-w*3-v1*4,a+w*6-v1*3],1.5,cs,lu,2.6,90,(.05,.7))
+        p.dobra([Co+w*12+v1*3,Co+w*3+v1*7,Co-w*5+v1*5],1.7,cs,lu,3,110,(.05,.6))
+        p.dobra([O*.8+Co*.2-w*9,O*.5+Co*.5-w*7,Co*.8+O*.2-w*2],1.6,cs,lu,3.2,100,(.35,.5))
     p.fora()
     if p.malha:return
     R=np.linalg.norm(P-O,axis=1);ok=np.ones(len(P),bool)
@@ -209,8 +208,12 @@ def desenhar(c,q,F,semente=0,ossos=False,malha=False,luz=LUZ):
         c.saveLayer(R,skia.Paint(BlendMode=modo,Alpha=int(a)));c.saveLayer(R,skia.Paint(ColorFilter=skia.ColorFilters.Blend(cor(co),B.kSrcIn)));c.drawPicture(f);c.restore()
         c.saveLayer(R,skia.Paint(BlendMode=B.kDstOut,ImageFilter=skia.ImageFilters.Blur(s,s)));c.translate(ox,oy);c.drawPicture(f);c.restore();c.restore()
     faixa(24*dx,24*dy,13,luz['sombra'],luz['fs'],B.kSrcATop);faixa(-6*dx,-6*dy,3,luz['brilho'],luz['fb'],B.kSoftLight);c.restore();return p
+def _perna(K,B,r,ex=0):
+    """da saia no joelho ate a barra reta, que abre em sino quando a perna esta em pe"""
+    d=B-K;L=np.linalg.norm(d);u=d/(L+1e-6);n=np.array([-u[1],u[0]]);v=max(0,u[1]);h=24+(16+ex)*v**2;H=B+u*(23-3*v)
+    return unary_union([cap(K,K+u*min(L,8),r,r),cap(K,B,r*.9,21),Polygon([K+n*r,K-n*r,K*.45+H*.55-n*(r*.62+h*.38),H-n*h,H+n*h,K*.45+H*.55+n*(r*.62+h*.38)]).buffer(0)]).buffer(0)
 def _desenha(c,q,F,semente=0,ossos=False,malha=False):
-    p=Pena(c,semente);p.barra=F.get('barra',mix(F['manto'],F['man_s'],.2));ouro=F.get('ouro',(204,158,84));p.malha=malha;q=q if 'sim' in q else assenta(q);p.sim=q['sim'];J=esqueleto(q);T=J['T'];psi=p.psi=J['psi'];tr=psi>116;fp_=0. if tr else float(q['perfil']) if 'perfil' in q else float(psi+q['giro']*20>57);c.save();c.translate(q['x'],q['y']);c.scale(float(q['lado'])*J['lado'],1);c.rotate(q['rot'])
+    p=Pena(c,semente);p.barra=F.get('barra',mix(F['manto'],F['man_s'],.2));ouro=F.get('ouro',(204,158,84));p.malha=malha;q=q if 'sim' in q else assenta(q);p.sim=q['sim'];q=humor(F,q);J=esqueleto(q);EC=ESC*F.get('cab_e',1.);T=J['T'];psi=p.psi=J['psi'];tr=psi>116;fp_=0. if tr else float(q['perfil']) if 'perfil' in q else float(psi+q['giro']*20>57);c.save();c.translate(q['x'],q['y']);c.scale(float(q['lado'])*J['lado'],1);c.rotate(q['rot'])
     pele=F['pele'];dk=mix(F['tunica'],F['tun_s'],.35)
     def obj(l):
         if q['obj_'+l]>.5:M=J['pulso_'+l]+rot([(9,4)],J['mang_'+l])[0];objeto(p,int(q['obj_'+l]),M,q,l,J)
@@ -224,17 +227,17 @@ def _desenha(c,q,F,semente=0,ossos=False,malha=False):
         O,Co,M=J['ombro_'+l],J['cotovelo_'+l],J['pulso_'+l];colo=int(q['obj_'+l])==9;_=None if colo else obj(l);p.re(30+(l=='t'));cc=mix(F['tunica'],F['tun_s'],.06 if l=='t' and cam(l) else .1)
         mao(p,M[0],M[1],F,J['mang_'+l],q['dedos_'+l]);manga(p,O,Co,M,cc,F['tun_s'],J['tor'] if l=='t' and cam(l) else None,parte,q['vento'],J['mang_'+l],J['cabeca'][1]+baixo-16);_=None if p.malha or tr and l=='t' and 0 else estampa(p,F,malha_braco(O,Co,M),'braco');_=obj(l) if colo else None
     def cabelo_atras():
-        c.save();c.translate(*map(float,J['cabeca']));c.rotate(float(q['cab']+J['ang']*.35));c.scale(ESC,ESC);p.re(1)
+        c.save();c.translate(*map(float,J['cabeca']));c.rotate(float(q['cab']+J['ang']*.35));c.scale(EC,EC);p.re(1);MOLDE[0]=molde(F,psi,fp_>.5)
         if fp_>0:c.save();c.translate(0,q['inclina']*10);perfil_tras(p,F,q['cabelo'],q['t']*2.2);c.restore()
         if fp_<1:
             if fp_>0:c.saveLayerAlpha(None,int(255*(1-fp_)))
             c.save();c.translate(-q['giro']*34,0);cabelo_tras(p,F,q['cabelo'],q['t']*2.2);c.restore()
             if fp_>0:c.restore()
-        c.restore()
+        MOLDE[0]=None;c.restore()
     if not tr:
-        if F.get('aureola'):c.save();c.translate(*map(float,J['cabeca']));c.scale(ESC,ESC);aureola(p,F,q['t']);c.restore()
+        if F.get('aureola'):c.save();c.translate(*map(float,J['cabeca']));c.scale(EC,EC);aureola(p,F,q['t']);c.restore()
         asas(p,F,J,q,'tf');cabelo_atras();a_,b_=T([(4,10)])[0],J['cabeca'];x_=rampa(psi,{0:-1,35:4,90:-16,116:-20});e_=1-.18*max(0,1-psi/35);p.forma([a_+[x_-26*e_,4],b_+[x_-22*e_-suave(psi,45,90)*8,-70],b_+[x_+30*e_-4*(1-e_)/.18,-60],a_+[x_+24*e_,4]],mix(F['pele'],F['pele_s'],.55),2.8)
-    if tr and F.get('aureola'):c.save();c.translate(*map(float,J['cabeca']));c.scale(ESC,ESC);aureola(p,F,q['t']);c.restore()
+    if tr and F.get('aureola'):c.save();c.translate(*map(float,J['cabeca']));c.scale(EC,EC);aureola(p,F,q['t']);c.restore()
     if not tr and not cam('t'):braco('t')
     p.re(3)
     for l,e in(('t',.6),('f',.08)):pe(p,J['tornozelo_'+l],J['joelho_'+l],q['pe_'+l][2],F,e,dedo_pe(q['pe_'+l][2],q['pe_'+l][1]))
@@ -242,27 +245,28 @@ def _desenha(c,q,F,semente=0,ossos=False,malha=False):
     S={}
     for l in 'ft':A,K,Z=J['coxa_'+l],J['joelho_'+l],J['tornozelo_'+l];B=K+(Z-K)*.80+q['sim']['barra_'+l];S[l]=(A,K+q['sim']['barra_'+l]*.15,B)
     desl=np.zeros(2);kp_=suave(psi,40,80)*(1-suave(psi,100,135))
-    ab=abs(S['f'][2][0]-S['t'][2][0]);coxas=unary_union([cap(S[l][0],S[l][1],36+7*kp_,31+7*kp_) for l in 'ft']).convex_hull;can=unary_union([cap(S[l][1],S[l][2]+desl*.5,31+7*kp_,23+9*kp_) for l in 'ft']);web=can.convex_hull if abs(S['f'][2][1]-S['t'][2][1])<46 else can
+    ab=abs(S['f'][2][0]-S['t'][2][0]);coxas=unary_union([cap(S[l][0],S[l][1],36+7*kp_,31+7*kp_) for l in 'ft']).convex_hull;can=unary_union([_perna(S[l][1],S[l][2],32+6*kp_,F.get('saia',0)+7*kp_) for l in 'ft']);web=can.convex_hull if abs(S['f'][2][1]-S['t'][2][1])<46 else can
     kb=suave(psi,40,80)*(1-suave(psi,100,135));t0_=J['mt'](np.array([(-26,-4),(-54,8),(-64,40),(-54,84),(-56,122),(0,134),(54,122),(50,86),(56,48),(52,12),(26,-4)],float));t0_=t0_*(1-kb)+kb*np.array([(-26,-6),(-46,10),(-55,42),(-46,84),(-50,122),(-2,134),(50,122),(48,90),(55,54),(44,14),(20,-5)],float)
     tor=Polygon(curva(J['T0'](t0_),True,5)).buffer(0)
     J['tor']=tor;g=suaviza(unary_union([tor,coxas,web]),13,4);P=anel(g,6)
     # barra ondulada
     Y=max(S['f'][2][1],S['t'][2][1])+8;P=P+np.c_[np.zeros(len(P)),np.where(P[:,1]>Y,(2.6+min(3.5,abs(q['vel'])*.012))*np.sin(P[:,0]*.16+q['t']*3.2+q['vel']*.0),0)]
     p.re(4);a,b=('f','t') if S['f'][1][0]+S['f'][2][0]<=S['t'][1][0]+S['t'][2][0] else ('t','f');cin=T([(-58,114),(56,114)]);R,Cc=18,25;w=np.linspace(-.12,1.12,Cc)[None,:,None];v=np.linspace(0,1,R)[:,None,None];ld=(w-.5)*2;ex=np.array([1.,0])
-    Q0=cin[0]*(1-w)+cin[1]*w;K_=S[a][1]*(1-w)+S[b][1]*w+ld*30*ex;B_=S[a][2]*(1-w)+S[b][2]*w+ld*27*ex+np.array([0,30.]);C1=K_*1.5-(Q0+B_)*.25;G=Q0*(1-v)**2+C1*2*v*(1-v)+B_*v*v;G[...,0]+=(np.sin(w[...,0]*17+q['t']*4.1-v[...,0]*3)*v[...,0]**2*(1.5+min(5,abs(q['vel'])*.014)))
+    Q0=cin[0]*(1-w)+cin[1]*w;K_=S[a][1]*(1-w)+S[b][1]*w+ld*33*ex;B_=S[a][2]*(1-w)+S[b][2]*w+ld*42*ex+np.array([0,28.]);C1=K_*1.5-(Q0+B_)*.25;G=Q0*(1-v)**2+C1*2*v*(1-v)+B_*v*v;G[...,0]+=(np.sin(w[...,0]*17+q['t']*4.1-v[...,0]*3)*v[...,0]**2*(1.5+min(5,abs(q['vel'])*.014)))
     k=caminho(P);p.forma(P,F['tunica'],0,suave=False,sombra=(F['tun_s'],(44,-200),(-90,-120)));p.pano(G,F['tunica'],F['tun_s'],9,q['t']*1.3,.95,0,True,k,.06)
     if not p.malha:p.risco(P,3.6,fecha=True,suave=False)
     p.dentro(k)
     if not p.malha:estampa(p,F,G);estampa(p,F,malha_tronco(J),'tronco')
-    for i in range(6):w_=(i+.4)/9;j=int((w_+.12)/1.24*24);p.hachura(tuple(G[6,j]),tuple(G[-2,j]),10,10,5,1.1,95)
-    p.mancha(*(S[a][1]*.6+S[a][2]*.4-[34,0]),20,80,F['tun_s'],120,13);m=T([(48,60)])[0];p.mancha(m[0],m[1],14,60,(255,238,196),130,12)
+    p.mancha(*(S[a][1]*.6+S[a][2]*.4-[34,0]),20,80,F['tun_s'],120,13);m=T([(48,60)])[0];p.mancha(m[0],m[1],13,56,mix(F['tunica'],(255,240,206),.55),80,13)
     bz=anel(g.buffer(-7),7);bz=bz[bz[:,1]>Y-7]
     lb=bz[np.argsort(bz[:,0])]
     if len(lb)>4:xb=np.linspace(lb[0,0],lb[-1,0],14);yb=np.array([lb[np.abs(lb[:,0]-x)<11][:,1].max() if (np.abs(lb[:,0]-x)<11).any() else np.interp(x,lb[:,0],lb[:,1]) for x in xb]);lb=np.c_[xb,gaussian_filter1d(yb,1.3,mode='nearest')]
     if len(lb)>4 and not p.malha:lb=np.vstack([lb[0]-[9,2],lb,lb[-1]+[9,-2]]);p.risco(lb-[0,3],6,p.barra,235,(0,0),n=4);p.risco(lb-[0,10],1.7,p.barra,225,(0,0),n=4)
+    ornato(p,F,G,lb if len(lb)>4 else None)
     hx=[S[l][2][0] for l in 'ft']
     for x,y in bz[:0]:p.risco([(x-2,y-2.5),(x+2,y+2.5)],1.7,ouro,230,n=3)
-    p.re(5);w0=p.w;p.w=T
+    p.re(5);w0=p.w;p.w=T;lu_=mix(F['tunica'],(255,248,224),.5)
+    for E in(([(-34,4),(-22,34),(0,52),(20,56)],[(38,2),(33,28),(16,46)],[(48,24),(45,58),(32,82)],[(-48,40),(-42,72),(-26,96)],[(-6,66),(-4,86),(2,106)],[(26,78),(24,94),(28,108)]) if not tr else ([(-40,20),(-34,60),(-38,106)],[(-12,14),(-10,60),(-12,108)],[(16,16),(16,60),(14,108)],[(42,20),(37,60),(40,106)])):p.dobra(E,1.7,F['tun_s'],lu_,3.6,95,(.35,.5))
     if not tr:p.risco([(-20,2),(4,26),(26,2)],2.6);p.forma([(-22,-6),(24,-6),(16,14),(4,24),(-10,12)],F['pele_s'],2);p.risco([(-25,-5),(-13,15),(4,29),(19,16),(28,-5)],3.4,p.barra,235,(0,0))
     p.forma([(-66,104),(0,112),(62,104),(62,118),(0,126),(-66,118)],F['cinto'],2.6);p.risco([(-56,111),(0,119),(56,111)],1.4,a=170);p.w=w0;p.fora()
     if not tr:
@@ -296,7 +300,7 @@ def _desenha(c,q,F,semente=0,ossos=False,malha=False):
     if not tr and cam('t'):braco('t')
     if not tr:braco('f')
     if not tr and MT_!='nenhum':
-        p.w=lambda P:T(P)+(J['ombro_f']-T([(-44,34)])[0]);k=p.forma([(-20,-12),(-52,-2),(-76,30),(-78,62),(-62,70),(-44,62),(-28,46),(-14,20)],F['manto'],3.2);p.dentro(k);p.mancha(-74,44,20,40,F['man_s'],200,9);[p.dobra(E,2,F['man_s'],mix(F['manto'],(255,232,196),.45),4,140,(.2,.4)) for E in([(-34,-4),(-52,24),(-56,66)],[(-26,0),(-38,30),(-40,60)],[(-46,2),(-66,30),(-70,62)])];p.fora()
+        p.w=lambda P:T(P)+(J['ombro_f']-T([(-44,34)])[0]);K_=curva([(-23,-11),(-40,-12),(-63,2),(-80,34),(-86,72),(-77,80),(-69,72),(-60,81),(-51,71),(-42,72),(-32,56),(-21,38),(-14,18),(-15,2)],True,8);k=p.forma(K_,F['manto'],0);p.risco(K_[12:76],3.2,suave=False,ponta=(.12,.12)) if 0 else None;p.dentro(k);p.mancha(-74,44,20,40,F['man_s'],200,9);[p.dobra(E,2.1,F['man_s'],mix(F['manto'],(255,232,196),.45),4.4,150,(.25,.12)) for E in([(-24,-10),(-50,18),(-60,46),(-61,78)],[(-22,-6),(-38,18),(-45,44),(-51,70)],[(-36,-10),(-64,16),(-74,46),(-77,78)],[(-18,2),(-26,20),(-33,38),(-42,70)])];p.fora();q_=p.W(K_);p.risco(q_[6:80],3.3,suave=False,ponta=(.15,.12))
         if MT_=='capa':p.forma([(-24,-6),(-14,2),(-20,14),(-32,8)],OURO,2.2)
         p.w=None
     if not tr and MT_=='capa':
@@ -304,7 +308,7 @@ def _desenha(c,q,F,semente=0,ossos=False,malha=False):
     if not tr and not malha:
         c.save();c.clipPath(caminho(np.array(J['tor'].buffer(-1).exterior.coords)),skia.ClipOp.kIntersect,True);h_=J['cabeca'];p.mancha(h_[0]+4,h_[1]+16,72,46 if F['barba'] else 34,(38,14,22),120,11);c.restore()
     p.re(8)
-    c.save();c.translate(*map(float,J['cabeca']));c.rotate(float(q['cab']+J['ang']*.35));c.scale(ESC,ESC)
+    c.save();c.translate(*map(float,J['cabeca']));c.rotate(float(q['cab']+J['ang']*.35));c.scale(EC,EC);MOLDE[0]=molde(F,psi,fp_>.5)
     if tr:costas_cabeca(p,F,q['cabelo'],q['t']*2.2);chapeu(p,F)
     else:
         def tq():
@@ -312,7 +316,7 @@ def _desenha(c,q,F,semente=0,ossos=False,malha=False):
         def pf():c.save();c.translate(0,q['inclina']*10);perfil_frente(p,F,q['piscar'],q['olhar'],q['cabelo'],q['t']*2.2,q['boca'],q['sorriso'],q['palp'],q['sob_alt'],q['sob_ang'],q['larg'],q['lagrima']);chapeu(p,F,True);c.restore()
         if fp_<1:tq()
         if fp_>0:c.saveLayerAlpha(None,int(255*fp_));pf();c.restore()
-    c.restore()
+    MOLDE[0]=None;c.restore()
     for l in 'tf':
         if (cam(l) or l=='t' and psi>62) and perto(l) and not tr:braco(l,'ante')
     if ossos:desenha_ossos(c,J,q)

@@ -1,7 +1,8 @@
 """Cabeca de PERFIL, desenhada como perfil (nao e o 3/4 espremido). Olha para a direita."""
 from cabeca import *
-def _pele(o,fem):
+def _pele(o,fem,F={}):
     n=[(66,-149),(76,-128),(91,-108),(88,-99),(75,-94)] if not fem else [(65,-147),(72,-128),(86,-110),(84,-101),(73,-95)]
+    nt=F.get('nariz',(1.,1.))[0];b=6 if F.get('dorso') else 0;n=[(66+(x-66)*(1+(nt-1)*.75)+(b*.8 if i==1 else 0),-128+(y+128)*(1+(nt-1)*.45) if y>-128 else y) for i,(x,y) in enumerate(n)]
     return [(18,-240),(50,-226),(68,-196),(72,-168)]+n+[(79,-84),(79,-77),(75,-73),(76,-66+o),(68,-58+o),(75,-43+o),(62,-25+o),(36,-20+o*.6),(4,-36+o*.3),(-20,-72),(-28,-122),(-18,-184)]
 def olho_perfil(p,ab,olhar,F):
     y=-127;f=fem(F);riso=getattr(p,'riso',0.);ln=mix(F['pele_s'],(50,24,20),.6);p.mancha(46,y,21,17,F['pele_s'],115,6)
@@ -22,10 +23,16 @@ def perfil_tras(p,F,v,f):
     elif F['cabelo'] in('veu','lenco'):
         k=p.forma(flex(p,'v',[(0,-240),(-80,-200),(-104,-100),(-104,-10),(-116,52),(-92,92),(-44,84),(6,62),(30,30),(20,-60)],-60,95),F['man_s'],3.2);p.dentro(k);[p.risco(flex(p,'v',E,-60,95),2.3,ponta=(.2,.2)) for E in([(-86,-60),(-88,20),(-98,80)],[(-56,-30),(-58,30),(-62,84)],[(-20,0),(-20,40),(-16,74)])];p.fora()
 def perfil_frente(p,F,piscar=0,olhar=(.3,.1),v=0,f=0,boca=0,sorriso=.35,palp=1,sob_alt=0,sob_ang=0,larg=1,lagrima=0):
-    Pl,Ps=F['pele'],F['pele_s'];C,L=F['cab'],F['cab_l'];d=mix(C,(20,10,8),.25);B=F['barba'];fm=fem(F);o=max(0,boca-.1)*19;s=sorriso*4
-    p.riso=float(np.clip((sorriso-.5)*1.5,0,1));calvo=F['cabelo']=='calvo';PP=_pele(o,fm);PP=PP if not calvo else [(20,-256),(52,-240),(70,-204)]+PP[3:-3]+[(-20,-60),(-66,-78),(-100,-140),(-92,-206),(-40,-252)]
+    Pl,Ps=F['pele'],F['pele_s'];C,L=F['cab'],F['cab_l'];d=mix(C,(20,10,8),.25);B=F['barba'];fm=fem(F);o=max(0,boca-.1)*19;s=sorriso*(4 if sorriso>0 else 9)
+    p.riso=float(np.clip((sorriso-.5)*1.5,0,1));calvo=F['cabelo']=='calvo';PP=_pele(o,fm,F);p.barba_f=F.get('barba_f');p.bx=52.;rala=F.get('barba_e')=='rala';B=0 if rala else B;PP=PP if not calvo else [(20,-256),(52,-240),(70,-204)]+PP[3:-3]+[(-20,-60),(-66,-78),(-100,-140),(-92,-206),(-40,-252)]
     p.re(8);k=p.forma(PP,Pl,3.2);p.dentro(k)
     p.mancha(-14,-120,30,90,Ps,150,13);p.mancha(30,-216,50,16,Ps,110,8);p.mancha(56,-150,18,8,Ps,110,5);p.mancha(70,-104,8,14,Ps,100,5);p.mancha(28,-100,20,11,(226,128,96),80,8);p.mancha(30,-108,16,7,(255,226,190),75,6);p.mancha(40,-186,24,20,(255,236,204),95,11);p.mancha(30,-24+o*.5,44,11,Ps,170,7);p.mancha(78,-124,4,16,(255,238,210),110,3);p.fora()
+    if rala and not p.malha:
+        p.dentro(k);z=curva([(-24,-118),(0,-88),(40,-80),(66,-90),(84,-82),(80,-30),(40,-6),(-10,-26),(-30,-80)],True);p.c.drawPath(caminho(z),skia.Paint(AntiAlias=True,Color=cor(mix(F.get('barba_c',C),Ps,.35),120),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,6)))
+        for i in range(90):
+            x0=p.r.uniform(-20,76);y0=p.r.uniform(-84+abs(x0-50)*.0,-24)
+            if not(x0>50 and -80<y0<-60):p.risco([(x0,y0),(x0+1,y0+4.5)],1.5,F.get('barba_c',C),150,(.1,.6),n=3)
+        p.fora()
     # nariz, boca
     p.risco([(76,-104),(71,-99),(74,-94)],1.8,ponta=(.3,.2));p.mancha(80,-97,4,2.4,(50,20,18),210,1)
     if o>3:
@@ -33,12 +40,13 @@ def perfil_frente(p,F,piscar=0,olhar=(.3,.1),v=0,f=0,boca=0,sorriso=.35,palp=1,s
     lb=mix((172,88,74),Ps,.25 if fm else .4)
     p.forma([(79,-83),(80,-78),(74,-75),(64,-75-s*.4),(56,-77-s),(66,-80)],lb,1.3);p.forma([(75,-74+o),(77,-68+o),(71,-64+o),(62,-69-s*.5+o*.6),(57,-75-s*.8+o*.3)],mix(lb,(226,140,116),.35),1.3)
     if o<=3:p.risco([(78,-76),(68,-74),(58,-76-s*.7),(51,-79-s*1.3)],2.4,ponta=(.1,.4))
-    olho_perfil(p,(1-piscar)*palp*.92,olhar,F)
+    xo,yo=ponto(48,-127)
+    with sem_molde():p.c.save();p.c.translate(xo-48,yo+127);p.c.rotate(F.get('olho_i',0),48,-127);olho_perfil(p,(1-piscar)*palp*.92,olhar,F);p.c.restore()
     if lagrima:lagrimas(p,lagrima,((44,-110),))
     if B:
         BC,BL=F.get('barba_c',C),F.get('barba_l',L);cima=curva([(-24,-128),(-12,-104),(8,-86),(32,-78),(48,-66),(60,-58+o),(71,-54+o)],n=7);q=1-B;base=curva([(71,-54+o),(85,-40+o),(91,-16-10*q+o*.6),(84,12-30*q),(64,30-40*q),(38,30-40*q),(12,14-32*q),(-8,-14-14*q),(-22,-54),(-28,-92),(-24,-128)],n=6)
         k=p.forma(flexb(p,np.vstack([cima,base])),mix(BC,(20,10,8),.12),3,suave=False);tufos(p,F,base,np.array([50.,-62.+o*.5]),f*1.4,v,B);p.dentro(k);p.mancha(-8,-60,24,54,(22,12,9),140,11)
-        for i in range(24):x0=p.r.uniform(-14,72);y=p.r.uniform(-92,-40)+x0*.25;p.risco(flexb(p,[(x0,y),(x0+3,y+11),(x0+6,y+23)]),p.r.uniform(1,1.8),mix(BC,(14,6,4),.7) if i%3 else mix(BC,BL,.85),210,(.2,.6),n=5)
+        for i in range(24):x0=p.r.uniform(-14,72);y=p.r.uniform(-92,-40)+x0*.25;p.risco(flexb(p,[(x0,y),(x0+3,y+11),(x0+6,y+23)]),p.r.uniform(1,1.8),mix(BC,(14,6,4),.7) if i%3 else mix(BC,BL,.6),210,(.2,.6),n=5)
         p.fora();mecha(p,[(82,-92),(70,-86),(56,-76),(46,-58),(44,-46)],17*(.75+.25*min(1,B)),BC,0,BL,3,2);mecha(p,[(84,-91),(87,-83),(83,-74)],11,BC,0,BL,1,1.8)
     e_=F.get('sobr',.6 if fm else .95);A=sob_ang*9;H=-sob_alt*11-8;mecha(p,[(74,-153+H-A),(62,-163+H-A*.4),(44,-163+H+A*.3),(24,-150+H+A)],11.5*e_,F.get('sobr_c',mix(C,(20,10,8),.35)),0,None,2,1.8)
     # cabelo

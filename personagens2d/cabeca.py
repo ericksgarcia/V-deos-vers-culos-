@@ -3,6 +3,7 @@ import numpy as np,skia,math
 from tinta import *
 from volta import *
 from acessorios import *
+from feicoes import *
 JESUS=dict(pele=(236,196,154),pele_s=(168,108,80),cab=(74,44,30),cab_l=(142,86,48),tunica=(226,208,172),tun_s=(150,122,96),manto=(150,48,38),man_s=(86,24,26),cinto=(98,62,36),objeto='lampada',cabelo='longo',barba=1)
 MULHER=dict(pele=(228,180,138),pele_s=(158,98,74),cab=(44,28,24),cab_l=(96,60,42),tunica=(112,128,122),tun_s=(52,66,72),manto=(196,150,82),man_s=(118,78,40),cinto=(90,54,34),objeto='lampada',cabelo='veu',barba=0)
 HOMEM=dict(pele=(206,152,108),pele_s=(134,80,56),cab=(34,24,22),cab_l=(84,60,48),tunica=(176,140,98),tun_s=(104,72,50),manto=(66,82,72),man_s=(30,42,42),cinto=(70,44,30),objeto='lampada',cabelo='curto',barba=.55)
@@ -84,8 +85,8 @@ def flex(p,k,P,y0,y1,q=1.):
     P=np.asarray(P,float).copy();s=sim(p,k)
     if s is None:return P
     u=np.clip((P[:,1]-y0)/(y1-y0),0,1);return P+np.c_[np.interp(u,np.linspace(0,1,7),s[:,0]),np.interp(u,np.linspace(0,1,7),s[:,1])]*q
-def flexb(p,P):
-    P=np.asarray(P,float).copy()
+def flexb(p,P,cx=None):
+    P=barba_forma(np.asarray(P,float).copy(),getattr(p,'barba_f',None),cx or getattr(p,'bx',24.))
     if sim(p,'b0') is None:return P
     B=np.array([p.sim['b%d'%i] for i in range(5)]);X=np.array([-50,-18,14,46,74.]);u=np.clip((P[:,1]+50)/104,0,1);o=np.zeros_like(P)
     for a in(0,1):
@@ -107,9 +108,10 @@ def cabelo_tras(p,F,v,f):
     if p.psi<34:p.forma([(40,-220),(86,-190),(98,-110),(94,-20),(98,40),(76,60),(36,40)],c,2.2)
     mechas_longas(p,F,v,f,False)
 def olho(p,x,y,l,ab,olhar,F,lado):
-    u=uf(p);s_=-1 if lado==0 else 1;a_,b_=chave(p,[(x-l*.5,y),(x+l*.5,y)],[(s_*31-23,-126),(s_*31+23,-126)]);x,y=(a_+b_)/2;l=max(1,(b_[0]-a_[0]))*(1-suave(p.psi,38,54)*lado);w_=p.w;p.w=None
-    try:_olho(p,x,y,l,ab,olhar,F,lado)
-    finally:p.w=w_
+    u=uf(p);s_=-1 if lado==0 else 1;a_,b_=chave(p,[(x-l*.5,y),(x+l*.5,y)],[(s_*31-23,-126),(s_*31+23,-126)]);x,y=(a_+b_)/2;l=max(1,(b_[0]-a_[0]))*(1-suave(p.psi,38,54)*lado);w_=p.w;p.w=None;x,y=ponto(x,y);inc=F.get('olho_i',0)*(1 if lado==0 else -1)
+    with sem_molde():
+        p.c.save();p.c.rotate(inc,x,y);_olho(p,x,y,l*F.get('olho_l',1.),ab,olhar,F,lado);p.c.restore()
+    p.w=w_
 COBRE=('turbante','elmo','mitra')
 def uf(p):return min(1.,max(0.,1-p.psi/35))# 1 = de frente, 0 = tres-quartos em diante
 def chave(p,A,B):
@@ -170,6 +172,7 @@ def tufos(p,F,base,foco,f,v,Bw):
         b=base[i];u=i/n;c=math.sin(math.pi*min(1,max(0,u)));tip=b+np.array([(b[0]-foco[0])*.07+3*math.sin(i*1.7+f),4+13*c*min(1.3,Bw)]);a=foco+(b-foco)*np.array([.74,.30+.1*(g%3)]);m=(a*.45+tip*.55)+np.array([(5 if g%2 else -5),0]);mecha(p,flexb(p,[a,(a*.72+tip*.28)+np.array([(-4 if g%2 else 4),0]),m,tip]),15+9*c,C if g%2 else d,0,L if g%3!=1 else None,2,2.,raiz=.2,ponta=1.6)
 def cabeca(p,F,piscar=0,olhar=(.35,.1),vento=0,fase=0,boca=0,sorriso=.35,palp=1,sob_alt=0,sob_ang=0,larg=1,giro=0,lagrima=0):
     Pl,Ps=F['pele'],F['pele_s'];C,L=F['cab'],F['cab_l'];f=fem(F);calvo=F['cabelo']=='calvo';id_=F.get('idade',0);p.riso=float(np.clip((sorriso-.5)*1.5,0,1));mdS=mix(Ps,(120,50,54),.3)
+    p.barba_f=F.get('barba_f');p.bx=24.;rala=F.get('barba_e')=='rala'
     rosto=[(6,-232),(48,-222),(76,-186),(80,-152),(75,-132),(81,-108),(74,-66),(52,-26),(22,-10),(-18,-24),(-50,-60),(-66,-108),(-70,-160),(-46,-212)]
     if f or F.get('jovem'):rosto=[(6,-232),(48,-222),(76,-186),(80,-152),(76,-132),(81,-108),(71,-66),(49,-30),(25,-17),(-6,-25),(-42,-58),(-63,-106),(-70,-160),(-46,-212)]
     if calvo:rosto[0]=(4,-258);rosto[1]=(50,-244);rosto[2]=(80,-200);rosto[13]=(-52,-248);rosto[12]=(-90,-196);rosto.insert(12,(-86,-146))
@@ -178,7 +181,7 @@ def cabeca(p,F,piscar=0,olhar=(.35,.1),vento=0,fase=0,boca=0,sorriso=.35,palp=1,
     else:RF=[(0,-233)]+D+[(0,jw[2])]+espelha([D[6],D[5],D[4],D[2],D[0]])
     RT=chave(p,rosto,RF);p.rosto=RT
     kp=suave(p.psi,42,86);N0=np.array([(37,-140),(41,-124),(50,-103),(54,-94),(47,-86),(35,-85),(28,-89)],float);N1=np.array([(36,-136),(37,-120),(40,-104),(43,-95),(38,-86.5),(31,-85),(23,-88)],float)
-    g=max(float(np.clip(-giro/.2,0,1)),1-p.psi/35 if p.psi<35 else 0);n=N0*(1-g)+N1*g
+    g=max(float(np.clip(-giro/.2,0,1)),1-p.psi/35 if p.psi<35 else 0);n=N0*(1-g)+N1*g;nt,nl=F.get('nariz',(1.,1.));n=np.array([34.,-128])+(n-[34.,-128])*[nl,nt]
     if kp>=.7:
         w0=p.w;R_=p.W(rosto);N_=p.W(N0)*(1-kp)+kp*NP;p.w=None;k=p.forma(np.vstack([R_[:4],N_[:6],R_[6:]]),Pl,3.2);p.w=w0
     else:
@@ -200,23 +203,33 @@ def cabeca(p,F,piscar=0,olhar=(.35,.1),vento=0,fase=0,boca=0,sorriso=.35,palp=1,
     p.nariz=None;p.w=w31;w0=p.w;N=n
     if kp>0:N=p.W(n)*(1-kp)+kp*NP;p.w=None
     if kp<.7:p.risco(N[2:6],2.9 if not f else 2.5,ponta=(.6,.3))
-    a_=N[4];p.risco([a_+[-13,-1],a_+[-19,-6],a_+[-15,-12]],2,ponta=(.25,.5));p.risco([a_+[-9,1],a_+[-5,2.6],a_+[-1,1]],2.6,(70,26,24),ponta=(.3,.3));p.w=w_m
+    a_=N[4];e_=nl*(1. if kp<=0 else 1);p.risco([a_+[-13*e_,-1],a_+[-19*e_,-6*nt],a_+[-15*e_,-12*nt]],2,ponta=(.25,.5));p.risco([a_+[-9*e_,1],a_+[-5*e_,2.6],a_+[-1,1]],2.6,(70,26,24),ponta=(.3,.3))
+    if F.get('dorso') and kp<.7:p.risco([N[0]+[-7*g-2,2],N[1]+[1-4*g,-2],N[2]+[1-1*g,1],N[3]],1.9,mix(Ps,(60,28,24),.5),215,(.6,.1))
+    if nl>1.1:p.mancha(*((a_+[-8,-6]) if p.w is None else (a_+[-8,-6])),11,7,Ps,90,4)
+    p.w=w_m
     if not f and .1<p.psi/35 and kp<.5:p.risco([(24,-150),(27,-140)],1.4,a=100)
     if id_:
         for E in([(-34,-104),(-24,-98),(-10,-98)],[(4,-92),(-6,-80),(-8,-70)],[(-40,-128),(-50,-124),(-56,-116)],[(-40,-124),(-49,-117),(-52,-110)]):p.risco(E,1.7,mix(Ps,(60,28,24),.5),int(210*id_),(.3,.5))
         for j in range(2):p.risco([(-16,-184-j*10),(18,-189-j*10),(50,-185-j*10)],1.6,mix(Ps,(60,28,24),.5),int(170*id_),(.3,.3))
-    B_=F['barba'];s=sorriso*5;o=boca*21;BC,BL=F.get('barba_c',C),F.get('barba_l',L)
+    B_=0 if rala else F['barba'];s=sorriso*(5 if sorriso>0 else 11);o=boca*21;larg=larg*F.get('boca_l',1.);BC,BL=F.get('barba_c',C),F.get('barba_l',L)
+    if rala and not p.malha:# barba por fazer: sombra e pontinhos no maxilar
+        z=curva([(-70,-118),(-52,-84),(-26,-72),(4,-84),(30,-86),(58,-82),(74,-92),(82,-80),(74,-30),(24,6),(-40,-20),(-70,-70)],True);p.dentro(k)
+        p.c.drawPath(caminho(p.W(z)),skia.Paint(AntiAlias=True,Color=cor(mix(BC,Ps,.35),120),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,6)))
+        for i in range(150):
+            a=p.r.uniform(0,6.283);ra=p.r.uniform(.45,1.);x0=8+72*ra*math.cos(a);y0=-52+46*ra*math.sin(a)
+            if y0>-88+abs(x0-31)*.05 and not(4<x0<58 and -72<y0<-46):p.risco([(x0,y0),(x0+(x0-20)*.03,y0+4.5)],1.5,BC,150,(.1,.6),n=3)
+        p.fora()
     if B_:
         cima=curva([(-70,-122),(-58,-92),(-34,-73),(-10,-72),(6,-82),(26,-83),(42,-81),(58,-80),(70,-72),(78,-88),(82,-62)],n=7);q=1-B_;base=curva([(82,-62),(76,-34),(63,-6-14*q),(46,14-30*q),(24,24-36*q),(0,16-36*q),(-24,-2-20*q),(-48,-30-8*q),(-66,-70),(-70,-122)],n=6)
         uu=uf(p);w_b=p.w
         if uu:
             xs=lambda P:np.c_[np.interp(P[:,0],[-70,-24,24,58,82],[-73,-44,0,44,75]),P[:,1]];cimaF=curva([(-74,-122),(-62,-90),(-40,-76),(-18,-78),(-6,-83),(0,-83),(6,-83),(18,-78),(40,-76),(62,-90),(75,-122)],n=7);cd=curva([(75,-122),(72,-64),(56,-22-6*q),(36,10-24*q),(14,23-34*q),(-14,23-34*q),(-36,10-24*q),(-56,-22-6*q),(-72,-64),(-74,-122)],n=6);W_=p.w;g_b=p.g
             def fb(P):P=np.asarray(P,float);return W_(P)*(1-uu)+g_b(xs(P))*uu
-            massa=chave(p,flexb(p,np.vstack([cima,base])),flexb(p,np.vstack([cimaF,cd])));p.w=fb
+            massa=chave(p,flexb(p,np.vstack([cima,base])),flexb(p,np.vstack([cimaF,cd]),.001));p.w=fb
         else:massa=p.W(flexb(p,np.vstack([cima,base])))
         k=p.forma(massa,mix(BC,(20,10,8),.12),3,suave=False);tufos(p,F,base,np.array([26.,-70.]),fase*1.4,vento,B_);p.dentro(k);p.mancha(-52,-50,26,60,(22,12,9),120,12);p.fora()
         p.dentro(k)
-        for i in range(26):x0=p.r.uniform(-48,70);y=p.r.uniform(-78,-40);p.risco(flexb(p,[(x0,y),(x0*.95+2,y+10),(x0*.86+5,y+22)]),p.r.uniform(1,1.8),mix(BC,(14,6,4),.7) if i%3 else mix(BC,BL,.85),210,(.2,.6),n=5)
+        for i in range(26):x0=p.r.uniform(-48,70);y=p.r.uniform(-78,-40);p.risco(flexb(p,[(x0,y),(x0*.95+2,y+10),(x0*.86+5,y+22)]),p.r.uniform(1,1.8),mix(BC,(14,6,4),.7) if i%3 else mix(BC,BL,.6),210,(.2,.6),n=5)
         p.fora();p.w=w_b
     p.w=w31;boca_frente(p,F,o,s,larg);p.w=w_m
     if lagrima:

@@ -9,7 +9,7 @@ def _cabeca_em(p,F,perfil):
     if perfil:return -19.,84.
     return rampa(p.psi,{0:0,35:5,64:-2}),rampa(p.psi,{0:90,35:88,64:86})
 def _anel(cx,R,y,sag,a0=-90,a1=90,n=15):return [(cx+R*math.sin(math.radians(a)),y+sag*math.cos(math.radians(a))) for a in np.linspace(a0,a1,n)]
-def _gema(p,x,y,r,c):p.forma([(x,y-r*1.2),(x+r,y),(x,y+r*1.2),(x-r,y)],c,1.7,n=4);p.c.drawCircle(float(x-r*.3),float(y-r*.4),float(r*.28),skia.Paint(AntiAlias=True,Color=cor((255,255,255),220)))
+def _gema(p,x,y,r,c):p.forma([(x,y-r*1.2),(x+r,y),(x,y+r*1.2),(x-r,y)],c,1.7,n=4);p.c.drawCircle(*ponto(x-r*.3,y-r*.4),float(r*.28),skia.Paint(AntiAlias=True,Color=cor((255,255,255),220)))
 def _faixa(p,A,B,c,cs,w=2.8,cx=0,R=80):p.forma(np.vstack([A,B[::-1]]),c,w,suave=False,sombra=(cs,(cx+R*.4,0),(cx-R,0)))
 def chapeu(p,F,perfil=False):
     k=F.get('chapeu')
@@ -60,7 +60,7 @@ def chapeu(p,F,perfil=False):
         A=_anel(cx,R+3,y-12,14);B=_anel(cx,R+3,y+2,17);_faixa(p,A,B,F.get('friso',OURO),OURO_S,2.6,cx,R)
         for a_ in range(0,360,30):
             b=(a_+g+180)%360-180
-            if abs(b)<82:s=math.radians(b);p.c.drawCircle(float(cx+R*math.sin(s)),float(y-5+15.5*math.cos(s)),2.1,skia.Paint(AntiAlias=True,Color=cor(OURO_S)))
+            if abs(b)<82:s=math.radians(b);p.c.drawCircle(*ponto(cx+R*math.sin(s),y-5+15.5*math.cos(s)),2.1,skia.Paint(AntiAlias=True,Color=cor(OURO_S)))
     elif k=='louro':
         for a_ in range(-160,200,20):
             b=(a_+g+180)%360-180
@@ -74,7 +74,7 @@ def chapeu(p,F,perfil=False):
             for j in(0,9):p.risco(_anel(cx,R+1,y-4-j,15),7.5,(20,14,14),ponta=(0,0));p.risco(_anel(cx,R+1,y-4-j,15),4.6,c,ponta=(0,0))
     elif k=='nemes':
         y=-206+dz;_faixa(p,_anel(cx,R-1,y-14,14),_anel(cx,R-1,y+2,17),OURO,OURO_S,2.6,cx,R);a=(g+180)%360-180
-        if abs(a)<86:s=math.radians(a);x=cx+R*math.sin(s);d=3+9*abs(math.sin(s));p.forma([(x-6,y+8),(x-8,y-14),(x-4,y-36),(x+d,y-44),(x+d+3,y-34),(x+3,y-26),(x+6,y+8)],OURO,2.6,sombra=(OURO_S,(x+10,0),(x-10,0)));p.c.drawCircle(float(x+d*.6),float(y-37),1.6,skia.Paint(AntiAlias=True,Color=cor((150,30,30))))
+        if abs(a)<86:s=math.radians(a);x=cx+R*math.sin(s);d=3+9*abs(math.sin(s));p.forma([(x-6,y+8),(x-8,y-14),(x-4,y-36),(x+d,y-44),(x+d+3,y-34),(x+3,y-26),(x+6,y+8)],OURO,2.6,sombra=(OURO_S,(x+10,0),(x-10,0)));p.c.drawCircle(*ponto(x+d*.6,y-37),1.6,skia.Paint(AntiAlias=True,Color=cor((150,30,30))))
     elif k=='espinhos':
         for j in(0,1,2):p.risco([(x,y+5*math.sin(i*1.7+j*2)) for i,(x,y) in enumerate(_anel(cx,R,-212-j*6+dz,16))],4.6,(40,24,16),ponta=(0,0))
         for a_ in range(0,360,24):
@@ -191,3 +191,17 @@ def objeto2(p,k,q,l):
         for i in range(11):y=-8-i*9;s=-1 if i%2 else 1;p.forma([(2,y),(s*20,y-14),(s*34,y-30),(s*14,y-22)],(112,140,66) if i%3 else (142,164,82),1.8,n=5)
     elif k==22:# martelo
         p.risco([(0,22),(0,-34)],8,(24,14,10),ponta=(0,0));p.risco([(0,21),(0,-34)],5,(150,100,58),ponta=(0,0));p.forma([(-20,-46),(18,-46),(18,-30),(-20,-30)],(132,130,136),2.6,suave=False)
+
+def ornato(p,F,G,lb):
+    """bordado de festa: losangos na barra e uma faixa bordada no centro da tunica"""
+    c=F.get('ornato')
+    if not c or p.malha:return
+    cs=mix(c,(40,16,10),.6);R,C=G.shape[:2];j=int(C*.6)
+    if p.psi<116:p.risco(G[2:,j],17,mix(F['tunica'],F['tun_s'],.75),255,(0,0),n=2)
+    for d in(-7.5,7.5) if p.psi<116 else ():p.risco(G[2:,j]+[d,0],2.4,c,255,(0,0),n=2)
+    q=curva(G[2:,j],n=4);S=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]
+    for s in np.arange(8,S[-1]-4,15.) if p.psi<116 else ():x,y=np.interp(s,S,q[:,0]),np.interp(s,S,q[:,1]);p.forma([(x,y-6),(x+4.6,y),(x,y+6),(x-4.6,y)],c,1.3,suave=False,contorno=cs)
+    if lb is not None:
+        S=np.r_[0,np.cumsum(np.linalg.norm(np.diff(lb,axis=0),axis=1))];p.risco(lb-[0,8],13,mix(F['tunica'],F['tun_s'],.8),255,(0,0),n=3)
+        for d in(1.5,14.5):p.risco(lb-[0,d],2.4,c,255,(0,0),n=3)
+        for s in np.arange(6,S[-1],12.):x,y=np.interp(s,S,lb[:,0]),np.interp(s,S,lb[:,1])-8;p.forma([(x-4.4,y),(x,y-4.6),(x+4.4,y),(x,y+4.6)],c,1.2,suave=False,contorno=cs)

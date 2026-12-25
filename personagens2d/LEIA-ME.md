@@ -15,8 +15,9 @@ Uma base articulada única. Cada personagem é só uma ficha: cores, cabelo (`lo
 | `testa_base.py` | Confere quadro a quadro: cotovelo, punho, alcance da mão, saltos, pés e manto |
 | `testa_desenho.py` | Desenha todos os movimentos em vários ângulos e acusa falhas |
 | `personagens.py` | O elenco: 76 fichas (`ELENCO`), por grupo (`GRUPOS`) |
+| `feicoes.py` | Formato do rosto, da barba e expressão de cada pessoa |
 | `acessorios.py` | Coroas, turbantes, elmos, asas, auréola, armaduras, estampas e objetos |
-| `elenco.py`, `elenco_acao.py` | Folhas do elenco parado e em movimento |
+| `elenco.py`, `elenco_acao.py`, `folha_rostos.py` | Folhas do elenco parado, em movimento e de perto |
 | `testa_elenco.py` | Todo o elenco em 12 ângulos e a simetria do rosto de frente |
 | `demo.py` | Vídeo que mostra desenho, ossos e malha lado a lado |
 | `folha.py` | Imagem com uma pose de cada movimento |
@@ -81,6 +82,10 @@ Acrescente uma linha em `personagens.py`. Opções da ficha:
 
 - `cabelo`: `longo`, `curto`, `calvo`, `veu`, `lenco`; `estilo`: `cacho` ou `liso`
 - `barba` (0 a 1.4), `idade` (0 a 1), `jovem`, `fem`, `olho`, `labio`, `sobr`
+- `forma`: `oval`, `redondo`, `quadrado`, `fino`, `coracao`, `longo`, `forte`, `diamante`, `magro`
+- `nariz` (tamanho, largura), `dorso` (nariz alto), `boca_l`, `olho_i` (inclinação), `olho_l`, `olho_e`
+- `barba_f`: `ponta`, `dividida`, `quadrada`; `barba_e`: `rala`
+- `humor` (sorriso, sobrancelha, abertura do olho), `cab_e` (tamanho da cabeça), `saia` (roda da túnica), `ornato` (cor do bordado)
 - `chapeu`: `coroa`, `tiara`, `turbante`, `mitra`, `elmo`, `louro`, `faixa`, `cordao`, `nemes`, `espinhos`
 - `manto_t`: `faixa`, `capa`, `nenhum`
 - `armadura`: `escamas`, `faixas`, `couro`; `peitoral`
