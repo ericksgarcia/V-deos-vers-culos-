@@ -4,7 +4,10 @@ Humor em desenho: gente da Bíblia vivendo problemas de hoje. Três vídeos por 
 
 | Arquivo | O que tem |
 |---|---|
-| `prontos/` | Roteiros completos, cena a cena |
+| `estoque/` | **100 roteiros guardados no estilo aprovado**, prontos para virar vídeo |
+| `LISTA.md` | Lista dos 100, com passagem, cenário e duração |
+| `confere_estoque.py` | Confere os 100 e refaz a lista |
+| `prontos/` | Roteiros do lote 01, no formato antigo, cena a cena |
 | `IDEIAS.md` | 90 ideias, com frase de abertura, virada e nota do gancho |
 | `GANCHOS.md` | Pesquisa de retenção, modelos de abertura e lista de checagem |
 | `confere.py` | Confere os roteiros antes de animar |
@@ -41,7 +44,13 @@ Teste: leia só as falas em voz alta, sem imagem. Se não tiver graça assim, o 
 
 Pilotos: `producao/lote-02/11-lazaro.py` e `13-adao.py`. Duram perto de 50 segundos, porque a conversa precisa de espaço.
 
-## Como cada roteiro é escrito
+## Como ler o estoque
+
+`# número | título | passagem | cenário | quem aparece`. `Marta=Vizinha` quer dizer: usar o desenho da Marta no papel de vizinha. `z:` é a frase de abertura, narrada e escrita. Entre parênteses vai a ação, que não é falada. Bicho falante precisa ser desenhado como objeto, como o corvo do 17. Ao produzir, anote o número aqui embaixo.
+
+Já produzidos do estoque: nenhum.
+
+## Formato antigo (lote 01)
 
 Uma linha por cena, com cinco colunas: tempo em segundos, movimento de cada personagem, fala, texto na tela, câmera e piada visual. Os movimentos e personagens têm de existir em `personagens2d/`.
 

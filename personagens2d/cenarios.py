@@ -173,4 +173,15 @@ def reparticao():
         janela_(c,p,0,-650,190,190,((120,190,220),(230,236,214)),lambda c,p,x,y:nuvem_(p,x-10,y+30,.5))
         p.forma([(-1300,-150),(1300,-150),(1300,-138),(-1300,-138)],(150,120,110),2,suave=False)
     return interior(((214,210,184),(150,150,140)),((176,156,140),(120,100,100)),d)
-CEN=dict(reparticao=reparticao,casa=casa,eden=eden,praia=praia_,mar_aberto=mar_aberto,deserto=deserto,salao=salao,trono=trono,arca=arca,egito=egito,peixe=peixe_dentro,vale=vale)
+def tenda():
+    """tenda por dentro: pano listrado, mastro, tapete e lampioes"""
+    def d(c,p,r):
+        for i in range(-9,9):
+            x=i*150;p.forma([(x*.35,-1450),((x+75)*.35,-1450),(x+75,-70),(x,-70)],(196,120,84) if i%2 else (170,84,66),2,suave=False)
+        for i in range(-5,6):p.risco([(i*90,-1450),(i*262,-70)],3,(96,50,46),160,n=2)
+        for x in(-560,560):tubo(p,[(x*.6,-1450),(x,-60)],24,(140,94,62))
+        q=p.forma([(-150,-70),(-120,-420),(0,-560),(120,-420),(150,-70)],(120,186,210),4,suave=False);p.dentro(q);p.forma([(-300,-70),(-300,-170),(-60,-210),(120,-180),(300,-220),(300,-70)],(226,190,126),3);p.fora();p.forma([(-150,-70),(-196,-70),(-150,-430),(0,-580),(0,-550),(-116,-416)],(214,150,104),3.4);p.forma([(150,-70),(196,-70),(150,-430),(0,-580),(0,-550),(116,-416)],(214,150,104),3.4)
+        lampiao(c,p,-330,-520,1.2);lampiao(c,p,330,-520,1.2);pote(p,-470,-30,1.5);pote(p,480,-26,1.3,(150,120,90))
+        p.forma([(-430,20),(430,20),(560,230),(-560,230)],(150,50,56),4,suave=False);[p.risco([(-450-j*26,40+j*56),(450+j*26,40+j*56)],7,(226,180,96),n=2,ponta=(0,0)) for j in range(4)]
+    return interior(((190,110,80),(110,56,56)),((206,160,110),(140,92,74)),d)
+CEN=dict(tenda=tenda,reparticao=reparticao,casa=casa,eden=eden,praia=praia_,mar_aberto=mar_aberto,deserto=deserto,salao=salao,trono=trono,arca=arca,egito=egito,peixe=peixe_dentro,vale=vale)

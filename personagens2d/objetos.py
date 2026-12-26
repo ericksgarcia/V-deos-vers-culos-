@@ -281,3 +281,103 @@ def fita(L=130,co=(240,232,212)):
     """ponta de faixa de pano voando"""
     def f(c,p,a):tubo(p,[(0,0),(-L*.35,14+12*S(a*9)),(-L*.7,6+22*S(a*9+1)),(-L,20+30*S(a*9+2))],13,co,5)
     return f
+
+# ---------- lote 03
+def casco(feito=1.):
+    """arca em construcao, vista de lado: base no chao, meio em x=0"""
+    def f(c,p):
+        q=p.forma([(-560,-430),(-470,-60),(-400,0),(400,0),(480,-60),(580,-450),(430,-400),(0,-380),(-420,-396)],(176,122,76),5,suave=False,sombra=((112,72,52),(300,0),(-460,-40)));p.dentro(q)
+        for j in range(7):p.risco([(-600,-34-j*62),(620,-34-j*62)],3.4,(92,58,42),n=2,ponta=(0,0))
+        for i in range(26):x=-540+i*43;y=-34-62*(i*5%7);p.risco([(x,y),(x,y-62)],3,(92,58,42),n=2,ponta=(0,0))
+        p.fora();p.forma([(-250,-386),(-250,-560),(250,-560),(250,-386)],(196,142,90),5,suave=False,sombra=((130,86,60),(240,-400),(-240,-400)));p.forma([(-300,-556),(0,-640),(300,-556)],(150,98,64),5,suave=False)
+        for x in(-150,0,150):p.forma(R_(x-34,-510,x+34,-440),(60,40,40),3.4,suave=False)
+        for x in(-520,520):tubo(p,[(x,20),(x*.86,-400)],14,(206,160,104),6)
+        for y in(-130,-270):p.forma(R_(-620,y,-380,y+16),(214,170,112),3.4,suave=False)
+        p.forma([(60,0),(60,-200),(190,-200),(190,0)],(70,46,42),4,suave=False);p.forma([(44,30),(60,-4),(190,-4),(230,30)],(206,160,104),3.6,suave=False)
+    return f
+def elefante(c,p,a):
+    g,s=(150,156,172),(100,102,126);b=3*S(a*2)
+    for x in(-70,58):p.forma(R_(x-24,-96,x+24,0),s,4)
+    p.forma(C_(0,-150+b*.4,128,88),g,4.6,sombra=(s,(20,-70),(-60,-120)))
+    for x in(-96,30):p.forma([(x-26,-120),(x+28,-120),(x+28,-4),(x-28,-4)],g,4.2,suave=False,sombra=(s,(x+20,0),(x-26,0)));[p.risco([(x-14+i*13,-12),(x-10+i*13,-6)],3,(230,226,214)) for i in range(3)]
+    tubo(p,[(-126,-170),(-150,-130),(-146+10*S(a*3),-92)],6,g,5);p.forma(C_(130,-206+b,74,70),g,4.6,sombra=(s,(130,-140),(80,-180)))
+    tubo(p,[(182,-206+b),(222,-160+b),(216,-104),(244+16*S(a*2.4),-74+12*S(a*2.4))],38,g,8);[p.risco([(204,-170+i*22+b),(232,-174+i*22+b)],2.4,s) for i in range(4)]
+    p.forma([(176,-168+b),(196,-140+b),(222,-138+b),(204,-154+b)],(252,246,226),3);e=10*S(a*2.7);p.forma([(104,-262+b),(50-e,-276+b),(20-e,-220+b),(36-e,-156+b),(86,-150+b),(112,-190+b)],mix(g,(230,170,180),.22),4.4,sombra=(s,(40,-160),(100,-200)))
+    olhos(c,p,152,-226+b,11,2.1,4,2)
+def corvo_(boca=None,bolsa=True,triste=lambda a:0.):
+    """corvo entregador, virado para a esquerda; boca(a) de 0 a 1"""
+    def f(c,p,a):
+        b=2.2*S(a*3);o=boca(a) if boca else 0;tr=triste(a);k,s=(48,46,64),(24,22,38)
+        for x in(-10,14):tubo(p,[(x,-26),(x-3,-4)],5,(206,150,70),3.4);[p.risco([(x-3,-4),(x-3+d,2)],4.6,(206,150,70)) for d in(-12,0,10)]
+        p.forma([(30,-50),(86,-22),(96,-34),(56,-76)],s,3.6);p.forma([(-34,-60+b),(-26,-104+b),(8,-120+b),(42,-90+b),(50,-52),(24,-24),(-16,-26)],k,4,sombra=(s,(40,-40),(-20,-40)))
+        p.forma([(2,-98+b),(40,-90+b),(66,-52+b*2),(50,-44+b*2),(20,-54+b)],s,3.4);[p.risco([(16+i*10,-84+b),(34+i*9,-54+b*1.6)],2.2,(96,92,124)) for i in range(3)]
+        if bolsa:p.risco([(-26,-100+b),(10,-70+b),(34,-48+b)],6,(170,60,50));p.forma(R_(4,-66+b,56,-22+b),(206,84,60),3.4,suave=False);rotulo(c,'PÃO',30,-44+b,17,(255,246,226))
+        y=-138+b+tr*7;p.forma(C_(-8,y,36,33),k,4,sombra=(s,(-8,y+30),(10,y+10)));[p.risco([(4+i*7,y-32),(14+i*8,y-48+i*4)],4,s,ponta=(0,.7)) for i in range(3)]
+        p.forma([(-36,y-8),(-86,y+2),(-38,y+8)],(232,170,70),3.6,sombra=((176,112,50),(-40,y+8),(-60,y)));p.forma([(-36,y+7),(-74,y+8+o*22),(-32,y+15+o*8)],(206,140,60),3.4)
+        bola(c,-20,y-9,11.5,(252,250,240));p.risco([(-31,y-9),(-20,y-20),(-9,y-9)],2.6);bola(c,-23,y-7+tr*2,5,(24,14,20));p.risco([(-33,y-15+tr*-3),(-20,y-14),(-7,y-13+tr*4)],7,k)
+        p.forma([(-34,y-27),(-26,y-46),(10,y-48),(22,y-28)],(206,84,60),3.4);p.forma([(-30,y-27),(-58,y-24),(-54,y-18),(-28,y-20)],(170,60,50),3)
+    return f
+def bezerro(nome='ARÃO',brinco=True):
+    """bezerro de ouro com cara de bobo, de frente para a esquerda, num pedestal"""
+    def f(c,p,a):
+        g,s=(246,196,70),(186,120,40)
+        p.forma(R_(-130,-70,130,0),(190,180,170),4,suave=False,sombra=((130,120,126),(120,0),(-130,0)));p.forma(R_(-146,-86,146,-66),(214,204,190),4,suave=False);rotulo(c,nome,0,-34,40,(90,70,66))
+        for x in(-62,-34,48,74):p.forma([(x-14,-170),(x+14,-170),(x+12,-86),(x-12,-86)],g if x in(-62,74) else s,3.8,suave=False)
+        p.forma([(-90,-200),(-60,-236),(40,-232),(96,-214),(100,-170),(70,-146),(-60,-148),(-92,-170)],g,4.4,sombra=(s,(60,-140),(-60,-150)));tubo(p,[(98,-206),(122,-180),(116,-140)],6,g,5);p.forma(C_(116,-136,9,13),s,3)
+        for d,z in((-1,-150),(1,-68)):p.forma([(z,-300),(z+d*22,-318),(z+d*20,-346),(z+d*34,-324),(z+d*22,-296),(z,-284)],(255,240,196),3.4);p.forma([(z-d*2,-276),(z+d*36,-284),(z+d*44,-264),(z+d*8,-256)],g,3.6)
+        p.forma([(-152,-292),(-108,-308),(-66,-292),(-62,-240),(-76,-196),(-108,-182),(-140,-196),(-156,-240)],g,4.4,sombra=(s,(-80,-190),(-120,-190)));p.forma(C_(-108,-206,36,23),(255,222,130),3.6);[bola(c,x,-210,4.6,(130,76,34)) for x in(-122,-94)];p.risco([(-124,-196),(-108,-190),(-90,-198)],3)
+        for x,ox in((-128,4),(-86,-4)):bola(c,x,-256,16,(255,252,240));p.risco([(x+16*math.cos(h),-256+16*math.sin(h)) for h in np.linspace(0,6.283,16)],3);bola(c,x+ox,-254,6.4,(30,18,18))
+        if brinco:p.risco([(-36+7*math.cos(h),-249+10*math.sin(h)) for h in np.linspace(0,6.283,14)],5,(230,70,90));bola(c,-36,-236,6,(120,220,230))
+        z=(a*.7)%1.6
+        if z<.5:estrela_(c,p,-40+60*(int(a/1.6)%2),-226,15*S(z*6.28))
+    return f
+def estrela_(c,p,x,y,r):r=abs(r)+.1;p.forma([(x+(r if i%2==0 else r*.25)*math.cos(i*math.pi/4),y+(r if i%2==0 else r*.25)*math.sin(i*math.pi/4)) for i in range(8)],(255,255,240),0,suave=False)
+def linho(n=7,larg=150,sem=1,mexe=lambda a:0.):
+    """monte de feixes de linho, alto o bastante para esconder gente"""
+    def f(c,p,a):
+        r=np.random.default_rng(sem);m=mexe(a)
+        for j in range(5):
+            for i in range(n-j):
+                x=(i-(n-j-1)/2)*larg*2/n*1.02+r.uniform(-6,6)+m*4*S(a*40+i+j)*(j>1);y=-26-j*46;co=mix((226,206,130),(170,168,92),r.random());q=p.forma([(x-44,y+30),(x-34,y-30),(x-10,y-40),(x+16,y-38),(x+38,y-26),(x+44,y+30)],co,3.6,sombra=(mix(co,(90,76,50),.5),(x+30,y+30),(x-30,y+20)));p.dentro(q);[p.risco([(x-36+k*14,y+30),(x-26+k*11,y-40)],2.2,(120,100,60),180,n=2) for k in range(6)];p.fora();p.risco([(x-40,y+6),(x,y+10),(x+40,y+6)],6,(150,96,60))
+    return f
+def sol_(oculos=False):
+    def f(c,p,a):
+        bola(c,0,0,150,(255,236,150),60);bola(c,0,0,118,(255,232,130),90);[p.forma([(math.cos(g+a*.2)*92+math.sin(g+a*.2)*13,math.sin(g+a*.2)*92-math.cos(g+a*.2)*13),(math.cos(g+a*.2)*138,math.sin(g+a*.2)*138),(math.cos(g+a*.2)*92-math.sin(g+a*.2)*13,math.sin(g+a*.2)*92+math.cos(g+a*.2)*13)],(255,206,80),3,suave=False) for g in np.linspace(0,6.283,13)[:-1]]
+        p.forma(C_(0,0,80,80),(255,220,96),4,sombra=((246,176,70),(30,70),(-20,60)))
+    return f
+def noite(k=lambda a:1.):
+    """escurece a tela e poe lua e estrelas"""
+    def f(c,a,u):
+        z=k(a)
+        if z<=0:return
+        c.drawRect(skia.Rect.MakeWH(W,H),skia.Paint(Color=cor((14,16,62),170*z)));r=np.random.default_rng(4)
+        for i in range(40):bola(c,r.uniform(20,W-20),r.uniform(30,620),r.uniform(1.6,4.4),(255,250,220),230*z)
+        c.saveLayer(None,None);bola(c,820,270,74,(255,248,214),255*z);c.drawCircle(788,252,66,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kDstOut));c.restore()
+    return f
+def tropa(n,x0=-420,x1=420,anda=0.,sem=3,foge=False):
+    """soldados ao fundo, pequenos; anda = pontos por segundo"""
+    def f(c,p,a):
+        r=np.random.default_rng(sem)
+        for i in range(n):
+            x=x0+(x1-x0)*((i*.618)%1)+anda*a*(1+.3*((i*7)%3));y=-40+26*(i%4)-30;b=5*abs(S(a*9+i)) if anda else 1.5*S(a*2+i);k=.62+.08*(i%4);c.save();c.translate(x,y-b);c.scale(k*(1 if anda>=0 else -1),k);co=((150,70,60),(90,104,130),(120,110,70))[i%3]
+            for s in(-1,1):p.risco([(s*12,-40),(s*12+(14*S(a*9+i)*s if anda else 0),6)],12,(196,146,110))
+            p.forma([(-34,-120),(34,-120),(42,-30),(-42,-30)],co,4,sombra=(mix(co,(20,10,30),.45),(30,-30),(-30,-30)));p.forma(C_(0,-150,30,32),(206,152,108),4);p.forma([(-34,-154),(-28,-190),(0,-202),(28,-190),(34,-154)],(176,150,96),4);[bola(c,x_,-146,4,(24,14,14)) for x_ in(4,18)]
+            p.risco([(40,-10),(40,-230)],6,(120,80,54)) if not foge else None;p.forma([(30,-228),(40,-262),(50,-228)],(200,206,214),3,suave=False) if not foge else None;c.restore()
+    return f
+def jarro_tocha(c,p):p.forma([(-30,40),(-44,-6),(-24,-44),(24,-44),(44,-6),(30,40)],(188,112,70),4,sombra=((126,68,54),(30,30),(-30,30)));p.forma([(-26,-44),(-20,-78),(0,-108),(18,-80),(26,-44)],(255,150,50),3);p.forma([(-12,-46),(-6,-68),(2,-82),(12,-46)],(255,228,120),0)
+def corneta(c,p):tubo(p,[(-20,10),(30,-10),(70,-34)],14,(230,206,150),5);p.forma([(62,-46),(96,-74),(108,-40),(78,-22)],(230,206,150),4,sombra=((170,130,90),(100,-40),(70,-24)))
+def pelo(c,p):
+    """pelo de cabrito enrolado no antebraco (origem no pulso, braco para cima no desenho)"""
+    r=np.random.default_rng(2);P=[]
+    for i in range(26):
+        g=i/26*6.283;k=1.22 if i%2 else .92;P.append((31*k*math.cos(g)+r.uniform(-3,3),-34+44*k*math.sin(g)+r.uniform(-3,3)))
+    p.forma(P,(126,84,56),3.2,suave=False,sombra=((78,48,38),(24,-10),(-24,-50)))
+    for i in range(34):x,y=r.uniform(-24,24),r.uniform(-68,-8);p.risco([(x,y),(x+r.uniform(-3,3),y+9),(x+r.uniform(-6,6),y+19)],3.2,((74,44,34),(172,122,84))[i%2],220,(0,.8),n=4)
+pelo.braco=1
+def travesseiro(c,p):p.forma([(-60,-34),(0,-42),(60,-34),(68,0),(60,36),(0,42),(-60,36),(-68,0)],(240,240,250),4,sombra=((184,188,214),(40,30),(-50,30)));[p.risco([(x,-26),(x*.8,-10)],2.2,(160,166,196)) for x in(-44,44)]
+def prato(c,p):p.forma([(-54,-6),(54,-6),(36,16),(-36,16)],(196,130,84),4);p.forma([(-44,-6),(-34,-34),(0,-46),(34,-34),(44,-6)],(160,84,54),3.6);[p.risco([(x,-54),(x+8,-68),(x,-82)],4,(255,255,255),170) for x in(-14,14)]
+def chuva(k=lambda a:1.,n=120):
+    def f(c,a,u):
+        z=k(a);r=np.random.default_rng(1)
+        for i in range(int(n*z)):x,y,v=r.uniform(-60,W),r.uniform(0,H),r.uniform(1500,2100);y=(y+v*a)%(H+80)-40;c.drawLine(x,y,x-9,y+46,skia.Paint(AntiAlias=True,Color=cor((214,236,255),190),StrokeWidth=4))
+    return f

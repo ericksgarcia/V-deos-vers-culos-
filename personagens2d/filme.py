@@ -6,7 +6,7 @@ import som
 D={n:f for n,f,d in LISTA};SEG=tuple(MAOS['segurar']);AB=tuple(MAOS['aberta']);PU=tuple(MAOS['punho']);AP=tuple(MAOS['apontar']);SO=tuple(MAOS['solta']);FPS=30
 class A:
     """ator em cena. mov: nome do movimento ou funcao t->pose. k: controles fixos ou funcoes do tempo. mf/mt: desenho preso na mao f/t"""
-    def __init__(s,nome,mov='parado',x=0,y=0,e=1.,esp=False,desde=0.,ritmo=1.,mf=None,mt=None,sombra=True,some=None,**k):s.nome,s.mov,s.x,s.y,s.e,s.esp,s.desde,s.ritmo,s.mf,s.mt,s.sombra,s.some,s.k=nome,mov,x,y,e,esp,desde,ritmo,mf,mt,sombra,some,k
+    def __init__(s,nome,mov='parado',x=0,y=0,e=1.,esp=False,desde=0.,ritmo=1.,mf=None,mt=None,sombra=True,some=None,corta=None,**k):s.corta=corta;s.nome,s.mov,s.x,s.y,s.e,s.esp,s.desde,s.ritmo,s.mf,s.mt,s.sombra,s.some,s.k=nome,mov,x,y,e,esp,desde,ritmo,mf,mt,sombra,some,k
     def pose(s,t):
         f=D[s.mov] if isinstance(s.mov,str) else s.mov;q=dict(f(t*s.ritmo+s.desde))
         for a,v in s.k.items():q[a]=v(t) if callable(v) else v
@@ -66,17 +66,24 @@ class Filme:
     def quadro(s,i,MV):
         t=i/FPS+1e-4;C=s.cena(t);n=C.nome;a=t-s.t0[n];d=s.tf[n]-s.t0[n];u=a/d;K=C.cam if not callable(C.cam) else (C.cam(a),);k0,k1=K[0],K[-1];w=u*u*(3-2*u) if len(K)>1 else 0;x,z,pe=(p*(1-w)+r*w for p,r in zip(k0,k1));cam=Cam(x,-(pe-H/2)/z,z)
         g=sum(f*math.exp(-(t-q)*9) for q,f in((s.quando(q,n),f) for q,f in C.treme) if 0<=t-q<.45);cam.tx+=g*S(t*95);cam.ty+=g*S(t*121+1)
+        VOZ[0]=0.
+        for k,b,m in s.FA:
+            if m==n and k[0]!='z' and s.V[k]['ator'] is None:
+                j=int((t-b)*FPS);B=s.V[k]['b']
+                if 0<=j<len(B):VOZ[0]=float(B[j][0])
         o=skia.Surface(W,H);c=o.getCanvas();c.clear(cor((20,14,18)));SOL[0]=C.luz or (255,214,140,95)
         SOL[:]=[SOL[0][:3],SOL[0][3]];fundo(c,cam,s.fundo(val(C.fundo or s.f0,a)))
         for b in C.atores:
             if not isinstance(b,A):c.save();b(c,cam,a,u);c.restore();continue
             if b.some and not b.some(a):continue
             L=MV[b.nome][n];q=L[min(len(L)-1,int(a*FPS))];X,Y=val(b.x,a),val(b.y,a);F=s.fichas.get(b.nome) or ELENCO[b.nome]
-            ator(c,cam,X,q,F,Y,val(b.e,a),sem=sum(map(ord,b.nome))%97,esp=b.esp,sombra=b.sombra,ar=max(0,-Y))
+            c.save()
+            if b.corta is not None:mt=c.getTotalMatrix();cam.poe(c);c.clipRect(skia.Rect.MakeLTRB(-3000,-3000,3000,b.corta));c.setMatrix(mt)
+            ator(c,cam,X,q,F,Y,val(b.e,a),sem=sum(map(ord,b.nome))%97,esp=b.esp,sombra=b.sombra,ar=max(0,-Y));c.restore()
             if b.mf or b.mt:
                 J=esqueleto(q);ex,ey=F.get('escala',(1,1))
                 for h,f in(('f',b.mf),('t',b.mt)):
-                    if f:P=J['pulso_'+h];c.save();cam.poe(c);c.translate(X,Y);c.scale(-val(b.e,a) if b.esp else val(b.e,a),val(b.e,a));c.translate((q['x']+P[0])*ex,(q['y']+P[1])*ey);c.scale(-1 if b.esp else 1,1);f(*((c,Pena(c,5)) if f.__code__.co_argcount==2 else (c,Pena(c,5),a)));c.restore()
+                    if f:P=J['pulso_'+h];c.save();cam.poe(c);c.translate(X,Y);c.scale(-val(b.e,a) if b.esp else val(b.e,a),val(b.e,a));c.translate((q['x']+P[0])*ex,(q['y']+P[1])*ey);getattr(f,'braco',0) and c.rotate(math.degrees(math.atan2(*(P-J['cotovelo_'+h])[::-1]))-90);c.scale(-1 if b.esp else 1,1);f(*((c,Pena(c,5)) if f.__code__.co_argcount==2 else (c,Pena(c,5),a)));c.restore()
         if C.tela:c.save();C.tela(c,a,u);c.restore()
         if C.placa:
             for p in(C.placa if isinstance(C.placa,list) else [C.placa]):
@@ -113,6 +120,7 @@ class Filme:
             with mp.get_context('fork').Pool(4,_ini,(s,MV)) as p:n=sum(p.imap_unordered(_grava,range(N),6))
             assert n==N,(n,N);v=f'{s.pasta}/{s.arq}.mp4';subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(FPS),'-i',s.q+'/%04d.jpg','-i',s.q+'/som.wav','-c:v','libx264','-crf','21','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-shortest','-movflags','+faststart',v],check=True);print('pronto',v,f'{os.path.getsize(v)/1e6:.1f} MB em {time.time()-t:.0f}s')
 _G=[]
+VOZ=[0.]# abertura da boca de quem fala sem ser ator (bicho, objeto)
 def _ini(s,MV):_G[:]=[s,MV]
 def _mov(n):return _G[0]._seq(n,_G[1])
 def _um(i):return bytes(_G[0].quadro(i,_G[1]).encodeToData(skia.kJPEG,92))
@@ -162,3 +170,27 @@ def murro(x,z,pe,z2,pe2,t,x2=None,d=.09):
         w=min(1,max(0,(a-t)/d));w=w*w*(3-2*w);e=1+.012*a;x2_=x if x2 is None else x2;return(x+(x2_-x)*w,(z+(z2-z)*w)*e,pe+(pe2-pe)*w)
     return f
 from objetos import rotulo
+
+def conversa(P,linhas,tras=(),frente=(),meio=(0,1.72,1490),perto=2.5):
+    """monta as cenas de um dialogo. P: letra -> dict(n=nome,x=,y=,esp=,m=movimento quieto,k={controles quietos})
+    linhas: (nome da cena, falas, plano, {letra:movimento ou (movimento,{controles})}, {opcoes da Cena; +tras,+frente})
+    plano: 'D' todos; letra maiuscula = rosto de alguem; letra+'!' = zoom seco na ultima palavra; ou a camera pronta"""
+    R=[]
+    for i,(nome,falas,plano,mv,*op) in enumerate(linhas):
+        op=dict(op[0]) if op else {};falas=falas.split() if isinstance(falas,str) else falas;so=op.pop('com',None)
+        if isinstance(plano,str) and plano[0]!='D':
+            L=P[plano[0].lower()];so=plano[0].lower() if so is None else so;z=(perto+.12*(i%3-1))*L.get('z',1);pe=960+(L.get('alt',375))*z+L.get('y',0)*0;x=L['x']+(8 if not L.get('esp') else -8)
+            pe=L.get('pe',lambda z:1040+z*342)(z)
+            cam=murro(x,z,pe,z*1.32,L.get('pe',lambda z:1040+z*342)(z*1.32),op.pop('t',.6)) if plano[1:]=='!' else ((x,z,pe),(x,z*1.08,L.get('pe',lambda z:1040+z*342)(z*1.08)))
+        elif isinstance(plano,str):cam=(meio,(meio[0],meio[1]*1.06,meio[2]+36))
+        else:cam=plano
+        at=list(tras)+list(op.pop('tras',()))
+        for l,q in P.items():
+            if (so is not None and l not in so) or l in op.get('sem',''):continue
+            m=mv.get(l,q.get('m','parado'));m,k=(m,{}) if not isinstance(m,tuple) else m
+            if l in mv and mv[l] is None:continue
+            if q.get('n'):at.append(A(q['n'],m,op.get('x_'+l,q['x']),q.get('y',0),q.get('e',1.),q.get('esp',False),**{**(q.get('k',{}) if l not in mv or q.get('sempre') else {}),**k}));at+=q.get('na_frente',())
+            else:at.append(q['d'])
+        at+=list(frente)+list(op.pop('frente',()));[op.pop(z,None) for z in ['sem']+['x_'+l for l in P]]
+        R.append(Cena(nome,falas,at,cam,**op))
+    return R

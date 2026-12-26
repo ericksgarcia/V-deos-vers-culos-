@@ -1,3 +1,0 @@
-=nº|título|série|passagem|final|cenário|objetos|letra Personagem[=nome na tela];...
-letra movimento;letra movimento|LETRA fala (sem aspas)|texto na tela|câmera e piada visual
-escreve.py transforma isto nos arquivos de prontos/, com o tempo de cada cena calculado pela fala.

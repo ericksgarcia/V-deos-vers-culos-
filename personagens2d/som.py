@@ -102,3 +102,9 @@ def boca(y,fps=30):
         if len(s)<200:o.append((0,1.));continue
         F=np.abs(np.fft.rfft(s*np.hanning(len(s))));f=np.fft.rfftfreq(len(s),1/R);z=(F*f)[f<5000].sum()/(F[f<5000].sum()+1e-6);o.append((np.sqrt(np.mean(s**2)),np.clip(.62+(z-500)/1500*.6,.62,1.18)))
     o=np.array(o);o[:,0]=np.clip(o[:,0]/(np.percentile(o[:,0],88)+1e-6)*.8,0,1);o[o[:,0]<.12,0]=0;return o
+
+def galo():
+    """canto de galo: quatro notas rasgadas"""
+    o=[]
+    for f0,f1,d in((520,700,.13),(700,820,.12),(760,1050,.2),(1050,560,.62)):t=T(d);f=f0+(f1-f0)*t/d;ph=2*np.pi*np.cumsum(f)/R;o.append((np.sin(ph)+.6*np.sin(2*ph)+.45*np.sin(3*ph)+.3*np.sin(4*ph))*np.sin(np.pi*np.clip(t/d,0,1))**.4*(1+.25*np.sin(2*np.pi*38*t)))
+    return .22*np.concatenate(o)
