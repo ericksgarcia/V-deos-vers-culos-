@@ -11,6 +11,7 @@ Vídeos verticais (1080×1920) para TikTok, com personagens 3D, texto palavra po
 | `codigo/` | Código dos personagens, da cena, dos textos e da trilha |
 | `personagens2d/` | Personagens em nanquim 2.5D: base articulada que gira 360°, cena com câmera e luz, biblioteca de movimentos e física. Veja o `LEIA-ME.md` da pasta |
 | `narracao/` | Programa que gera a narração com o Gemini em uma única chamada |
+| `roteiros/` | Canal de humor: roteiros prontos, 90 ideias, pesquisa de ganchos e conferidor. Veja o `LEIA-ME.md` da pasta |
 | `PADRAO-DE-QUALIDADE.txt` | Nível mínimo para os próximos personagens e cenários |
 
 ## Gerar o vídeo
