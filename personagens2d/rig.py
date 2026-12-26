@@ -236,7 +236,7 @@ def _desenha(c,q,F,semente=0,ossos=False,malha=False):
         MOLDE[0]=None;c.restore()
     if not tr:
         if F.get('aureola'):c.save();c.translate(*map(float,J['cabeca']));c.scale(EC,EC);aureola(p,F,q['t']);c.restore()
-        asas(p,F,J,q,'tf');cabelo_atras();a_,b_=T([(4,10)])[0],J['cabeca'];x_=rampa(psi,{0:-1,35:4,90:-16,116:-20});e_=1-.18*max(0,1-psi/35);p.forma([a_+[x_-26*e_,4],b_+[x_-22*e_-suave(psi,45,90)*8,-70],b_+[x_+30*e_-4*(1-e_)/.18,-60],a_+[x_+24*e_,4]],mix(F['pele'],F['pele_s'],.55),2.8)
+        asas(p,F,J,q,'tf');cabelo_atras();a_,b_=T([(4,10)])[0],J['cabeca'];x_=rampa(psi,{0:-1,35:4,90:-16,116:-20});e_=1-.18*max(0,1-psi/35);p.forma([a_+[x_-26*e_,4],b_+[x_-22*e_-suave(psi,38,62)*26,-70-26*suave(psi,38,62)],b_+[x_+30*e_-4*(1-e_)/.18,-60],a_+[x_+24*e_,4]],mix(F['pele'],F['pele_s'],.55),2.8)
     if tr and F.get('aureola'):c.save();c.translate(*map(float,J['cabeca']));c.scale(EC,EC);aureola(p,F,q['t']);c.restore()
     if not tr and not cam('t'):braco('t')
     p.re(3)
