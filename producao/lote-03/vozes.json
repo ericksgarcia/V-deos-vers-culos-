@@ -1,0 +1,785 @@
+{
+ "modelo": "gemini-3.8-flash-tts",
+ "vozes": {
+  "radialista": {
+   "voz": "pt-br-podcaster-4",
+   "falas": [
+    [
+     "12z1",
+     "Noé construiu um barco gigante no seco. E o vizinho foi reclamar.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "14z1",
+     "Jacó colou pelo de cabrito no braço pra enganar o pai. Esse era o plano inteiro.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "15z1",
+     "Dois espiões se esconderam na casa da Raabe. Eles não eram muito bons nisso.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "16z1",
+     "Josué orou, e o sol parou. Só que o vizinho acordava cedo.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "17z1",
+     "Todo dia, um corvo levava comida pro profeta Elias.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "18z1",
+     "Antes de ser rei, Davi teve que fazer entrevista de emprego.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "19z1",
+     "Moisés saiu por quarenta dias e deixou o irmão cuidando de tudo.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "20z1",
+     "Gideão tinha trinta e dois mil soldados. Deus achou muito.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ]
+   ]
+  },
+  "esperto": {
+   "voz": "pt-br-training-10",
+   "falas": [
+    [
+     "12v1",
+     "Seu Noé, é sobre o elefante.",
+     "polite annoyed neighbor, natural conversation"
+    ],
+    [
+     "12v2",
+     "O que tá no meu quintal.",
+     "annoyed neighbor, controlling himself"
+    ],
+    [
+     "12v3",
+     "Como assim, só um?",
+     "confused, suspicious"
+    ],
+    [
+     "12v4",
+     "O outro tá no meu POÇO!",
+     "outraged neighbor"
+    ],
+    [
+     "12v5",
+     "E esse barco aí? O mar é pra lá, viu.",
+     "smug, pointing out the obvious"
+    ],
+    [
+     "12v6",
+     "E vai levar como?",
+     "smug, mocking"
+    ],
+    [
+     "12v7",
+     "Vem onde?",
+     "slowly, not understanding"
+    ],
+    [
+     "12v8",
+     "Eu achei que era churrasco!",
+     "defensive, embarrassed, comedic"
+    ],
+    [
+     "12v9",
+     "Isso foi um pingo?",
+     "quiet, uneasy"
+    ],
+    [
+     "12v10",
+     "É só uma garoa. Vou esperar passar.",
+     "stubborn, fake confident"
+    ],
+    [
+     "15f1",
+     "Saúde!",
+     "cheerful, automatic, friendly"
+    ],
+    [
+     "15f2",
+     "É o nosso primeiro dia.",
+     "small, embarrassed, proud"
+    ],
+    [
+     "16p1",
+     "Seu Josué! São DEZ da noite!",
+     "exhausted neighbor in pajamas, complaining"
+    ],
+    [
+     "16p2",
+     "E cadê a noite?",
+     "exhausted, indignant"
+    ],
+    [
+     "16p3",
+     "Amém. <short pause> E solta que horas?",
+     "respectful first, then impatient"
+    ],
+    [
+     "16p4",
+     "Eu falei pro meu filho: só entra quando escurecer.",
+     "tired father telling a story"
+    ],
+    [
+     "16p5",
+     "Ele tá na rua faz vinte horas.",
+     "flat, destroyed, exhausted"
+    ],
+    [
+     "16p6",
+     "O galo cantou, olhou pra cima e foi embora.",
+     "telling a sad story, dead serious"
+    ],
+    [
+     "16p7",
+     "Pouquinho quanto?",
+     "suspicious"
+    ],
+    [
+     "16p8",
+     "Finalmente. Boa noite.",
+     "relieved, yawning"
+    ],
+    [
+     "16p9",
+     "Não. <short pause> Não, não, não!",
+     "desperate, almost crying"
+    ],
+    [
+     "20s1",
+     "Chefe... foi todo mundo embora.",
+     "worried soldier, quiet"
+    ],
+    [
+     "20s2",
+     "Ah, dez mil dá.",
+     "relieved"
+    ],
+    [
+     "20s3",
+     "Muita gente pra QUÊ?!",
+     "panicking, high pitched"
+    ],
+    [
+     "20s4",
+     "Eu tô sem sede.",
+     "suspicious, dry"
+    ],
+    [
+     "20s5",
+     "E aí, passei?",
+     "hopeful, wet mouth"
+    ],
+    [
+     "20s6",
+     "E os inimigos, são quantos?",
+     "trying to sound casual, scared"
+    ],
+    [
+     "20s7",
+     "Isso é um NÚMERO?",
+     "panicking"
+    ],
+    [
+     "20s8",
+     "Mas a gente tem espada, né?",
+     "hopeful, nervous laugh"
+    ],
+    [
+     "20s9",
+     "Um jarro.",
+     "flat, stunned, deadpan"
+    ],
+    [
+     "20s10",
+     "Chefe... ainda dá tempo de ter medo?",
+     "tiny scared voice, raising a hand"
+    ]
+   ]
+  },
+  "velho": {
+   "voz": "pt-br-csagent-9",
+   "falas": [
+    [
+     "12n1",
+     "Qual deles?",
+     "calm old man, busy, casual"
+    ],
+    [
+     "12n2",
+     "Só um?",
+     "worried old man, genuinely"
+    ],
+    [
+     "12n3",
+     "Ah, que bom! Achei que tinha perdido.",
+     "relieved old man, happy"
+    ],
+    [
+     "12n4",
+     "Eu sei.",
+     "calm, dry old man"
+    ],
+    [
+     "12n5",
+     "Eu não vou. O mar vem.",
+     "calm old man, matter of fact"
+    ],
+    [
+     "12n6",
+     "Aqui.",
+     "dry, calm, final"
+    ],
+    [
+     "12n7",
+     "Eu te chamei! Faz ANOS!",
+     "frustrated old man, sincere"
+    ],
+    [
+     "12n8",
+     "Vizinho... entra.",
+     "serious, kind, worried old man"
+    ],
+    [
+     "14i1",
+     "Esaú? Tua voz tá igualzinha à do Jacó.",
+     "blind old father, suspicious, slow"
+    ],
+    [
+     "14i2",
+     "E voz pega?",
+     "genuinely curious old man"
+    ],
+    [
+     "14i3",
+     "Vem cá. Deixa eu sentir teu braço.",
+     "tender old father"
+    ],
+    [
+     "14i4",
+     "Meu filho... <short pause> você tá piorando.",
+     "worried, pitying old father"
+    ],
+    [
+     "14i5",
+     "Isso aqui é um RABO?",
+     "shocked old man"
+    ],
+    [
+     "14i6",
+     "E já caçou? Tão rápido?",
+     "suspicious old man"
+    ],
+    [
+     "14i7",
+     "Esaú, o teu braço fez \"bééé\".",
+     "dead serious old man"
+    ],
+    [
+     "14i8",
+     "E quem é esse?",
+     "confused old man"
+    ],
+    [
+     "14i9",
+     "Jacó! Para de imitar o teu irmão!",
+     "angry father scolding, shouting"
+    ],
+    [
+     "17e1",
+     "Sou eu!",
+     "happy old man, eager"
+    ],
+    [
+     "17e2",
+     "De novo?",
+     "disappointed old man, trying to be polite"
+    ],
+    [
+     "17e3",
+     "Não, não! É que nunca vem uma saladinha.",
+     "embarrassed old man, polite"
+    ],
+    [
+     "17e4",
+     "Uma frutinha...",
+     "shy, hopeful old man"
+    ],
+    [
+     "17e5",
+     "Tá faltando um pedaço.",
+     "suspicious old man, inspecting"
+    ],
+    [
+     "17e6",
+     "E quanto eu te devo?",
+     "grateful old man"
+    ],
+    [
+     "17e7",
+     "Deus é bom demais.",
+     "sincere, moved, grateful"
+    ],
+    [
+     "17e8",
+     "Ai, o quê? O quê?",
+     "excited like a child, old man"
+    ],
+    [
+     "19m1",
+     "Arão. O que é isso?",
+     "very calm, contained anger, old man"
+    ],
+    [
+     "19m2",
+     "ISSO.",
+     "sharp, contained anger"
+    ],
+    [
+     "19m3",
+     "Saiu sozinho.",
+     "flat, not believing at all"
+    ],
+    [
+     "19m4",
+     "Com chifre.",
+     "flat, not believing at all"
+    ],
+    [
+     "19m5",
+     "E com o teu nome embaixo.",
+     "flat, dangerous calm"
+    ],
+    [
+     "19m6",
+     "Quarenta dias, Arão! Eu te pedi UMA coisa!",
+     "exploding, shouting older brother"
+    ],
+    [
+     "19m7",
+     "E esse ouro era de quem?",
+     "suspicious, low voice"
+    ]
+   ]
+  },
+  "comico": {
+   "voz": "pt-br-storyteller-4",
+   "falas": [
+    [
+     "14j1",
+     "Pai? Sou eu. Esaú.",
+     "terrible fake deep voice, comedic"
+    ],
+    [
+     "14j2",
+     "É que... eu tava com ele agora.",
+     "nervous, improvising a lie"
+    ],
+    [
+     "14j3",
+     "A dele pega.",
+     "nervous, committing to the lie"
+    ],
+    [
+     "14j4",
+     "É moda.",
+     "quick, nervous, deadpan"
+    ],
+    [
+     "14j5",
+     "O bicho... <short pause> se entregou.",
+     "improvising a terrible lie"
+    ],
+    [
+     "14j6",
+     "É fome, pai.",
+     "quick, nervous, desperate lie"
+    ],
+    [
+     "14j7",
+     "Esse é... <short pause> o Jacó.",
+     "panicking, then relieved by his own idea"
+    ],
+    [
+     "15e1",
+     "Fala que a gente já foi!",
+     "loud whisper from hiding, dumb and enthusiastic"
+    ],
+    [
+     "15e2",
+     "Atchim!",
+     "big sneeze"
+    ],
+    [
+     "15e3",
+     "Mas a gente tá AQUI!",
+     "confused, dumb, loud, offended"
+    ],
+    [
+     "18d1",
+     "Ovelha.",
+     "young, simple, polite, sincere"
+    ],
+    [
+     "18d2",
+     "Cuidava.",
+     "young, simple, polite"
+    ],
+    [
+     "18d3",
+     "Um leão.",
+     "young, casual, as if it were nothing"
+    ],
+    [
+     "18d4",
+     "Não. Pela juba. Assim, ó.",
+     "young, helpful, explaining casually"
+    ],
+    [
+     "18d5",
+     "Saiu da empresa.",
+     "young, delicate, polite euphemism"
+    ],
+    [
+     "18d6",
+     "Veio um urso.",
+     "young, casual"
+    ],
+    [
+     "18d7",
+     "Mesmo procedimento.",
+     "young, professional, casual"
+    ],
+    [
+     "18d8",
+     "Toco.",
+     "young, modest"
+    ],
+    [
+     "18d9",
+     "Hum... <long pause> sentado.",
+     "young, thoughtful, innocent"
+    ],
+    [
+     "18d10",
+     "Nada, não.",
+     "young, innocent, too quick"
+    ],
+    [
+     "19a1",
+     "Isso o quê?",
+     "fake innocent, nervous"
+    ],
+    [
+     "19a2",
+     "Ah! Esse... <short pause> boizinho?",
+     "fake surprised, nervous"
+    ],
+    [
+     "19a3",
+     "Eu joguei o ouro no fogo e saiu isso.",
+     "nervous, trying to sound believable"
+    ],
+    [
+     "19a4",
+     "Sozinho!",
+     "nervous, too eager"
+    ],
+    [
+     "19a5",
+     "O fogo caprichou.",
+     "nervous, admiring"
+    ],
+    [
+     "19a6",
+     "Olha... <short pause> que coincidência.",
+     "nervous, reading the name, fake amazed"
+    ],
+    [
+     "19a7",
+     "Você pediu pra regar a planta! E a planta tá ótima!",
+     "defensive, proud, comedic"
+    ],
+    [
+     "19a8",
+     "E se eu jogar de novo, <short pause> será que sai o brinco?",
+     "hopeful, sincere, dumb idea"
+    ]
+   ]
+  },
+  "nobre": {
+   "voz": "pt-br-storyteller-2",
+   "falas": [
+    [
+     "14e1",
+     "Pai! Cheguei com a comida!",
+     "big cheerful rough man"
+    ],
+    [
+     "14e2",
+     "JACÓ?!",
+     "deeply offended, shouting"
+    ],
+    [
+     "15g1",
+     "Boa noite, dona Raabe. A senhora viu dois espiões?",
+     "polite, slow-witted guard"
+    ],
+    [
+     "15g2",
+     "Quem falou isso?",
+     "slow-witted guard, confused"
+    ],
+    [
+     "15g3",
+     "O linho fala?",
+     "slow-witted guard, genuinely amazed"
+    ],
+    [
+     "15g4",
+     "São DOIS linhos?",
+     "slow-witted guard, suspicious"
+    ],
+    [
+     "15g5",
+     "E pra que lado eles foram?",
+     "slow-witted guard, back to duty"
+    ],
+    [
+     "15g6",
+     "Obrigado, linho!",
+     "grateful, polite, running away"
+    ],
+    [
+     "16j1",
+     "Eu sei.",
+     "calm leader, slightly embarrassed"
+    ],
+    [
+     "16j2",
+     "Eu orei, e Deus segurou o sol.",
+     "calm, sincere, reverent"
+    ],
+    [
+     "16j3",
+     "Quando acabar a batalha.",
+     "calm leader"
+    ],
+    [
+     "16j4",
+     "É só mais um pouquinho.",
+     "calm, a bit embarrassed, bargaining"
+    ],
+    [
+     "16j5",
+     "Quase um dia inteiro.",
+     "quiet, embarrassed admission"
+    ],
+    [
+     "16j6",
+     "Pronto! Acabou!",
+     "relieved, cheerful"
+    ],
+    [
+     "18s1",
+     "Experiência anterior?",
+     "bored king doing a job interview, reading"
+    ],
+    [
+     "18s2",
+     "Vendia?",
+     "bored king"
+    ],
+    [
+     "18s3",
+     "E qual foi o seu maior desafio?",
+     "bored king reading a form"
+    ],
+    [
+     "18s4",
+     "Leão... <short pause> no sentido figurado.",
+     "king, confident he understood"
+    ],
+    [
+     "18s5",
+     "E cadê esse leão?",
+     "king, starting to worry"
+    ],
+    [
+     "18s6",
+     "E depois?",
+     "king, nervous now"
+    ],
+    [
+     "18s7",
+     "Tá. A vaga é pra tocar harpa.",
+     "king, gulping, changing the subject"
+    ],
+    [
+     "18s8",
+     "E onde você se vê daqui a cinco anos?",
+     "king, relaxed again, reading the form"
+    ],
+    [
+     "18s9",
+     "Por que você tá olhando pra minha CADEIRA?",
+     "king, slowly alarmed, suspicious"
+    ],
+    [
+     "20g1",
+     "Quem tiver medo pode ir pra casa!",
+     "leader shouting to a crowd, confident"
+    ],
+    [
+     "20g2",
+     "Sobraram dez mil.",
+     "leader, calm"
+    ],
+    [
+     "20g3",
+     "Ainda tem muita gente.",
+     "leader, calm, matter of fact"
+    ],
+    [
+     "20g4",
+     "Vai ali beber água.",
+     "leader, calm"
+    ],
+    [
+     "20g5",
+     "Passou. São trezentos.",
+     "leader, proud, calm"
+    ],
+    [
+     "20g6",
+     "Igual gafanhoto.",
+     "leader, calm, casual"
+    ],
+    [
+     "20g7",
+     "Não deu pra contar.",
+     "leader, honest, casual"
+    ],
+    [
+     "20g8",
+     "Tem corneta. E um jarro.",
+     "leader, enthusiastic"
+    ],
+    [
+     "20g9",
+     "Com uma tocha dentro!",
+     "leader, very enthusiastic, as if it solved everything"
+    ]
+   ]
+  },
+  "esposa": {
+   "voz": "pt-br-training-2",
+   "falas": [
+    [
+     "15r1",
+     "Espião? Aqui? Não.",
+     "fake innocent, too calm"
+    ],
+    [
+     "15r2",
+     "Foi o linho.",
+     "quick lie, dead serious"
+    ],
+    [
+     "15r3",
+     "É importado.",
+     "dead serious, proud"
+    ],
+    [
+     "15r4",
+     "É kit.",
+     "quick, dead serious"
+    ],
+    [
+     "15r5",
+     "Pra lá! Correndo! Se o senhor for agora, alcança!",
+     "urgent, convincing actress"
+    ],
+    [
+     "15r6",
+     "Vocês são espiões há quanto tempo?",
+     "exhausted, slow, incredulous"
+    ],
+    [
+     "19i1",
+     "Gente, alguém viu meu brinco?",
+     "casual sister, looking around"
+    ]
+   ]
+  },
+  "crianca": {
+   "voz": "pt-br-training-7",
+   "falas": [
+    [
+     "16k1",
+     "Pai! Olha! AINDA tá claro!",
+     "high pitch, overjoyed little kid, out of breath"
+    ]
+   ]
+  },
+  "maquina": {
+   "voz": "pt-br-csagent-5",
+   "falas": [
+    [
+     "17c1",
+     "Entrega pro Elias.",
+     "bored tired delivery worker, monotone"
+    ],
+    [
+     "17c2",
+     "Pão e carne. Assina aqui.",
+     "bored tired delivery worker, monotone"
+    ],
+    [
+     "17c3",
+     "Quer que eu leve de volta?",
+     "bored, slightly offended delivery worker"
+    ],
+    [
+     "17c4",
+     "Senhor, eu sou um corvo.",
+     "flat, tired, deadpan"
+    ],
+    [
+     "17c5",
+     "Eu sou um CORVO. O senhor sabe o que é, pra mim, carregar carne e não comer?",
+     "losing patience, emotional, deadpan"
+    ],
+    [
+     "17c6",
+     "Foi um dia difícil.",
+     "ashamed, quiet, deadpan"
+    ],
+    [
+     "17c7",
+     "Já tá pago. Lá de cima.",
+     "simple, warm for the first time"
+    ],
+    [
+     "17c8",
+     "Amanhã cedo é pão e carne. E de tarde, surpresa.",
+     "professional, slightly proud"
+    ],
+    [
+     "17c9",
+     "Pão e carne.",
+     "flat, deadpan, final"
+    ]
+   ]
+  }
+ }
+}
