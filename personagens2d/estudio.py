@@ -101,9 +101,10 @@ def legenda(c,P,t,y=1440,tam=82,cor_=(255,224,92),aos_poucos=False):
     at=max([i for i,(_,a) in enumerate(P) if t>=a-.03],default=-1)
     ja=next((j for j,l in enumerate(L) if at in l),0)//2;ve=lambda i:i<=at or not aos_poucos and not any(P[m][0].isupper() and len(P[m][0])>3 for m in range(max(0,at+1),i+1))
     for j,l in enumerate(L[ja*2:ja*2+2]):
-        l=[i for i in l if ve(i)];x=W/2-sum(f.measureText(P[i][0]+' ')+tam*.1 for i in l)/2+f.measureText(' ')/2+tam*.05
+        l=l if aos_poucos=='fixo' else [i for i in l if ve(i)];x=W/2-sum(f.measureText(P[i][0]+' ')+tam*.1 for i in l)/2+f.measureText(' ')/2+tam*.05
         for i in l:
-            n=f.measureText(P[i][0]);texto(c,P[i][0],x+n/2,y+j*tam*1.08,tam,cor_ if i==at else (255,255,255),k=(1.+.1*max(0,1-(t-P[i][1])/.14)) if i==at else 1.)
+            n=f.measureText(P[i][0])
+            if ve(i):texto(c,P[i][0],x+n/2,y+j*tam*1.08,tam,cor_ if i==at else (255,255,255),k=(1.+.1*max(0,1-(t-P[i][1])/.14)) if i==at else 1.)
             x+=f.measureText(P[i][0]+' ')+tam*.1
 _g=np.random.default_rng(8).normal(0,1,(480,270))
 def acaba(c):

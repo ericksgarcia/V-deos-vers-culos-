@@ -26,6 +26,21 @@ Não repetir em sequência personagem principal, lugar, aparelho, tipo de abertu
 - A piada nasce de um detalhe verdadeiro do texto. Cada roteiro traz a passagem.
 - Sem marcas reais: nada de logotipo ou nome de aplicativo, loja ou banco.
 
+## Jeito de fazer rir (vale a partir do lote 02)
+
+1. **Frase de abertura.** Narrada e escrita na tela em até 4 segundos, diz do que se trata: "Lázaro passou quatro dias morto. Na segunda-feira, ele foi trabalhar."
+2. **Uma situação só, que piora.** Duas pessoas conversando, no máximo três. Nada de trocar de assunto a cada cena.
+3. **Cada um quer uma coisa.** Lázaro quer abonar a falta; o chefe quer a regra cumprida. A graça vem do choque.
+4. **Alguém leva o absurdo a sério.** O chefe não se espanta com a ressurreição, só com o atraso. Ninguém no vídeo sabe que é engraçado.
+5. **Fala de gente.** Curta, com interrupção, "é.", "tá." e silêncio. Se parece slogan, reescreva.
+6. **Letreiro não é piada.** Trocar um objeto antigo por um moderno só monta a cena; a risada tem de vir do que a pessoa responde.
+7. **Pausa antes ou depois da melhor fala**, sem música.
+8. **Uma piada volta no fim**, com outro sentido, e o vídeo acaba nela.
+
+Teste: leia só as falas em voz alta, sem imagem. Se não tiver graça assim, o desenho não salva.
+
+Pilotos: `producao/lote-02/11-lazaro.py` e `13-adao.py`. Duram perto de 50 segundos, porque a conversa precisa de espaço.
+
 ## Como cada roteiro é escrito
 
 Uma linha por cena, com cinco colunas: tempo em segundos, movimento de cada personagem, fala, texto na tela, câmera e piada visual. Os movimentos e personagens têm de existir em `personagens2d/`.

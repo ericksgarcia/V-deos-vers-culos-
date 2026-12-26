@@ -160,4 +160,17 @@ def peixe_dentro():
         p.forma([(-1300,-66),(-700,-84),(-200,-62),(300,-86),(800,-64),(1300,-80),(1300,900),(-1300,900)],(176,70,90),3.4,sombra=((110,34,66),(0,-70),(0,600)))
         for x,y,w in((-420,60,150),(330,120,190),(-60,330,260),(520,360,160),(-560,420,190)):p.forma([(x+w*math.cos(g),y+w*.17*math.sin(g)) for g in np.linspace(0,6.283,14,endpoint=False)],(130,196,196),2.6,sombra=((80,140,160),(x,y-20),(x,y+26)));p.risco([(x-w*.5,y-4),(x,y-9),(x+w*.4,y-4)],2.6,(230,250,250),220)
     return interior(((190,80,100),(84,26,56)),((176,70,90),(110,34,66)),d)
-CEN=dict(casa=casa,eden=eden,praia=praia_,mar_aberto=mar_aberto,deserto=deserto,salao=salao,trono=trono,arca=arca,egito=egito,peixe=peixe_dentro,vale=vale)
+def reparticao():
+    """escritorio publico antigo: prateleiras de pergaminho, janela e fila de cordinhas"""
+    def d(c,p,r):
+        for s in(-1,1):
+            x0=s*400
+            for j,y in enumerate((-640,-500,-360,-220)):
+                p.forma([(x0-190,y),(x0+190,y),(x0+190,y+16),(x0-190,y+16)],(128,88,60),2.6,suave=False)
+                for i in range(9):
+                    x=x0-168+i*42+r.uniform(-6,6);h=r.uniform(60,96);co=mix((240,222,180),(206,176,130),r.random());q=p.forma([(x-14,y),(x-14,y-h),(x+14,y-h),(x+14,y)],co,2.2,suave=False,sombra=(mix(co,(90,60,50),.4),(x+12,0),(x-14,0)));p.forma([(x+14*math.cos(g),y-h+6*math.sin(g)) for g in np.linspace(0,6.283,10,endpoint=False)],mix(co,(255,250,230),.4),1.8)
+            p.forma([(x0-206,-720),(x0-190,-720),(x0-190,-70),(x0-206,-70)],(110,74,52),2.6,suave=False);p.forma([(x0+190,-720),(x0+206,-720),(x0+206,-70),(x0+190,-70)],(110,74,52),2.6,suave=False)
+        janela_(c,p,0,-650,190,190,((120,190,220),(230,236,214)),lambda c,p,x,y:nuvem_(p,x-10,y+30,.5))
+        p.forma([(-1300,-150),(1300,-150),(1300,-138),(-1300,-138)],(150,120,110),2,suave=False)
+    return interior(((214,210,184),(150,150,140)),((176,156,140),(120,100,100)),d)
+CEN=dict(reparticao=reparticao,casa=casa,eden=eden,praia=praia_,mar_aberto=mar_aberto,deserto=deserto,salao=salao,trono=trono,arca=arca,egito=egito,peixe=peixe_dentro,vale=vale)

@@ -17,7 +17,8 @@ class Cena:
         s.nome,s.falas,s.atores,s.cam,s.dur,s.antes,s.depois,s.fundo,s.placa,s.sons,s.treme,s.mudo,s.tela,s.leg_y,s.luz=nome,falas,atores,cam,dur,antes,depois,fundo,placa,sons,treme,mudo,tela,leg_y,luz
 def val(v,a):return v(a) if callable(v) else v
 class Filme:
-    def __init__(s,ep,arquivo,papeis,cenas,fundos,fichas={},musica={},pasta=None):
+    def __init__(s,ep,arquivo,papeis,cenas,fundos,fichas={},musica={},pasta=None,aos_poucos=False):
+        s.ap=aos_poucos
         s.ep,s.arq,s.papeis,s.cenas,s.fundos,s.fichas,s.mus=ep,arquivo,papeis,cenas,fundos,fichas,musica;s.pasta=pasta or AQ+'/../producao/lote-01';s.q=f'{s.pasta}/quadros/{ep}';s._f={};s.f0=next(iter(fundos));s._Q=None;s._u={}
         J={}
         for f in glob.glob(s.pasta+'/falas-*.json'):
@@ -82,7 +83,7 @@ class Filme:
                 s_,w0,*r=p;h=t-s.quando(w0,n);y=r[0] if r else 255;tam=r[1] if len(r)>1 else 92;co=r[2] if len(r)>2 else (255,214,74)
                 if h>=0:placa(c,s_,y,h,tam,co)
         for k,b,m in s.FA:
-            if m==n and b-.03<=t<b+s.V[k]['d']+.1:legenda(c,s.V[k]['P'],t-b,C.leg_y,86,s.V[k]['cor'])
+            if m==n and k[0]!='z' and b-.03<=t<b+s.V[k]['d']+.1:legenda(c,s.V[k]['P'],t-b,C.leg_y,86,s.V[k]['cor'],s.ap)
         acaba(c);return o.makeImageSnapshot()
     def trilha(s):
         R=som.R;N=int(s.dur*R)+R;o=np.zeros(N);v=np.zeros(N)
@@ -146,3 +147,18 @@ def feixe(k=1.):
     def f(c,cam,a,u):
         z=min(1,a/.6)*k;c.drawPath(caminho(np.array([(380,-10),(700,-10),(980,1500),(100,1500)],float)),skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kPlus,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,40),Shader=skia.GradientShader.MakeLinear([skia.Point(0,0),skia.Point(0,1500)],[cor((255,236,180),130*z),cor((255,236,180),10*z)])))
     return f
+
+def abertura(*L,y=250,tam=70):
+    """a frase que diz do que se trata o video: faixa no alto, uma linha por vez. L=[(texto,instante)...]"""
+    def f(c,a,u):
+        n=len(L);h=tam*1.34;k=salto(a+.1,.16);c.save();c.translate(W/2,y);c.scale(k,k);p=Pena(c,2);p.forma([(-500,-h*.75),(500,-h*.8),(494,h*(n-.38)),(-496,h*(n-.34))],(255,250,236),7,suave=False)
+        for i,(s,t) in enumerate(L):
+            if a>=t:rotulo(c,s,0,i*h,tam*(1+.14*max(0,1-(a-t)/.12)),(34,24,30) if i%2==0 else (196,40,46))
+        c.restore()
+    return f
+def murro(x,z,pe,z2,pe2,t,x2=None,d=.09):
+    """camera parada que da um zoom seco no instante t"""
+    def f(a):
+        w=min(1,max(0,(a-t)/d));w=w*w*(3-2*w);e=1+.012*a;x2_=x if x2 is None else x2;return(x+(x2_-x)*w,(z+(z2-z)*w)*e,pe+(pe2-pe)*w)
+    return f
+from objetos import rotulo

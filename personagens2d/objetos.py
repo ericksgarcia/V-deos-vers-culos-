@@ -261,3 +261,23 @@ def cartao(n=4,t=0,y=1090):
             elif i==4:rotulo(c,'GRÁTIS',x,25,27,(60,140,80))
         rotulo(c,'5º por nossa conta',0,120,44,(120,80,70))
     return f
+
+# ---------- reparticao
+def balcao(w=300,h=205,s=''):
+    def f(c,p):
+        q=p.forma(R_(-w/2,-h,w/2,0),(168,116,74),4,suave=False,sombra=((112,72,54),(w/2,0),(-w/2,0)));p.dentro(q);[p.risco([(-w/2+i*w/5,-h),(-w/2+i*w/5,0)],2.4,(104,68,50),n=2,ponta=(0,0)) for i in range(1,5)];p.fora();p.forma(R_(-w/2-14,-h-18,w/2+14,-h+6),(206,150,98),4,suave=False,sombra=((150,100,70),(0,-h-18),(0,-h+6)))
+        if s:p.forma(R_(-w*.38,-h*.72,w*.38,-h*.42),(250,242,218),3,suave=False);rotulo(c,s,0,-h*.57,27)
+    return f
+def papel(s1,s2='',k=1.):
+    def f(c,p):c.scale(k,k);p.forma([(-62,-90),(58,-94),(62,66),(-58,70)],(250,244,226),3.2,suave=False,sombra=((214,200,176),(50,0),(-60,0)));rotulo(c,s1,0,-62,21,(170,36,44));rotulo(c,s2,0,-38,17) if s2 else None;[p.risco([(-44,y),(42 if i%3<2 else 0,y)],2.4,(130,110,100),200) for i,y in enumerate(range(-12,50,14))]
+    return f
+def painel(n):
+    def f(c,p):p.forma(R_(-86,-58,86,58),(40,42,54),5,suave=False);rotulo(c,'SENHA',0,-30,30,(230,230,220));rotulo(c,str(n),0,18,66,(255,90,80))
+    return f
+def cones(c,p):
+    for x in(-190,0,190):tubo(p,[(x,0),(x,-150)],10,(200,160,80),5);p.forma(C_(x,-158,13),(222,180,90),3);p.forma(C_(x,0,30,12,.3),(150,120,80),3)
+    for a,b in((-190,0),(0,190)):tubo(p,[(a,-146),((a+b)/2,-104),(b,-146)],9,(170,40,56),5)
+def fita(L=130,co=(240,232,212)):
+    """ponta de faixa de pano voando"""
+    def f(c,p,a):tubo(p,[(0,0),(-L*.35,14+12*S(a*9)),(-L*.7,6+22*S(a*9+1)),(-L,20+30*S(a*9+2))],13,co,5)
+    return f

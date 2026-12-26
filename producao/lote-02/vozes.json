@@ -1,0 +1,265 @@
+{
+ "modelo": "gemini-3.8-flash-tts",
+ "vozes": {
+  "radialista": {
+   "voz": "pt-br-podcaster-4",
+   "falas": [
+    [
+     "11z1",
+     "Lázaro passou quatro dias morto. Na segunda-feira, ele foi trabalhar.",
+     "warm storyteller, fast, amused, deadpan on the second sentence"
+    ],
+    [
+     "13z1",
+     "Adão foi tirar a primeira identidade da história.",
+     "warm storyteller, fast, amused"
+    ],
+    [
+     "11k1",
+     "Chefe! E a vaquinha da coroa de flores?",
+     "gossipy coworker, casual, sticking her nose in"
+    ],
+    [
+     "11k2",
+     "Dez reais de cada um. Só falta o Lázaro.",
+     "gossipy coworker, matter of fact"
+    ]
+   ]
+  },
+  "esperto": {
+   "voz": "pt-br-training-10",
+   "falas": [
+    [
+     "11l1",
+     "Eu tava morto, seu Mateus.",
+     "sincere, tired, natural conversation"
+    ],
+    [
+     "11l2",
+     "Não. Morto. MORTO, morto.",
+     "insisting, trying to be patient"
+    ],
+    [
+     "11l3",
+     "Eu fui enterrado!",
+     "outraged, natural"
+    ],
+    [
+     "11l4",
+     "Era uma caverna! Com uma pedra na porta!",
+     "exasperated, voice rising"
+    ],
+    [
+     "11l5",
+     "Tá aqui o atestado.",
+     "confident, finally relieved"
+    ],
+    [
+     "11l6",
+     "É.",
+     "small, embarrassed"
+    ],
+    [
+     "11l7",
+     "Mas o falecido sou eu!",
+     "shouting, desperate"
+    ],
+    [
+     "11l8",
+     "Assim... <short pause> a gente era bem próximo.",
+     "giving up, embarrassed, hesitant"
+    ],
+    [
+     "11l9",
+     "Vocês fizeram vaquinha pro meu enterro?",
+     "touched, almost crying"
+    ],
+    [
+     "11l10",
+     "Eu tenho que pagar a minha PRÓPRIA coroa?",
+     "incredulous, high pitched"
+    ],
+    [
+     "11l11",
+     "Ai, seu Mateus... eu vou MORRER.",
+     "exhausted, dramatic sigh"
+    ]
+   ]
+  },
+  "velho": {
+   "voz": "pt-br-csagent-9",
+   "falas": [
+    [
+     "11c1",
+     "Quatro dias, Lázaro. Quatro.",
+     "bored grumpy boss, deadpan, slow"
+    ],
+    [
+     "11c2",
+     "Todo mundo aqui tá morto, Lázaro. É segunda-feira.",
+     "bored deadpan boss, not impressed"
+    ],
+    [
+     "11c3",
+     "E não dava pra mandar uma mensagem?",
+     "deadpan, reproachful boss"
+    ],
+    [
+     "11c4",
+     "Aí não pega?",
+     "genuinely curious, deadpan"
+    ],
+    [
+     "11c5",
+     "Isso aqui é um atestado de ÓBITO.",
+     "reading slowly, suspicious"
+    ],
+    [
+     "11c6",
+     "Aqui não fala quando você volta.",
+     "picky bureaucrat, deadpan"
+    ],
+    [
+     "11c7",
+     "Falecimento são dois dias. E só se for parente.",
+     "reciting a rule, bored bureaucrat"
+    ],
+    [
+     "11c8",
+     "E você é parente dele?",
+     "suspicious, deadpan, narrowing eyes"
+    ],
+    [
+     "11c9",
+     "De novo?! <short pause> Dessa vez avisa ANTES!",
+     "outraged boss, shouting"
+    ]
+   ]
+  },
+  "comico": {
+   "voz": "pt-br-storyteller-4",
+   "falas": [
+    [
+     "13a1",
+     "Não tem.",
+     "innocent, simple, friendly"
+    ],
+    [
+     "13a2",
+     "Não, moça. Nunca teve.",
+     "innocent, natural"
+    ],
+    [
+     "13a3",
+     "Que isso, moça! Ele tá em TODO lugar.",
+     "cheerful, proud, warm"
+    ],
+    [
+     "13a4",
+     "Uma semana.",
+     "proud, innocent"
+    ],
+    [
+     "13a5",
+     "Casado!",
+     "very proud, in love"
+    ],
+    [
+     "13a6",
+     "Moça, era ela ou a girafa.",
+     "defensive, matter of fact, comedic"
+    ],
+    [
+     "13a7",
+     "Eu dormi. Quando eu acordei, tava sem uma costela... <short pause> e casado.",
+     "telling a strange story, puzzled, comedic timing"
+    ],
+    [
+     "13a8",
+     "A gente... <short pause> foi despejado.",
+     "voice breaking, about to cry"
+    ],
+    [
+     "13a9",
+     "Por causa de uma fruta.",
+     "crying, ashamed"
+    ],
+    [
+     "13a10",
+     "Caríssima.",
+     "sobbing, very sincere"
+    ],
+    [
+     "13a11",
+     "Moça... só existe eu e a Eva.",
+     "slow, confused, realizing something strange"
+    ],
+    [
+     "13a12",
+     "Quem é a senhora?",
+     "whispering, scared"
+    ]
+   ]
+  },
+  "esposa": {
+   "voz": "pt-br-training-2",
+   "falas": [
+    [
+     "13m1",
+     "Nome da mãe?",
+     "extremely bored public clerk, monotone"
+    ],
+    [
+     "13m2",
+     "Falecida?",
+     "bored clerk, monotone"
+    ],
+    [
+     "13m3",
+     "E o pai? Ausente?",
+     "bored clerk, slightly pitying"
+    ],
+    [
+     "13m4",
+     "Idade?",
+     "bored clerk, monotone"
+    ],
+    [
+     "13m5",
+     "Estado civil?",
+     "bored clerk, monotone"
+    ],
+    [
+     "13m6",
+     "Casou com UMA SEMANA?!",
+     "shocked, dropping the monotone"
+    ],
+    [
+     "13m7",
+     "Conheceu ela onde?",
+     "curious now, gossipy"
+    ],
+    [
+     "13m8",
+     "Seu Adão... o senhor bebeu?",
+     "worried, low voice"
+    ],
+    [
+     "13m9",
+     "Comprovante de residência?",
+     "back to bored monotone"
+    ],
+    [
+     "13m10",
+     "E era cara, essa fruta?",
+     "curious, naive"
+    ],
+    [
+     "13m11",
+     "Tá. Próximo!",
+     "bored clerk, calling loudly"
+    ]
+   ]
+  }
+ }
+}
