@@ -17,8 +17,8 @@ class Cena:
         s.nome,s.falas,s.atores,s.cam,s.dur,s.antes,s.depois,s.fundo,s.placa,s.sons,s.treme,s.mudo,s.tela,s.leg_y,s.luz=nome,falas,atores,cam,dur,antes,depois,fundo,placa,sons,treme,mudo,tela,leg_y,luz
 def val(v,a):return v(a) if callable(v) else v
 class Filme:
-    def __init__(s,ep,arquivo,papeis,cenas,fundos,fichas={},musica={},pasta=None,aos_poucos=False):
-        s.ap=aos_poucos
+    def __init__(s,ep,arquivo,papeis,cenas,fundos,fichas={},musica={},pasta=None,aos_poucos=False,ensaio=None):
+        s.ap=aos_poucos;s.ens=ensaio or {}
         s.ep,s.arq,s.papeis,s.cenas,s.fundos,s.fichas,s.mus=ep,arquivo,papeis,cenas,fundos,fichas,musica;s.pasta=pasta or AQ+'/../producao/lote-01';s.q=f'{s.pasta}/quadros/{ep}';s._f={};s.f0=next(iter(fundos));s._Q=None;s._u={}
         J={}
         for f in glob.glob(s.pasta+'/falas-*.json'):
@@ -27,7 +27,9 @@ class Filme:
         X={};s.V={};usadas=[]
         for C in cenas:
             for z in C.falas:
-                k=z if isinstance(z,str) else z[0];usadas.append(k);n,v=J[k if k in J else k[:-1]];P=papeis[k[0]] if k not in papeis else papeis[k]
+                k=z if isinstance(z,str) else z[0];usadas.append(k)
+                if k in s.ens:P=papeis[k[0]];s.V[k]=dict(ator=P.get('ator'),cor=P['cor'],y=np.zeros(int(s.ens[k]['d']*som.R)),**s.ens[k]);continue
+                n,v=J[k if k in J else k[:-1]];P=papeis[k[0]] if k not in papeis else papeis[k]
                 if n not in X:X[n]=som.le(f'{s.pasta}/bruto-{n}.wav')
                 y,t=som.fala(X[n],som.partes(X[n],v['ini'],v['fim'],P.get('pausa',.16)),P.get('vel',1.08),P.get('semi',0),P.get('filtro',''));s.V[k]=dict(ator=P.get('ator'),cor=P['cor'],y=y,d=len(y)/som.R,P=[(w,t(z_)) for w,z_ in v['palavras']],b=som.boca(y,FPS))
         s.sobra=sorted(set(J)-set(usadas)-{k[:-1] for k in usadas});T=0.;s.t0={};s.tf={};s.FA=[]
@@ -106,6 +108,7 @@ class Filme:
     def resumo(s):print(f'{s.ep}: {s.dur:.2f}s, {len(s.cenas)} cenas',{k:round(v,1) for k,v in s.t0.items()},'SEM USO:' if s.sobra else '',s.sobra or '')
     def comando(s):
         import scipy.io.wavfile as WV;c=sys.argv[1] if len(sys.argv)>1 else 'resumo';s.resumo()
+        if s.ens and c in('tudo','som'):sys.exit('faltam as vozes deste episodio; use folha ou ver')
         if c in('ver','folha'):
             if c=='folha':L=[s.t0[C.nome]+(s.tf[C.nome]-s.t0[C.nome])*f for C in s.cenas for f in(.22,.82)]
             else:L=[float(x) if x[0].isdigit() and '+' not in x and x not in s.t0 else s.t0[x.split('+')[0]]+float((x.split('+')+['.5'])[1]) for x in sys.argv[2].split(',')]

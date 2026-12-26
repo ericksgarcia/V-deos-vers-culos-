@@ -345,13 +345,13 @@ def sol_(oculos=False):
         bola(c,0,0,150,(255,236,150),60);bola(c,0,0,118,(255,232,130),90);[p.forma([(math.cos(g+a*.2)*92+math.sin(g+a*.2)*13,math.sin(g+a*.2)*92-math.cos(g+a*.2)*13),(math.cos(g+a*.2)*138,math.sin(g+a*.2)*138),(math.cos(g+a*.2)*92-math.sin(g+a*.2)*13,math.sin(g+a*.2)*92+math.cos(g+a*.2)*13)],(255,206,80),3,suave=False) for g in np.linspace(0,6.283,13)[:-1]]
         p.forma(C_(0,0,80,80),(255,220,96),4,sombra=((246,176,70),(30,70),(-20,60)))
     return f
-def noite(k=lambda a:1.):
+def noite(k=lambda a:1.,topo=620):
     """escurece a tela e poe lua e estrelas"""
     def f(c,a,u):
         z=k(a)
         if z<=0:return
         c.drawRect(skia.Rect.MakeWH(W,H),skia.Paint(Color=cor((14,16,62),170*z)));r=np.random.default_rng(4)
-        for i in range(40):bola(c,r.uniform(20,W-20),r.uniform(30,620),r.uniform(1.6,4.4),(255,250,220),230*z)
+        for i in range(40):bola(c,r.uniform(20,W-20),r.uniform(30,topo),r.uniform(1.6,4.4),(255,250,220),230*z)
         c.saveLayer(None,None);bola(c,820,270,74,(255,248,214),255*z);c.drawCircle(788,252,66,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kDstOut));c.restore()
     return f
 def tropa(n,x0=-420,x1=420,anda=0.,sem=3,foge=False):
