@@ -29,6 +29,8 @@ Se mudar o desenho, apague os `quadros/*.jpg`: quadro que já existe não é ref
 - `personagens2d/som.py`: tratamento de voz, boca a partir do som, efeitos e música. Tudo por síntese, sem material de terceiros.
 - Acessórios novos: objeto `celular`, `galo` na testa e `fone` de atendente (na ficha do personagem: `'galo':1`, `'fone':1`).
 
+> Os vídeos do lote 01 e do piloto do Golias foram apagados a pedido: eram do humor antigo. Ficaram só o código e as vozes.
+
 ## Lote de episódios (`lote-01`)
 
 Os episódios 01 e 03 a 10 ficam em `lote-01/`, um arquivo pequeno por episódio, e dividem as mesmas 8 gravações.
