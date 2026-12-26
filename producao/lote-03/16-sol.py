@@ -1,12 +1,17 @@
 """O sol parou (Josue 10:12-14). A graca e o sono do vizinho; o milagre e tratado com respeito."""
 from base import *
+import skia
 def sem_sol():V=ce.vale();V[0]=ce.ceu(((64,132,176),(150,196,200),(250,224,170)),sol=None);return V
 CEN['campo']=sem_sol
 J,Q,K='Josué','Pastor','Menino'
 sol=mundo(sol_(),-40,-560,k=.95);tv=lambda c,p:travesseiro(c,p)
 tr=dict(mf=tv,mao_f=(-52,84),ang_f=90,dedos_f=SEG,cam_f=1);so=dict(tr,palp=.5,sob_ang=.8)
 P=dict(p=dict(n=Q,x=-150,y=10,k=so,sempre=1),j=dict(n=J,x=150,y=0,esp=True,k=dict(sorriso=.6)))
-desce=mundo(sol_(),lambda a:-40+80*min(1,a/1.1),lambda a:-560+900*min(1,max(0,a-1.)/.6)**2,k=.95)
+def desce(c,cam,a,u):
+    """o sol se poe atras dos morros: recorta pelo contorno do morro do fundo"""
+    X=np.linspace(-900,900,90);Y=-150-210*(.5+.3*np.sin(X*.0034+3)+.2*np.sin(X*.009+6))+MORRO;P=skia.Path();P.moveTo(-900,-3000);[P.lineTo(float(x),float(y)) for x,y in zip(X,Y)];P.lineTo(900,-3000);P.close()
+    c.save();m=c.getTotalMatrix();cam.poe(c);c.clipPath(P,skia.ClipOp.kIntersect,True);c.setMatrix(m);mundo(sol_(),-40,lambda a:-560+560*min(1,max(0,a-.9)/.75)**1.6,k=.95)(c,cam,a,u);c.restore()
+MORRO=0
 C=conversa(P,[
  ('abre','z1',((-20,1.15,1340),(-20,1.35,1400)),dict(p=('bocejar',tr),j=('olhar ao longe',{})),dict(antes=.05,depois=.15,tela=abertura(('JOSUÉ OROU E O SOL PAROU.',0),('O VIZINHO ACORDAVA CEDO.',2.),tam=60),sons=[(0,plim,.6),(.1,brilho,.4)])),
  ('dez','p1','P!',dict(p=('gritar',tr)),dict(t=1.,treme=[(1.,12)])),
