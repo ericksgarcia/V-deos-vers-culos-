@@ -37,11 +37,11 @@ def ep(n,arq,fundo,z,faixa,P,linhas,abre=None,tras=(),frente=(),fichas={},meio=(
             c=C[-1];c[1].append(i);c[3].update({a:b for a,b in mv.items() if a not in c[3]});[c[4].__setitem__(a,list(c[4].get(a,[]))+b if a in('sons','treme','tras','frente') else b) for a,b in o.items()];continue
         pl=pl or q.upper()
         if pl=='D!':w=o.pop('t',.6);z=meio[1];pl=murro(meio[0],z,meio[2],z*1.2,meio[2]+90,w)
-        if isinstance(pl,str) and pl[0]!='D' and not P[pl[0].lower()].get('n'):o.setdefault('com','')
+        if isinstance(pl,str) and pl[0]!='D' and not (P[pl[0].lower()].get('n') or P[pl[0].lower()].get('d')):o.setdefault('com','')
         C.append([i,[i] if t else [],pl,mv,o])
     if len(sys.argv)>1 and sys.argv[1]=='falas':print(json.dumps([[n+i,*v] for i,v in T.items()],ensure_ascii=False));return
     P=dict(sorted(P.items(),key=lambda x:x[1].get('y',0)))
-    PA={q:dict(ator=p.get('n'),cor=p.get('cor',BR),vel=p.get('vel',VEL.get(p['voz'],1.13)),pausa=p.get('pausa',.24),semi=p.get('semi',0),filtro=p.get('filtro','')) for q,p in P.items()};PA['z']=dict(ator=None,cor=BR,vel=1.13)
+    PA={q:dict(ator=p.get('n'),cor=p.get('cor',BR),vel=p.get('vel',VEL.get(p['voz'],1.13)),pausa=p.get('pausa',.24),semi=p.get('semi',0),filtro=p.get('filtro','')) for q,p in P.items() if 'voz' in p};PA['z']=dict(ator=None,cor=BR,vel=1.13)
     tem=set();[tem.update(json.load(open(f))) for f in glob.glob(pasta+'/falas-*.json')];EN={i:_ensaio(v[1]) for i,v in T.items() if n+i not in tem}
     CS=conversa({q:{'x':0,**p} for q,p in P.items()},[tuple(c) for c in C],tras,frente,meio)
     F=Filme(n,arq,PA,CS,{f:CEN[f] for f in ([fundo] if isinstance(fundo,str) else fundo)},fichas,mus,pasta=pasta,aos_poucos='fixo',ensaio=EN)

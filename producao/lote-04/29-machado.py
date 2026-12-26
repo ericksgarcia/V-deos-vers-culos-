@@ -4,7 +4,7 @@ from roteiro import *
 E_,T_,D_='Eliseu','Tiago','Mateus'
 P=dict(e=dict(n=E_,voz='velho',cor=AZ,x=170,y=0,esp=True),t=dict(n=T_,voz='comico',cor=AM,x=-190,y=10),u=dict(n=D_,voz='nobre',cor=LJ,x=180,y=6,esp=True))
 cab=dict(mt=machado(True,False,-1),**segura(mao_t=(112,8),ang_t=-60));mc=dict(mt=machado(True,True,-1),**segura(mao_t=(112,8),ang_t=-60))
-bo=lambda t0:mundo(machado(False,True),50,lambda a:60 if a<t0 else 36+6*S(a*3),lambda a:-20+8*S(a*2),k=lambda a:1.4 if a>=t0 else .001)
+bo=lambda t0:mundo(machado(False,True),50,lambda a:60 if a<t0 else -20+6*S(a*3),lambda a:-20+8*S(a*2),k=lambda a:1.4 if a>=t0 else .001)
 ep('29','29-machado','praia','O machado caiu no rio. E era emprestado.',('O MACHADO CAIU NO RIO.','E ERA EMPRESTADO.',5),P,[
  ('t','Mestre, aconteceu uma coisa.','nervous young man',('falar',dict(cab,**do)),None,dict(sem='u')),
  ('e','Grave?','calm old teacher',('parado',dict(sob_alt=.5))),

@@ -43,6 +43,19 @@ Os episódios 01 e 03 a 10 ficam em `lote-01/`, um arquivo pequeno por episódio
 
 Quem faz o quê: `personagens2d/filme.py` (cenas, câmera, boca, som e vídeo), `cenarios.py` (10 lugares) e `objetos.py` (os objetos das piadas).
 
+## Lotes 04, 05 e 06: 30 episódios prontos, faltando só a voz
+
+São os episódios 21 a 50, 10 por lote. Cada arquivo é uma tabela: quem fala, o texto, o tom de voz, o gesto e a câmera na mesma linha (`roteiro.py` explica).
+Enquanto não há voz, eles rodam em ensaio, com o tempo de cada fala calculado pelo tamanho do texto. `folhas/` tem uma imagem por episódio, com o começo e o fim de cada cena.
+
+Para terminar um lote (cabe no limite de um dia do Gemini, 10 chamadas):
+
+1. Se algum texto mudou, refazer a lista: `python producao/junta_falas.py producao/lote-04`
+2. Gravar, uma chamada por voz: `python narracao/vozes.py producao/lote-04`
+3. Achar as falas: `python narracao/alinha.py producao/lote-04`
+4. Ver as folhas de novo, porque o tempo real muda um pouco: `python 21-ras.py folha saida.png`
+5. Vídeo pronto: `python 21-ras.py tudo`, e depois `confere.py`
+
 ## Publicação
 
 - `legendas-tiktok.json`: legenda de cada vídeo.

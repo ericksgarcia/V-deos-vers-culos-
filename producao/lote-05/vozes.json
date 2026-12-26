@@ -1,0 +1,980 @@
+{
+ "modelo": "gemini-3.8-flash-tts",
+ "vozes": {
+  "radialista": {
+   "voz": "pt-br-podcaster-4",
+   "falas": [
+    [
+     "31z1",
+     "Dalila perguntou o segredo de Sansão. Quatro vezes. Ele não desconfiou.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "32z1",
+     "Pedro andou sobre as águas. Por uns quatro passos.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "33z1",
+     "O filho gastou a herança inteira. E voltou com um discurso ensaiado.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "34z1",
+     "A mula do profeta empacou três vezes. E ela tinha um bom motivo.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "35z1",
+     "Duas mulheres e um bebê. E um rei com uma ideia assustadora.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "36z1",
+     "A igreja orou a noite toda pra soltarem Pedro. Aí ele bateu na porta.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "37z1",
+     "O plano pra derrubar a muralha era dar uma volta nela. E ficar quieto.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "38z1",
+     "Tomé faltou a uma reunião. Uma só.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "39z1",
+     "Dois homens fizeram casa. Um deles fez questão da vista pro mar.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "40z1",
+     "Moisés recebeu a maior missão da vida. E tentou escapar cinco vezes.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ]
+   ]
+  },
+  "esperto": {
+   "voz": "pt-br-training-10",
+   "falas": [
+    [
+     "32n1",
+     "Pedro, senta.",
+     "tired friend"
+    ],
+    [
+     "32n2",
+     "Leva a corda.",
+     "practical"
+    ],
+    [
+     "32n3",
+     "Não olha pro lado!",
+     "terrified, whisper-shout"
+    ],
+    [
+     "32n4",
+     "NADA!",
+     "bad liar, too loud"
+    ],
+    [
+     "32n5",
+     "E aí? Como foi?",
+     "eager"
+    ],
+    [
+     "33t1",
+     "Que festa é essa?",
+     "suspicious older brother arriving"
+    ],
+    [
+     "33t2",
+     "E cadê o meu novilho?",
+     "slow, sensing disaster"
+    ],
+    [
+     "33t3",
+     "Era meu.",
+     "smelling the barbecue"
+    ],
+    [
+     "37u1",
+     "Ei! Vocês vão atacar ou não?",
+     "guard on the wall, annoyed"
+    ],
+    [
+     "37u2",
+     "Eles tão me ignorando.",
+     "genuinely hurt"
+    ],
+    [
+     "37u3",
+     "Bom dia, vizinhos! Mais uma voltinha?",
+     "friendly now, waving"
+    ],
+    [
+     "37u4",
+     "Era só ter pedido.",
+     "covered in dust, sincere"
+    ],
+    [
+     "38n1",
+     "ELE TÁ VIVO!",
+     "shaking with joy"
+    ],
+    [
+     "38n2",
+     "Você saiu, ele chegou.",
+     "wincing"
+    ],
+    [
+     "38n3",
+     "Tomé, acabou o pão.",
+     "a week later, hungry"
+    ]
+   ]
+  },
+  "velho": {
+   "voz": "pt-br-csagent-9",
+   "falas": [
+    [
+     "32t1",
+     "Vai aonde? É ÁGUA.",
+     "deadpan pessimist"
+    ],
+    [
+     "32t2",
+     "Então leva o André.",
+     "flat"
+    ],
+    [
+     "32t3",
+     "Eu falei da corda.",
+     "calm, I told you so"
+    ],
+    [
+     "32t4",
+     "Eu contei três.",
+     "petty"
+    ],
+    [
+     "32t5",
+     "Alguém tinha que cuidar do barco.",
+     "looking away, ashamed"
+    ],
+    [
+     "33a1",
+     "FILHO!",
+     "overjoyed father, crying"
+    ],
+    [
+     "33a2",
+     "Traz a melhor roupa!",
+     "shouting orders, joyful"
+    ],
+    [
+     "33a3",
+     "E um anel!",
+     "not listening, ecstatic"
+    ],
+    [
+     "33a4",
+     "E mata o novilho gordo!",
+     "triumphant"
+    ],
+    [
+     "33a5",
+     "O gordo.",
+     "tender, solemn"
+    ],
+    [
+     "33a6",
+     "Você estava perdido, e foi achado.",
+     "moved, crying softly"
+    ],
+    [
+     "33a7",
+     "O teu irmão voltou!",
+     "happy"
+    ],
+    [
+     "33a8",
+     "Filho, tudo que é meu é teu.",
+     "gentle, sincere"
+    ],
+    [
+     "39o1",
+     "Eu ainda tô cavando.",
+     "calm, working"
+    ],
+    [
+     "39o2",
+     "Pra chegar na rocha.",
+     "simple"
+    ],
+    [
+     "39o3",
+     "É.",
+     "dry"
+    ],
+    [
+     "39o4",
+     "Dá pra ver.",
+     "looking the house over, polite"
+    ],
+    [
+     "39o5",
+     "O mar também tem vista pra você.",
+     "gentle warning"
+    ],
+    [
+     "39o6",
+     "Entra na minha.",
+     "urgent, kind"
+    ],
+    [
+     "39o7",
+     "Cadê a casa?",
+     "already knowing"
+    ],
+    [
+     "39o8",
+     "Entra. Mas tira a sandália.",
+     "warm host"
+    ],
+    [
+     "39o9",
+     "Aqui não entra areia.",
+     "satisfied, deadpan"
+    ],
+    [
+     "40m1",
+     "Eu falei que eu não sei falar.",
+     "defensive"
+    ],
+    [
+     "40m2",
+     "Falando.",
+     "realizing"
+    ],
+    [
+     "40m3",
+     "Falei.",
+     "modest, a little proud"
+    ],
+    [
+     "40m4",
+     "Aí eu disse que ninguém ia acreditar em mim.",
+     "continuing, embarrassed"
+    ],
+    [
+     "40m5",
+     "Aí o meu cajado virou cobra.",
+     "as if it were a small detail"
+    ],
+    [
+     "40m6",
+     "Eu corri.",
+     "honest"
+    ],
+    [
+     "40m7",
+     "Aí eu pedi pra mandar outra pessoa.",
+     "whispering, ashamed"
+    ],
+    [
+     "40m8",
+     "Ele disse que vai comigo.",
+     "quiet, moved, sincere"
+    ],
+    [
+     "40m9",
+     "Vai. E quem vai falar é o Arão.",
+     "suddenly cheerful"
+    ],
+    [
+     "40m10",
+     "Eu ia te contar no jantar.",
+     "guilty, looking away"
+    ]
+   ]
+  },
+  "comico": {
+   "voz": "pt-br-storyteller-4",
+   "falas": [
+    [
+     "33f1",
+     "Pai, eu pequei contra o céu e contra o senhor.",
+     "solemn, rehearsed"
+    ],
+    [
+     "33f2",
+     "Calma, pai. Tem mais.",
+     "polite, finding his place in the text"
+    ],
+    [
+     "33f3",
+     "Eu já não sou digno de...",
+     "solemn again"
+    ],
+    [
+     "33f4",
+     "Pai, eu ensaiei três dias.",
+     "a bit hurt"
+    ],
+    [
+     "33f5",
+     "Deixa eu terminar, por favor?",
+     "pleading"
+    ],
+    [
+     "33f6",
+     "O gordo?",
+     "stops, hungry, whisper"
+    ],
+    [
+     "33f7",
+     "Terminei.",
+     "instant, throws the speech away"
+    ],
+    [
+     "33f8",
+     "Tá muito bom, viu?",
+     "mouth full, sincere"
+    ],
+    [
+     "37t1",
+     "General, qual é o plano?",
+     "eager soldier"
+    ],
+    [
+     "37t2",
+     "E depois?",
+     "excited"
+    ],
+    [
+     "37t3",
+     "E a muralha?",
+     "confused"
+    ],
+    [
+     "37t4",
+     "Posso responder?",
+     "whispering"
+    ],
+    [
+     "37t5",
+     "Sexto dia. Eu já tô me apegando às pedras.",
+     "exhausted"
+    ],
+    [
+     "37t6",
+     "Ah, gritar é fácil. Eu tô guardando faz uma semana.",
+     "through gritted teeth"
+    ],
+    [
+     "37t7",
+     "AAAAAAH!",
+     "a week of frustration in one scream"
+    ],
+    [
+     "38t1",
+     "Eu fui comprar pão.",
+     "casual, holding bread"
+    ],
+    [
+     "38t2",
+     "Quem?",
+     "clueless"
+    ],
+    [
+     "38t3",
+     "Aqui? Quando?",
+     "starting to worry"
+    ],
+    [
+     "38t4",
+     "Eu demorei vinte minutos.",
+     "stunned"
+    ],
+    [
+     "38t5",
+     "Eu só acredito vendo.",
+     "hurt, arms down"
+    ],
+    [
+     "38t6",
+     "Ninguém sai. Tem oito dias que eu não pisco.",
+     "sleepless, paranoid"
+    ],
+    [
+     "38t7",
+     "Meu Senhor e meu Deus!",
+     "broken with awe, crying, sincere"
+    ],
+    [
+     "38t8",
+     "Acredito. Mas o pão, agora, é você que busca.",
+     "happy, wiping tears, firm"
+    ],
+    [
+     "39v1",
+     "Terminei a minha!",
+     "proud, cheerful"
+    ],
+    [
+     "39v2",
+     "Cavando pra quê?",
+     "amused"
+    ],
+    [
+     "39v3",
+     "A areia é bem mais macia!",
+     "giving friendly advice"
+    ],
+    [
+     "39v4",
+     "E eu fiz em dois dias!",
+     "proud"
+    ],
+    [
+     "39v5",
+     "E tem vista pro mar!",
+     "selling it"
+    ],
+    [
+     "39v6",
+     "Que nuvem é aquela?",
+     "curious"
+    ],
+    [
+     "39v7",
+     "Não precisa! A minha tá bem fir...",
+     "confident, cut off suddenly"
+    ],
+    [
+     "39v8",
+     "Oi.",
+     "tiny, soaked, holding a doorknob"
+    ],
+    [
+     "39v9",
+     "Foi morar no mar.",
+     "processing it"
+    ],
+    [
+     "39v10",
+     "Por quê?",
+     "sniffling"
+    ],
+    [
+     "40a1",
+     "Oi? Eu vou aonde?",
+     "happy, arriving with no idea"
+    ]
+   ]
+  },
+  "nobre": {
+   "voz": "pt-br-storyteller-2",
+   "falas": [
+    [
+     "31s1",
+     "Com corda nova.",
+     "happy, helpful strongman"
+    ],
+    [
+     "31s2",
+     "Ué. Quem me amarrou?",
+     "sincerely puzzled"
+    ],
+    [
+     "31s3",
+     "Usada, não. Tem que trançar o cabelo.",
+     "explaining kindly"
+    ],
+    [
+     "31s4",
+     "De novo? Que azar o seu, amor.",
+     "sympathetic, clueless"
+    ],
+    [
+     "31s5",
+     "Você me AMARROU!",
+     "incredulous"
+    ],
+    [
+     "31s6",
+     "É o cabelo.",
+     "giving in, sigh"
+    ],
+    [
+     "31s7",
+     "Que tesoura é essa?",
+     "relaxed, curious"
+    ],
+    [
+     "31r1",
+     "Amor... tá batendo um ventinho.",
+     "trusting, slowly touching his head"
+    ],
+    [
+     "32g1",
+     "Eu vou.",
+     "heroic, chest out"
+    ],
+    [
+     "32g2",
+     "Ele me chamou!",
+     "thrilled"
+    ],
+    [
+     "32g3",
+     "Não preciso de corda.",
+     "overconfident"
+    ],
+    [
+     "32g4",
+     "Gente... GENTE! Eu tô ANDANDO!",
+     "whisper growing into pure joy"
+    ],
+    [
+     "32g5",
+     "O que é que tem do lado?",
+     "smile fading"
+    ],
+    [
+     "32g6",
+     "Isso é uma ONDA?",
+     "voice cracking"
+    ],
+    [
+     "32g7",
+     "Senhor, me SALVA!",
+     "desperate, real"
+    ],
+    [
+     "32g8",
+     "Foi ótimo. Quatro passos.",
+     "soaked, proud"
+    ],
+    [
+     "32g9",
+     "E VOCÊ deu quantos?",
+     "sharp, victorious"
+    ],
+    [
+     "34b1",
+     "Anda!",
+     "bossy, irritated prophet"
+    ],
+    [
+     "34b2",
+     "Anda LOGO!",
+     "louder"
+    ],
+    [
+     "34b3",
+     "Você tá me fazendo de bobo!",
+     "furious"
+    ],
+    [
+     "34b4",
+     "Você FALA?!",
+     "screaming"
+    ],
+    [
+     "34b5",
+     "Nunca.",
+     "admitting"
+    ],
+    [
+     "34b6",
+     "Que você tá cansada?",
+     "sincere guess"
+    ],
+    [
+     "34v1",
+     "Ah.",
+     "tiny, terrified"
+    ],
+    [
+     "34b7",
+     "Desculpa. Você salvou a minha vida.",
+     "humbled, sincere"
+    ],
+    [
+     "35k1",
+     "Fácil. Traz a espada.",
+     "relaxed wise king"
+    ],
+    [
+     "35k2",
+     "Metade pra cada uma.",
+     "reasonable tone, sword in hand"
+    ],
+    [
+     "35k3",
+     "Interessante.",
+     "quiet, observing"
+    ],
+    [
+     "35k4",
+     "O filho é dela. Mãe não aceita metade.",
+     "firm, warm verdict"
+    ],
+    [
+     "35k5",
+     "Claro que não.",
+     "offended, sword still up"
+    ],
+    [
+     "35k6",
+     "Ah. Desculpa.",
+     "just noticing"
+    ],
+    [
+     "35k7",
+     "Traz a espada.",
+     "tired, instant"
+    ]
+   ]
+  },
+  "nobre2": {
+   "voz": "pt-br-storyteller-2",
+   "falas": [
+    [
+     "36g1",
+     "É o Pedro.",
+     "whispering, urgent"
+    ],
+    [
+     "36g2",
+     "Rode? A porta.",
+     "waiting, confused"
+    ],
+    [
+     "36g3",
+     "Gente? Eu tô meio que fugindo.",
+     "whisper-shout, looking around"
+    ],
+    [
+     "36g4",
+     "Vocês não estavam orando por isso?",
+     "tired, baffled"
+    ],
+    [
+     "37j1",
+     "A gente anda em volta.",
+     "calm general"
+    ],
+    [
+     "37j2",
+     "Depois vai pra casa.",
+     "completely serious"
+    ],
+    [
+     "37j3",
+     "Amanhã, de novo.",
+     "calm"
+    ],
+    [
+     "37j4",
+     "Não pode falar.",
+     "whispering back"
+    ],
+    [
+     "37j5",
+     "Amanhã são sete voltas. Aí você grita.",
+     "commanding"
+    ],
+    [
+     "38g1",
+     "Tomé! Você não sabe o que perdeu!",
+     "bursting with news"
+    ],
+    [
+     "38g2",
+     "O Senhor! Ele veio aqui!",
+     "crying with joy"
+    ],
+    [
+     "38g3",
+     "Foi nesses vinte.",
+     "very gentle, painful"
+    ],
+    [
+     "38g4",
+     "Tomé, vira pra trás.",
+     "whispering, awed"
+    ],
+    [
+     "38g5",
+     "E agora? Acredita?",
+     "warm, teasing"
+    ]
+   ]
+  },
+  "esposa": {
+   "voz": "pt-br-training-2",
+   "falas": [
+    [
+     "31l1",
+     "Amor... como faz pra te prender?",
+     "sweet, seductive, fake casual"
+    ],
+    [
+     "31l2",
+     "Sansão, os inimigos!",
+     "fake alarm, theatrical"
+    ],
+    [
+     "31l3",
+     "Não sei. E se fosse corda usada?",
+     "innocent voice, taking notes"
+    ],
+    [
+     "31l4",
+     "Sansão, os inimigos!",
+     "same fake alarm"
+    ],
+    [
+     "31l5",
+     "Você mentiu pra mim!",
+     "offended, crocodile tears"
+    ],
+    [
+     "31l6",
+     "Quem ama, conta.",
+     "pouting, manipulative"
+    ],
+    [
+     "31l7",
+     "Deita aqui no meu colo.",
+     "too sweet"
+    ],
+    [
+     "31l8",
+     "Só as pontinhas.",
+     "smiling, chilling"
+    ],
+    [
+     "35o1",
+     "É meu.",
+     "cold"
+    ],
+    [
+     "35o2",
+     "Justo.",
+     "satisfied nod"
+    ],
+    [
+     "35o3",
+     "Eu fico com a metade de cima.",
+     "negotiating"
+    ],
+    [
+     "35o4",
+     "Majestade, e a cabra? A gente também divide.",
+     "already pointing"
+    ],
+    [
+     "36m1",
+     "Agora não, menina. A gente tá orando.",
+     "eyes closed, annoyed"
+    ],
+    [
+     "36m2",
+     "Pra Deus soltar o Pedro.",
+     "devout, obvious"
+    ],
+    [
+     "36m3",
+     "Então ora com mais fé.",
+     "not listening, sweet"
+    ],
+    [
+     "36m4",
+     "Deve ser o anjo dele.",
+     "calm theology"
+    ],
+    [
+     "36m5",
+     "PEDRO?!",
+     "opens the door, scream"
+    ],
+    [
+     "36m6",
+     "Estava. Mas eu não achei que era pra hoje.",
+     "ashamed, honest"
+    ],
+    [
+     "40r1",
+     "Deus te chamou, e você falou que NÃO?",
+     "big sister, scandalized"
+    ],
+    [
+     "40r2",
+     "E você falou isso falando?",
+     "trap set"
+    ],
+    [
+     "40r3",
+     "E falou bonito, aposto.",
+     "proud despite herself"
+    ],
+    [
+     "40r4",
+     "E aí?",
+     "leaning in"
+    ],
+    [
+     "40r5",
+     "E você acreditou?",
+     "hopeful"
+    ],
+    [
+     "40r6",
+     "Moisés!",
+     "disappointed sister"
+    ],
+    [
+     "40r7",
+     "Você pediu isso pra quem?!",
+     "horrified"
+    ],
+    [
+     "40r8",
+     "Então pronto. Vai dar certo.",
+     "tender"
+    ]
+   ]
+  },
+  "crianca": {
+   "voz": "pt-br-training-7",
+   "falas": [
+    [
+     "35m1",
+     "Esse filho é meu!",
+     "desperate young mother"
+    ],
+    [
+     "35m2",
+     "Pra QUÊ?",
+     "alarmed"
+    ],
+    [
+     "35m3",
+     "JUSTO?!",
+     "screaming"
+    ],
+    [
+     "35m4",
+     "Não corta! Dá pra ela! Deixa ele viver!",
+     "crying, giving him up"
+    ],
+    [
+     "35m5",
+     "Obrigada, meu rei!",
+     "sobbing with relief"
+    ],
+    [
+     "35m6",
+     "Mas... o senhor ia cortar mesmo?",
+     "small, worried"
+    ],
+    [
+     "35m7",
+     "Então pode abaixar a espada?",
+     "polite, nervous"
+    ],
+    [
+     "36r1",
+     "Quem é?",
+     "curious little girl"
+    ],
+    [
+     "36r2",
+     "O PEDRO?!",
+     "explodes with joy"
+    ],
+    [
+     "36r3",
+     "Gente! O Pedro tá na porta!",
+     "out of breath"
+    ],
+    [
+     "36r4",
+     "Pelo quê?",
+     "innocent"
+    ],
+    [
+     "36r5",
+     "Mas ele tá SOLTO!",
+     "exasperated kid"
+    ],
+    [
+     "36r6",
+     "E anjo bate na porta?",
+     "skeptical"
+    ],
+    [
+     "36r7",
+     "Posso abrir a porta agora?",
+     "sweet, being good"
+    ]
+   ]
+  },
+  "maquina": {
+   "voz": "pt-br-csagent-5",
+   "falas": [
+    [
+     "34m1",
+     "Não.",
+     "bored deep donkey voice, deadpan"
+    ],
+    [
+     "34m2",
+     "O que foi que eu te fiz?",
+     "hurt but calm"
+    ],
+    [
+     "34m3",
+     "Moço, você tá discutindo com uma mula.",
+     "slow, tired"
+    ],
+    [
+     "34m4",
+     "Demorou, né?",
+     "dry"
+    ],
+    [
+     "34m5",
+     "Em todos esses anos, eu já parei assim?",
+     "patient, like a therapist"
+    ],
+    [
+     "34m6",
+     "E hoje, três vezes. O que isso te diz?",
+     "leading him to the answer"
+    ],
+    [
+     "34m7",
+     "Olha pra trás, profeta.",
+     "resigned sigh"
+    ],
+    [
+     "34m8",
+     "É. Ah.",
+     "flat echo"
+    ],
+    [
+     "34m9",
+     "Eu aceito em cenoura.",
+     "businesslike"
+    ]
+   ]
+  }
+ }
+}

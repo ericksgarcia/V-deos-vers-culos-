@@ -48,7 +48,7 @@ Pilotos: `producao/lote-02/11-lazaro.py` e `13-adao.py`. Duram perto de 50 segun
 
 `# número | título | passagem | cenário | quem aparece`. `Marta=Vizinha` quer dizer: usar o desenho da Marta no papel de vizinha. `z:` é a frase de abertura, narrada e escrita. Entre parênteses vai a ação, que não é falada. Bicho falante precisa ser desenhado como objeto, como o corvo do 17. Ao produzir, anote o número aqui embaixo.
 
-Já produzidos do estoque: nenhum.
+Já usados do estoque (montados nos lotes 04, 05 e 06, esperando a voz): 009, 012, 014, 015, 016, 018, 021, 022, 023, 024, 027, 029, 030, 032, 034, 036, 040, 045, 046, 047, 050, 053, 058, 060, 063, 071, 072, 078, 088, 091.
 
 ## Formato antigo (lote 01)
 

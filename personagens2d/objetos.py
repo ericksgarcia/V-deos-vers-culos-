@@ -109,7 +109,7 @@ def espelho(vira=1.):
 def porta(aberta=0.,txt='PUXE'):
     def f(c,p):
         p.forma(R_(-126,-480,126,0),(60,40,44),4,suave=False);k=1-.75*aberta;q=p.forma([(-112,-466),(-112+224*k,-466-20*aberta),(-112+224*k,20*aberta),(-112,0)],(150,96,62),4,suave=False,sombra=((96,56,46),(100,0),(-110,0)));p.dentro(q);[p.risco([(-112+224*k*j/4,-460),(-112+224*k*j/4,-4)],3,(80,48,40),n=2,ponta=(0,0)) for j in(1,2,3)];p.fora()
-        if k>.6:p.forma(R_(-60,-330,60,-270),(246,236,206),3.4,suave=False);rotulo(c,txt,0,-300,38,(170,40,44))
+        if k>.6:w_=max(60,skia.Font(_t(),38).measureText(txt)/2+16);p.forma(R_(-w_,-330,w_,-270),(246,236,206),3.4,suave=False);rotulo(c,txt,0,-300,38,(170,40,44))
         bola(c,-112+196*k,-220,11,(24,14,14));bola(c,-112+196*k,-220,8,(222,172,74))
     return f
 def portoes(c,p):

@@ -1,0 +1,920 @@
+{
+ "modelo": "gemini-3.8-flash-tts",
+ "vozes": {
+  "radialista": {
+   "voz": "pt-br-podcaster-4",
+   "falas": [
+    [
+     "21z1",
+     "O Egito encheu de rã. E o Faraó pôde escolher o dia de acabar com aquilo.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "22z1",
+     "Jesus foi visitar três irmãos. Só uma foi pra cozinha.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "23z1",
+     "Golias desafiou um exército por quarenta dias. Mandaram o entregador de queijo.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "24z1",
+     "A viúva só tinha um restinho de óleo. Aí o profeta mandou pedir pote emprestado.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "25z1",
+     "José ganhou uma roupa nova. Os irmãos ganharam um motivo.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "26z1",
+     "Zaqueu era rico, baixinho e queria ver Jesus. Então ele subiu numa árvore.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "27z1",
+     "O rei jogou três homens na fornalha. Depois foi conferir a conta.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "28z1",
+     "Noemi mandou a nora embora. A nora tinha outros planos.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "29z1",
+     "O machado caiu no rio. E era emprestado.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "30z1",
+     "O juiz não tinha medo de ninguém. Até conhecer essa viúva.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ]
+   ]
+  },
+  "esperto": {
+   "voz": "pt-br-training-10",
+   "falas": [
+    [
+     "25u1",
+     "Tem umas sete cores aí.",
+     "irritated, sarcastic brother"
+    ],
+    [
+     "25u2",
+     "Não conta.",
+     "quick, tired"
+    ],
+    [
+     "25u3",
+     "Não conta.",
+     "through his teeth"
+    ],
+    [
+     "25u4",
+     "Melhor que esse?",
+     "dangerously calm"
+    ],
+    [
+     "25u5",
+     "José, vem ver uma coisa aqui no poço.",
+     "fake sweet, sinister friendly"
+    ],
+    [
+     "26q1",
+     "Eu te pago. Quanto é?",
+     "businessman, hurried"
+    ],
+    [
+     "26q2",
+     "Sou.",
+     "proud, then regrets it"
+    ],
+    [
+     "26q3",
+     "Isso é um roubo!",
+     "outraged"
+    ],
+    [
+     "26q4",
+     "Tô vendo a vista.",
+     "trying to look dignified"
+    ],
+    [
+     "26q5",
+     "Gente. Ele olhou pra cá.",
+     "sudden awe, whispering"
+    ],
+    [
+     "26q6",
+     "Ele falou o meu NOME!",
+     "overwhelmed joy"
+    ],
+    [
+     "26q7",
+     "Que hoje vai jantar na minha casa!",
+     "laughing and crying"
+    ],
+    [
+     "26q8",
+     "Eu vou devolver tudo que eu tirei. Quatro vezes mais!",
+     "determined, new man"
+    ],
+    [
+     "27m1",
+     "Isso!",
+     "cheerful confirmation"
+    ],
+    [
+     "27m2",
+     "Tá agradável.",
+     "relaxed, like at a spa"
+    ],
+    [
+     "27m3",
+     "Agora?",
+     "disappointed"
+    ],
+    [
+     "27m4",
+     "Já o senhor...",
+     "hesitant, polite"
+    ]
+   ]
+  },
+  "velho": {
+   "voz": "pt-br-csagent-9",
+   "falas": [
+    [
+     "21m1",
+     "Deus tira. O senhor só escolhe a hora.",
+     "calm old man, patient"
+    ],
+    [
+     "21m2",
+     "Quando o senhor quer?",
+     "calm, simple question"
+    ],
+    [
+     "21m3",
+     "Dá pra ser agora.",
+     "gentle, helpful"
+    ],
+    [
+     "24e1",
+     "O que a senhora tem em casa?",
+     "calm prophet"
+    ],
+    [
+     "24e2",
+     "Pede pote pros vizinhos. Vazio.",
+     "practical"
+    ],
+    [
+     "24e3",
+     "Pede muitos.",
+     "smiling, mysterious"
+    ],
+    [
+     "25r1",
+     "Pra mim ele deu uma pá.",
+     "bitter, flat"
+    ],
+    [
+     "25r2",
+     "Ele contou.",
+     "defeated"
+    ],
+    [
+     "25r3",
+     "Fazendo o quê?",
+     "already knows the answer"
+    ],
+    [
+     "25r4",
+     "É.",
+     "dry, looking at camera"
+    ],
+    [
+     "29e1",
+     "Grave?",
+     "calm old teacher"
+    ],
+    [
+     "29e2",
+     "Que machado?",
+     "puzzled"
+    ],
+    [
+     "29e3",
+     "Caiu onde?",
+     "sigh, patient"
+    ],
+    [
+     "29e4",
+     "Me dá um graveto.",
+     "calm"
+    ],
+    [
+     "29e5",
+     "Pega.",
+     "casual"
+    ],
+    [
+     "29e6",
+     "Esse boia. Pega.",
+     "patient, amused"
+    ]
+   ]
+  },
+  "comico": {
+   "voz": "pt-br-storyteller-4",
+   "falas": [
+    [
+     "21a1",
+     "Amanhã?!",
+     "shocked, voice cracks"
+    ],
+    [
+     "21a2",
+     "Tem uma na sua coroa.",
+     "whispering, worried"
+    ],
+    [
+     "21a3",
+     "O senhor vai dormir com elas?",
+     "sincere, concerned"
+    ],
+    [
+     "21a4",
+     "Dez da noite.",
+     "sleepy, matter of fact"
+    ],
+    [
+     "22l1",
+     "O cheiro tá ótimo.",
+     "sincere, slow, harmless"
+    ],
+    [
+     "22l2",
+     "E aí? Falou?",
+     "curious, gentle"
+    ],
+    [
+     "22l3",
+     "Senta, então.",
+     "kind"
+    ],
+    [
+     "23i1",
+     "Eu.",
+     "small, simple, brave"
+    ],
+    [
+     "23i2",
+     "Aqui embaixo.",
+     "polite"
+    ],
+    [
+     "23i3",
+     "Mais embaixo.",
+     "patient"
+    ],
+    [
+     "23i4",
+     "Eu vim trazer queijo.",
+     "sincere, friendly"
+    ],
+    [
+     "23i5",
+     "Não. Você falou mal do meu Deus.",
+     "serious now, firm"
+    ],
+    [
+     "23i6",
+     "O pau é pra ovelha.",
+     "calm, explaining"
+    ],
+    [
+     "23i7",
+     "Pra você é a pedra.",
+     "calm, deadpan"
+    ],
+    [
+     "23i8",
+     "Moço?",
+     "innocent, slightly worried"
+    ],
+    [
+     "23i9",
+     "Alguém ainda quer o queijo?",
+     "innocent, to the crowd"
+    ],
+    [
+     "25j1",
+     "Gente, tô normal?",
+     "happy, naive show-off"
+    ],
+    [
+     "25j2",
+     "O pai que deu!",
+     "proud, sweet"
+    ],
+    [
+     "25j3",
+     "Ah, e eu tive um sonho!",
+     "cheerful"
+    ],
+    [
+     "25j4",
+     "Vocês eram feixes de trigo.",
+     "dreamy storyteller"
+    ],
+    [
+     "25j5",
+     "E se curvavam pra mim!",
+     "delighted, no malice"
+    ],
+    [
+     "25j6",
+     "Aí eu tive outro!",
+     "even happier"
+    ],
+    [
+     "25j7",
+     "Muito! Tinha até o sol e a lua!",
+     "thrilled"
+    ],
+    [
+     "25j8",
+     "Adivinha.",
+     "playful, giggling"
+    ],
+    [
+     "25j9",
+     "Opa! É surpresa?",
+     "innocent, excited"
+    ],
+    [
+     "27s1",
+     "Três!",
+     "cheerful, helpful, from a distance"
+    ],
+    [
+     "27s2",
+     "Deus mandou.",
+     "simple, reverent, warm"
+    ],
+    [
+     "27s3",
+     "Ah, deu pra sentir. Obrigado.",
+     "sincerely grateful"
+    ],
+    [
+     "27s4",
+     "Tá pegando fogo na barba.",
+     "kind, helpful, casual"
+    ],
+    [
+     "29t1",
+     "Mestre, aconteceu uma coisa.",
+     "nervous young man"
+    ],
+    [
+     "29t2",
+     "Depende. O senhor conhece o dono do machado?",
+     "stalling, guilty"
+    ],
+    [
+     "29t3",
+     "O que eu não tenho mais.",
+     "ashamed, tiny voice"
+    ],
+    [
+     "29t4",
+     "Ali. Fez um glub bem definitivo.",
+     "grim, precise"
+    ],
+    [
+     "29t5",
+     "Mestre... ele tá BOIANDO.",
+     "stunned"
+    ],
+    [
+     "29t6",
+     "Mas ferro não boia!",
+     "scientific crisis"
+    ],
+    [
+     "29t7",
+     "Aqui! Inteirinho!",
+     "too fast, fake smile"
+    ],
+    [
+     "29t8",
+     "Eu lavei.",
+     "frozen, lying badly"
+    ],
+    [
+     "29t9",
+     "Não. Não, senhor. Obrigado.",
+     "traumatized, looking at the river"
+    ],
+    [
+     "30s1",
+     "Doutor, ela trouxe almoço.",
+     "whispering, scared clerk"
+    ],
+    [
+     "30s2",
+     "Que paz, né?",
+     "relieved"
+    ]
+   ]
+  },
+  "nobre": {
+   "voz": "pt-br-storyteller-2",
+   "falas": [
+    [
+     "21f1",
+     "TIRA essas rãs daqui!",
+     "furious king, panicking"
+    ],
+    [
+     "21f2",
+     "Eu escolho?",
+     "flattered, surprised"
+    ],
+    [
+     "21f3",
+     "Amanhã.",
+     "proud, decisive, very pleased with himself"
+    ],
+    [
+     "21f4",
+     "Eu já falei. Amanhã.",
+     "stubborn king, offended"
+    ],
+    [
+     "21f5",
+     "Eu sei.",
+     "cold, dignified, pretending it is fine"
+    ],
+    [
+     "21f6",
+     "É só uma noite. Passa rápido.",
+     "overconfident"
+    ],
+    [
+     "21f7",
+     "Arão! Que horas são?",
+     "exhausted, sleepless, whispering"
+    ],
+    [
+     "21f8",
+     "Falta muito pra amanhã?",
+     "broken, about to cry"
+    ],
+    [
+     "23g1",
+     "Quem vai lutar comigo?!",
+     "huge bully, booming"
+    ],
+    [
+     "23g2",
+     "Quem falou?",
+     "confused giant"
+    ],
+    [
+     "23g3",
+     "Onde?",
+     "confused, looking around"
+    ],
+    [
+     "23g4",
+     "Isso é uma criança?",
+     "insulted"
+    ],
+    [
+     "23g5",
+     "Então deixa o queijo e vai embora.",
+     "tempted, trying to be tough"
+    ],
+    [
+     "23g6",
+     "E você vai fazer o quê? Com esse pauzinho?",
+     "mocking laugh"
+    ],
+    [
+     "23g7",
+     "Que pedra?",
+     "suddenly unsure"
+    ],
+    [
+     "27k1",
+     "Quantos a gente jogou?",
+     "puzzled king"
+    ],
+    [
+     "27k2",
+     "Eu tô vendo quatro.",
+     "slow, uneasy"
+    ],
+    [
+     "27k3",
+     "E quem é o quarto?!",
+     "scared"
+    ],
+    [
+     "27k4",
+     "Vocês não estão QUEIMANDO?",
+     "losing his mind"
+    ],
+    [
+     "27k5",
+     "Eu mandei esquentar sete vezes mais!",
+     "personally offended"
+    ],
+    [
+     "27k6",
+     "Saiam já daí!",
+     "commanding, desperate"
+    ],
+    [
+     "27k7",
+     "AGORA!",
+     "screaming"
+    ],
+    [
+     "27k8",
+     "Nem cheiro de fumaça.",
+     "sniffing, astonished"
+    ],
+    [
+     "27k9",
+     "O que tem?",
+     "proud, unaware"
+    ],
+    [
+     "29u1",
+     "E aí, cadê o meu machado?",
+     "loud cheerful owner"
+    ],
+    [
+     "29u2",
+     "E por que ele tá molhado?",
+     "suspicious"
+    ],
+    [
+     "29u3",
+     "Que capricho! Leva o serrote também!",
+     "delighted, generous"
+    ],
+    [
+     "30j1",
+     "Volta amanhã.",
+     "bored judge, not looking up"
+    ],
+    [
+     "30j2",
+     "Já é amanhã?",
+     "confused"
+    ],
+    [
+     "30j3",
+     "Então volta semana que vem.",
+     "annoyed"
+    ],
+    [
+     "30j4",
+     "Ai! Que susto!",
+     "jump scare, yelping"
+    ],
+    [
+     "30j5",
+     "Aqui é a minha CASA!",
+     "losing it"
+    ],
+    [
+     "30j6",
+     "ASSINA! Dá tudo pra ela!",
+     "complete breakdown"
+    ],
+    [
+     "30j7",
+     "Que horas ela costuma vir?",
+     "quiet, lonely, looking at the door"
+    ]
+   ]
+  },
+  "esposa": {
+   "voz": "pt-br-training-2",
+   "falas": [
+    [
+     "22m1",
+     "Maria, me ajuda aqui?",
+     "busy, stressed woman"
+    ],
+    [
+     "22m2",
+     "Eu também queria ouvir!",
+     "frustrated"
+    ],
+    [
+     "22m3",
+     "E quem mexe a panela?",
+     "indignant"
+    ],
+    [
+     "22m4",
+     "E queima?",
+     "suspicious"
+    ],
+    [
+     "22m5",
+     "Lázaro! Fala alguma coisa!",
+     "desperate, calling her brother"
+    ],
+    [
+     "22m6",
+     "Eu vou reclamar com Jesus!",
+     "determined, fuming"
+    ],
+    [
+     "22m7",
+     "Falei. Ele disse que eu ando agitada com muita coisa.",
+     "embarrassed, softer"
+    ],
+    [
+     "22m8",
+     "E que a Maria escolheu a melhor parte.",
+     "moved, quiet"
+    ],
+    [
+     "22m9",
+     "Que paz.",
+     "long relieved sigh, happy"
+    ],
+    [
+     "22m10",
+     "Alguém tá sentindo um cheiro?",
+     "slowly realizing, alarmed"
+    ],
+    [
+     "24v1",
+     "Um restinho de óleo.",
+     "ashamed, tired old lady"
+    ],
+    [
+     "24v2",
+     "Pra quê?",
+     "suspicious old lady"
+    ],
+    [
+     "24v3",
+     "O penico, não.",
+     "firm, instant"
+    ],
+    [
+     "24v4",
+     "Traz outro!",
+     "excited, bossy"
+    ],
+    [
+     "24v5",
+     "OUTRO!",
+     "ecstatic, shouting"
+    ],
+    [
+     "24v6",
+     "O óleo?!",
+     "panicking"
+    ],
+    [
+     "24v7",
+     "Parou na hora.",
+     "astonished, quiet"
+    ],
+    [
+     "26v1",
+     "Seu Zaqueu? O senhor tá preso aí?",
+     "nosy neighbor"
+    ],
+    [
+     "26v2",
+     "De roupa de festa?",
+     "not buying it"
+    ],
+    [
+     "28n1",
+     "Filha, pode voltar pra sua casa.",
+     "gentle, sad older woman"
+    ],
+    [
+     "28n2",
+     "Que lindo. Mas volta.",
+     "touched but practical"
+    ],
+    [
+     "28n3",
+     "Eu vou ali no poço.",
+     "testing, slow"
+    ],
+    [
+     "28n4",
+     "É do lado!",
+     "baffled"
+    ],
+    [
+     "28n5",
+     "Rute, eu vou no banheiro.",
+     "flat, tired"
+    ],
+    [
+     "28n6",
+     "Rute.",
+     "warning"
+    ],
+    [
+     "28n7",
+     "Eu saí daqui com tudo, e voltei sem nada.",
+     "breaking, deeply sad"
+    ],
+    [
+     "28n8",
+     "Voltei com você.",
+     "moved, smiling through tears"
+    ],
+    [
+     "28n9",
+     "Vem. Mas anda do meu lado, não atrás.",
+     "warm, wiping tears"
+    ],
+    [
+     "28n10",
+     "Porque assusta.",
+     "deadpan"
+    ],
+    [
+     "30v1",
+     "Bom dia. Quero justiça.",
+     "sweet, polite old lady"
+    ],
+    [
+     "30v2",
+     "Bom dia. Quero justiça.",
+     "exactly the same sweet tone"
+    ],
+    [
+     "30v3",
+     "Já.",
+     "sweet"
+    ],
+    [
+     "30v4",
+     "Eu trouxe cadeira.",
+     "cheerful"
+    ],
+    [
+     "30v5",
+     "Bom dia. Quero justiça.",
+     "same sweet tone, at night"
+    ],
+    [
+     "30v6",
+     "Bonita. Quero justiça.",
+     "appreciative, then same tone"
+    ],
+    [
+     "30v7",
+     "Obrigada, doutor. Deus abençoe!",
+     "radiant, sweet"
+    ]
+   ]
+  },
+  "crianca": {
+   "voz": "pt-br-training-7",
+   "falas": [
+    [
+     "22r1",
+     "Shh. Tô ouvindo.",
+     "calm, dreamy, whispering"
+    ],
+    [
+     "22r2",
+     "Então senta.",
+     "simple, sweet"
+    ],
+    [
+     "22r3",
+     "Ninguém.",
+     "serene"
+    ],
+    [
+     "22r4",
+     "Queima.",
+     "totally at peace"
+    ],
+    [
+     "24n1",
+     "Mãe! Consegui seis potes e um penico!",
+     "excited little boy"
+    ],
+    [
+     "24n2",
+     "Mãe, tá saindo óleo ainda!",
+     "amazed kid"
+    ],
+    [
+     "24n3",
+     "Não para!",
+     "thrilled"
+    ],
+    [
+     "24n4",
+     "Acabou, mãe.",
+     "out of breath"
+    ],
+    [
+     "24n5",
+     "O pote.",
+     "matter of fact"
+    ],
+    [
+     "24n6",
+     "Eu falei do penico.",
+     "smug little kid"
+    ],
+    [
+     "26n1",
+     "Moço, essa árvore é minha.",
+     "serious little kid, hands on hips"
+    ],
+    [
+     "26n2",
+     "O senhor não é o cobrador de imposto?",
+     "suspicious kid"
+    ],
+    [
+     "26n3",
+     "Então é o dobro.",
+     "instant, cold negotiator"
+    ],
+    [
+     "26n4",
+     "Aprendi com o senhor.",
+     "sweet, deadly"
+    ],
+    [
+     "26n5",
+     "E falou o quê?",
+     "curious"
+    ],
+    [
+     "26n6",
+     "Começa pela árvore.",
+     "businesslike little kid, hand out"
+    ],
+    [
+     "28r1",
+     "Aonde a senhora for, eu vou.",
+     "devoted, sincere, sweet"
+    ],
+    [
+     "28r2",
+     "O seu povo é o meu povo.",
+     "intense, loving"
+    ],
+    [
+     "28r3",
+     "Eu vou.",
+     "instant"
+    ],
+    [
+     "28r4",
+     "Onde a senhora dormir, eu durmo.",
+     "eyes shining"
+    ],
+    [
+     "28r5",
+     "Eu espero na porta.",
+     "happy compromise"
+    ],
+    [
+     "28r6",
+     "E eu?",
+     "small, soft"
+    ],
+    [
+     "28r7",
+     "Por quê?",
+     "innocent"
+    ]
+   ]
+  }
+ }
+}

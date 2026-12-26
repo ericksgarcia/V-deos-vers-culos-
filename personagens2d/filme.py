@@ -189,7 +189,7 @@ def conversa(P,linhas,tras=(),frente=(),meio=(0,1.72,1490),perto=2.5):
         else:cam=plano
         at=list(tras)+list(op.pop('tras',()))
         for l,q in P.items():
-            if (so is not None and l not in so) or l in op.get('sem',''):continue
+            if (so is not None and l not in so and not q.get('fixo')) or l in op.get('sem',''):continue
             m=mv.get(l,q.get('m','parado'));m,k=(m,{}) if not isinstance(m,tuple) else m
             if l in mv and mv[l] is None:continue
             if q.get('n'):at.append(A(q['n'],m,op.get('x_'+l,q['x']),q.get('y',0),q.get('e',1.),q.get('esp',False),**{**(q.get('k',{}) if l not in mv or q.get('sempre') else {}),**k}));at+=q.get('na_frente',())

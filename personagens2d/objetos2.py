@@ -82,7 +82,7 @@ def leao(dorme=0.,k=1.,ronca=False):
         if z>.5 or a%3.1>2.95:[p.risco([(-90+d*30-13,y-12),(-90+d*30,y-6),(-90+d*30+13,y-12)],4.4) for d in(-1,1)]
         else:olhos(c,p,-90,y-14,11,5.2,-.5,.1)
         if ronca and z>.5:
-            for i in range(3):h=(a*.45+i/3)%1;rotulo(c,'Z',-150-60*h,y-70-120*h,30+26*h,(250,250,255))
+            for i in range(3):h=(a*.45+i/3)%1;rotulo(c,'Z',-40+70*h,y-110-120*h,30+26*h,(250,250,255))
     return f
 def mula(boca=fala_de,brava=lambda a:0.):
     """mula virada para a direita, com cara de cansada; boca() de 0 a 1"""
@@ -205,4 +205,33 @@ def cidade_fogo():
         for i in range(40):x,y=r.uniform(-600,600),r.uniform(-700,-250);p.risco([(x,y),(x+14,y+40)],4,(255,200,110),220)
         for x in range(-420,421,84):h=60+((x*3)%70);p.forma([(x-34,-148),(x-30,-170-h*.3),(x-10,-168-h*.5),(x+4,-180-h),(x+16,-170-h*.4),(x+34,-168-h*.2),(x+34,-148)],(255,176,84),0)
     return[ce.ceu(((60,30,52),(170,70,60),(250,160,90)),None,tuple((*n,(110,54,62),(60,30,50)) for n in((-460,-820,1.5),(360,-900,1.7)))),(camada(-1900,-1100,1900,60,longe,1.3),.3),chao_(((190,150,120),(200,160,124),(140,96,90)))]
+ce.CEN['deserto_noite']=lambda:[ce.ceu(((236,150,90),(246,196,120),(255,232,176)),None,()),*ce.deserto()[1:]]
 ce.CEN.update(alto_mar=alto_mar,temporal=temporal,calmaria=calmaria,cova=cova,rua=rua,vale_tempo=vale_tempo,cidade_fogo=cidade_fogo)
+def cordas(n=5,h=150):
+    """voltas de corda no corpo de alguem; base = altura da mais baixa"""
+    def f(c,p):[tubo(p,[(-62,-i*h/n),(-20,14-i*h/n),(24,14-i*h/n),(62,-4-i*h/n)],10,(216,180,116),4) for i in range(n)]
+    return f
+def corda_no_chao(c,p):tubo(p,[(-90,0),(-40,-20),(0,4),(40,-18),(90,2)],10,(216,180,116),4);tubo(p,[(-60,16),(0,24),(50,10)],10,(216,180,116),4)
+def macaneta(c,p):p.forma(R_(-12,-44,12,30),(150,96,62),3.4,suave=False);bola(c,0,-8,15,(24,14,14));bola(c,0,-8,12,(240,200,90))
+def paes(c,p):[(p.forma(C_(x,y,30,12,.55),(222,164,96),3.4,sombra=((170,106,62),(x+20,y+10),(x-20,y-10))),p.risco([(x-10,y-10),(x-4,y+4)],2.6,(160,100,60)),p.risco([(x+6,y-11),(x+12,y+3)],2.6,(160,100,60))) for x,y in((-34,0),(30,-2),(0,-28))]
+def goteira(c,p,a):[p.forma([(x,y-9),(x+5,y+2),(x,y+7),(x-5,y+2)],(150,210,240),2) for i,x in enumerate((-70,-34,8,46,76)) for y in [-330+((a*420+i*83)%300)]]
+def ceu_cheio(c,cam,a,u):
+    """so ceu, de ponta a ponta: para closes de quem esta no alto"""
+    c.drawRect(skia.Rect.MakeWH(W,H),GL(0,H,(78,148,192),(178,216,218)));p=Pena(c,5);nuvem_(p,250,430,1.5);nuvem_(p,900,760,1.2)
+def bebe(c,p,a):
+    p.forma(C_(0,-74,30),(238,190,156),3.4);p.forma([(-34,-72),(-26,-108),(0,-116),(28,-108),(34,-72),(22,-92),(-22,-92)],(250,244,230),3);[p.risco([(x-7,-74),(x,-70),(x+7,-74)],2.6) for x in(-12,12)];p.risco([(-6,-60),(0,-57),(6,-60)],2.4)
+    p.forma([(-62,-52),(-30,-66),(34,-64),(62,-50),(52,-30),(-52,-30)],(150,190,220),3.4);p.forma([(-76,-50),(76,-50),(56,-4),(-56,-4)],(160,106,66),4,suave=False,sombra=((104,64,46),(60,0),(-60,0)));[p.risco([(-66+i*5,-34+i*15),(66-i*5,-34+i*15)],2.6,(104,64,46)) for i in(0,1)]
+def borda(x0=20,x1=1200,y=-560):
+    """beirada de pedra, no alto da cova"""
+    def f(c,p):q=p.forma([(x0,y),(x1,y-6),(x1,y+140),(x0+190,y+96),(x0+70,y+66)],(150,130,122),5,sombra=((86,72,86),(0,y+130),(0,y)));p.dentro(q);[p.risco([(x0+80+i*120,y+30),(x0+120+i*120,y+44),(x0+150+i*120,y+30)],3,(86,72,86),200) for i in range(9)];p.fora()
+    return f
+def zzz(k=1.):
+    def f(c,p,a):
+        for i in range(3):h=(a*.45+i/3)%1;rotulo(c,'Z',60*h*k,-120*h*k,(34+28*h)*k,(250,250,255))
+    return f
+def de_sal(F):
+    """a ficha inteira em branco de sal"""
+    o=dict(F)
+    for k,v in F.items():
+        if isinstance(v,tuple) and len(v)==3 and all(isinstance(x,(int,float)) and x>1 for x in v):b=sum(v)/3;q=196+b*.2;o[k]=(q,q-2,q-8)
+    return o

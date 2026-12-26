@@ -1,0 +1,1000 @@
+{
+ "modelo": "gemini-3.8-flash-tts",
+ "vozes": {
+  "radialista": {
+   "voz": "pt-br-podcaster-4",
+   "falas": [
+    [
+     "41z1",
+     "O rei jogou Daniel na cova dos leões. E foi o rei que não dormiu.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "42z1",
+     "Acabou o vinho no casamento. E o noivo foi o último a saber.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "43z1",
+     "O anjo deu uma única regra pra família de Ló: não olhar pra trás.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "44z1",
+     "Samuel foi escolher um rei na casa de Jessé. O pai esqueceu de um filho.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "45z1",
+     "A casa tava cheia. Então os amigos resolveram entrar pelo teto.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "46z1",
+     "Os magos procuravam o novo rei. E foram perguntar logo pro rei velho.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "47z1",
+     "Moisés avisou: não guarda maná pra amanhã. Alguém guardou.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "48z1",
+     "O barco tava afundando. E Jesus tava dormindo.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "49z1",
+     "Elias desistiu de tudo. E Deus mandou um anjo com pão quentinho.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ],
+    [
+     "50z1",
+     "Um homem caído na estrada. E o primeiro que passou tava atrasado pro culto.",
+     "warm storyteller, fast, amused, deadpan at the end"
+    ]
+   ]
+  },
+  "esperto": {
+   "voz": "pt-br-training-10",
+   "falas": [
+    [
+     "42s1",
+     "Senhor, posso falar uma coisa?",
+     "nervous waiter"
+    ],
+    [
+     "42s2",
+     "Aquilo ali era água.",
+     "whispering"
+    ],
+    [
+     "42s3",
+     "Água. Fui eu que enchi.",
+     "confessing"
+    ],
+    [
+     "42s4",
+     "O filho da Maria só mandou encher.",
+     "awed, still amazed, sincere"
+    ],
+    [
+     "42s5",
+     "Uns seiscentos.",
+     "flat"
+    ],
+    [
+     "42s6",
+     "A sua sogra.",
+     "deadpan"
+    ],
+    [
+     "45n1",
+     "Era.",
+     "honest"
+    ],
+    [
+     "45n2",
+     "Ele não passa na janela.",
+     "explaining"
+    ],
+    [
+     "45n3",
+     "O senhor não furava?",
+     "sincere question"
+    ],
+    [
+     "45n4",
+     "Valeu a pena, né?",
+     "proud"
+    ],
+    [
+     "48n1",
+     "Ele trouxe até travesseiro.",
+     "impressed"
+    ],
+    [
+     "48n2",
+     "Gente, eu engoli um peixe!",
+     "gargling, wave hits"
+    ],
+    [
+     "48n3",
+     "Ele falou com o vento.",
+     "whispering in awe"
+    ],
+    [
+     "48n4",
+     "E agora, a gente faz o quê?",
+     "whispering"
+    ],
+    [
+     "50b1",
+     "Ele tá desmaiado!",
+     "urgent"
+    ],
+    [
+     "50b2",
+     "De quê?",
+     "incredulous"
+    ],
+    [
+     "50b3",
+     "O próximo tá AQUI!",
+     "pointing down"
+    ],
+    [
+     "50b4",
+     "Me ajuda aqui. Segura o pé dele.",
+     "practical"
+    ],
+    [
+     "50b5",
+     "Manda ÁGUA!",
+     "fed up"
+    ],
+    [
+     "50c1",
+     "Cuida dele, por favor. Eu pago.",
+     "tired, kind"
+    ],
+    [
+     "50c2",
+     "Não.",
+     "simple"
+    ],
+    [
+     "50c3",
+     "Eu nunca vi ele na vida.",
+     "simple, honest"
+    ],
+    [
+     "50c4",
+     "Porque ele tava no meu caminho.",
+     "quiet, sincere, warm"
+    ],
+    [
+     "50c5",
+     "Não. O pastor tá em reunião.",
+     "deadpan"
+    ]
+   ]
+  },
+  "velho": {
+   "voz": "pt-br-csagent-9",
+   "falas": [
+    [
+     "43l1",
+     "Entendido!",
+     "obedient"
+    ],
+    [
+     "43l2",
+     "Não olha.",
+     "quick"
+    ],
+    [
+     "43l3",
+     "Pensa pra frente.",
+     "firm"
+    ],
+    [
+     "43l4",
+     "Não importa.",
+     "through his teeth"
+    ],
+    [
+     "43l5",
+     "Não é mais a nossa casa.",
+     "gentle, sad"
+    ],
+    [
+     "43l6",
+     "A gente compra outras.",
+     "patient"
+    ],
+    [
+     "43l7",
+     "Amor. Falta pouco. É só não olhar.",
+     "begging, tender"
+    ],
+    [
+     "43l8",
+     "Isso. Viu? Não é difícil.",
+     "relieved, walking, not turning back"
+    ],
+    [
+     "43l9",
+     "Você tá indo muito bem.",
+     "proud, encouraging"
+    ],
+    [
+     "43l10",
+     "Amor?",
+     "smile fading, not turning around"
+    ],
+    [
+     "43l11",
+     "Você olhou, né?",
+     "quiet, resigned, sad"
+    ],
+    [
+     "44s1",
+     "Não é ele.",
+     "calm, sure"
+    ],
+    [
+     "44s2",
+     "Também não.",
+     "calm"
+    ],
+    [
+     "44s3",
+     "Não. Acabou?",
+     "patient"
+    ],
+    [
+     "44s4",
+     "Tem certeza?",
+     "eyebrow up"
+    ],
+    [
+     "44s5",
+     "Pensa bem.",
+     "very calm"
+    ],
+    [
+     "44s6",
+     "Você esqueceu de um FILHO?!",
+     "losing his prophet calm"
+    ],
+    [
+     "44s7",
+     "É ELE.",
+     "awed, certain"
+    ],
+    [
+     "44s8",
+     "Meu filho, você vai ser rei.",
+     "solemn, warm"
+    ],
+    [
+     "46b1",
+     "Melquior.",
+     "whispering warning"
+    ],
+    [
+     "46b2",
+     "Ele tá ficando vermelho.",
+     "whispering, nervous"
+    ],
+    [
+     "46b3",
+     "MELQUIOR!",
+     "whisper-scream"
+    ],
+    [
+     "46b4",
+     "Deus avisou em sonho pra não voltar lá.",
+     "serious"
+    ],
+    [
+     "46b5",
+     "Melquior.",
+     "tired, loving"
+    ]
+   ]
+  },
+  "comico": {
+   "voz": "pt-br-storyteller-4",
+   "falas": [
+    [
+     "41i1",
+     "Fala baixo, majestade.",
+     "whispering, calm"
+    ],
+    [
+     "41i2",
+     "Eles dormiram agora.",
+     "whispering like a tired parent"
+    ],
+    [
+     "41i3",
+     "Eu dormi bem. Tava quentinho.",
+     "cozy, sincere"
+    ],
+    [
+     "41i4",
+     "Deus mandou um anjo fechar a boca deles.",
+     "sincere, reverent, soft"
+    ],
+    [
+     "41i5",
+     "Já vou. É que esse aqui dormiu no meu braço.",
+     "whispering, stuck"
+    ],
+    [
+     "41i6",
+     "Majestade... o senhor já acordou um leão?",
+     "slow, serious"
+    ],
+    [
+     "41i7",
+     "Dormiu, majestade?",
+     "whispering, much later"
+    ],
+    [
+     "41i8",
+     "Agora são três.",
+     "resigned whisper"
+    ],
+    [
+     "42n1",
+     "Pelo casamento?",
+     "happy, a bit lost"
+    ],
+    [
+     "42n2",
+     "Que vinho?",
+     "frozen smile"
+    ],
+    [
+     "42n3",
+     "Guardei?",
+     "tiny"
+    ],
+    [
+     "42n4",
+     "Agora não. Eu sou um gênio.",
+     "instantly arrogant"
+    ],
+    [
+     "42n5",
+     "Era o quê?",
+     "smile dying"
+    ],
+    [
+     "42n6",
+     "E virou VINHO como?",
+     "whisper-shout"
+    ],
+    [
+     "42n7",
+     "Quantos litros?",
+     "whispering"
+    ],
+    [
+     "42n8",
+     "Quem foi que convidou Ele?",
+     "moved, almost crying"
+    ],
+    [
+     "42n9",
+     "Ninguém conta pra ela.",
+     "dead serious, whispering to camera"
+    ],
+    [
+     "44v1",
+     "Chamou, pai?",
+     "cheerful boy"
+    ],
+    [
+     "44v2",
+     "O que foi que eu fiz?",
+     "worried kid"
+    ],
+    [
+     "44v3",
+     "Legal. Posso acabar de contar as ovelhas?",
+     "polite, down to earth"
+    ],
+    [
+     "44v4",
+     "Eu nunca esqueci nenhuma.",
+     "innocent, looking at dad"
+    ],
+    [
+     "45t1",
+     "Desculpa! É rapidinho!",
+     "from the roof, friendly"
+    ],
+    [
+     "45t2",
+     "Tava cheia.",
+     "reasonable"
+    ],
+    [
+     "45t3",
+     "Esse.",
+     "casual, proud"
+    ],
+    [
+     "45t4",
+     "ELE TÁ ANDANDO!",
+     "screaming with joy"
+    ],
+    [
+     "46m1",
+     "Boa noite! O rei tá?",
+     "cheerful, naive old man"
+    ],
+    [
+     "46m2",
+     "Não, o novo.",
+     "friendly correction"
+    ],
+    [
+     "46m3",
+     "O que nasceu! A gente trouxe até presente!",
+     "thrilled"
+    ],
+    [
+     "46m4",
+     "Não.",
+     "cheerful, no filter"
+    ],
+    [
+     "46m5",
+     "Que simpático!",
+     "touched"
+    ],
+    [
+     "46m6",
+     "Que menino lindo.",
+     "moved to tears, sincere, soft"
+    ],
+    [
+     "46m7",
+     "Agora vamos lá avisar o Herodes?",
+     "bright idea"
+    ],
+    [
+     "46m8",
+     "Mas ele foi tão gentil!",
+     "disappointed"
+    ],
+    [
+     "46m9",
+     "Já sei. Você guia.",
+     "sulking"
+    ]
+   ]
+  },
+  "comico2": {
+   "voz": "pt-br-storyteller-4",
+   "falas": [
+    [
+     "47m1",
+     "Que cheiro?",
+     "too fast, fake innocent"
+    ],
+    [
+     "47m2",
+     "Que pote?",
+     "very bad liar"
+    ],
+    [
+     "47m3",
+     "É um investimento.",
+     "dignified"
+    ],
+    [
+     "47m4",
+     "E se amanhã não cair?",
+     "sincerely afraid"
+    ],
+    [
+     "47m5",
+     "Caiu.",
+     "small"
+    ],
+    [
+     "47m6",
+     "Caiu.",
+     "smaller"
+    ],
+    [
+     "47m7",
+     "Não.",
+     "ashamed, sincere"
+    ],
+    [
+     "47m8",
+     "Cresceu.",
+     "looking inside, amazed"
+    ],
+    [
+     "47m9",
+     "Rendeu, até.",
+     "trying to sell it, optimistic"
+    ],
+    [
+     "48t1",
+     "Alguém acorda Ele!",
+     "panicking in a storm"
+    ],
+    [
+     "48t2",
+     "Você é o mais velho!",
+     "arguing in panic"
+    ],
+    [
+     "48t3",
+     "E quem traz travesseiro pra BARCO?",
+     "outraged"
+    ],
+    [
+     "48t4",
+     "A gente vai MORRER!",
+     "hysterical"
+    ],
+    [
+     "48t5",
+     "Agora eu tô com mais medo ainda.",
+     "tiny voice"
+    ],
+    [
+     "48t6",
+     "Tava no fundo do barco. Com a água.",
+     "honest"
+    ],
+    [
+     "48t7",
+     "Será que sobrou um travesseiro?",
+     "finally at peace, yawning"
+    ],
+    [
+     "49a1",
+     "Levanta e come.",
+     "kind, practical angel"
+    ],
+    [
+     "49a2",
+     "Você tá com fome.",
+     "gentle diagnosis"
+    ],
+    [
+     "49a3",
+     "Que horas você comeu?",
+     "like a mother"
+    ],
+    [
+     "49a4",
+     "Come.",
+     "final, calm"
+    ],
+    [
+     "49a5",
+     "E agora, tá melhor?",
+     "hopeful"
+    ],
+    [
+     "49a6",
+     "Dorme.",
+     "soft, patient"
+    ],
+    [
+     "49a7",
+     "Come de novo. O caminho é comprido.",
+     "warm"
+    ],
+    [
+     "49a8",
+     "Ele que mandou o pão.",
+     "tender, sincere"
+    ],
+    [
+     "49a9",
+     "Você ia almoçar.",
+     "deadpan, sweet"
+    ],
+    [
+     "50e1",
+     "É seu parente?",
+     "curious innkeeper"
+    ],
+    [
+     "50e2",
+     "Seu amigo?",
+     "more curious"
+    ],
+    [
+     "50e3",
+     "Então por que é que o senhor tá pagando?",
+     "baffled"
+    ],
+    [
+     "50e4",
+     "O senhor é pastor?",
+     "impressed"
+    ]
+   ]
+  },
+  "nobre": {
+   "voz": "pt-br-storyteller-2",
+   "falas": [
+    [
+     "41k1",
+     "DANIEL! Você tá VIVO?",
+     "desperate king, shouting down"
+    ],
+    [
+     "41k2",
+     "Por quê?",
+     "loud whisper"
+    ],
+    [
+     "41k3",
+     "Eu não preguei o olho a noite inteira!",
+     "upset, whisper-yelling"
+    ],
+    [
+     "41k4",
+     "E eles não te MORDERAM?",
+     "incredulous"
+    ],
+    [
+     "41k5",
+     "Glória a Deus! Sobe daí!",
+     "relieved, excited"
+    ],
+    [
+     "41k6",
+     "Tira o braço!",
+     "obvious solution"
+    ],
+    [
+     "41k7",
+     "Eu espero.",
+     "immediate, small"
+    ],
+    [
+     "42q1",
+     "Noivo! Parabéns!",
+     "party host, exuberant"
+    ],
+    [
+     "42q2",
+     "Pelo VINHO!",
+     "ecstatic"
+    ],
+    [
+     "42q3",
+     "Todo mundo serve o bom primeiro. Você guardou o melhor!",
+     "impressed connoisseur"
+    ],
+    [
+     "42q4",
+     "GÊNIO!",
+     "bowing to him"
+    ],
+    [
+     "43a1",
+     "Corram. E não olhem pra trás.",
+     "firm, urgent angel"
+    ],
+    [
+     "44j1",
+     "Esse é o mais velho. Alto, forte!",
+     "proud salesman father"
+    ],
+    [
+     "44j2",
+     "Esse aqui canta!",
+     "still selling"
+    ],
+    [
+     "44j3",
+     "Esse... é quieto.",
+     "running out of qualities"
+    ],
+    [
+     "44j4",
+     "Acabou. Sete.",
+     "certain"
+    ],
+    [
+     "44j5",
+     "Eu sei contar os meus filhos.",
+     "offended"
+    ],
+    [
+     "44j6",
+     "Ah. Tem o Davi.",
+     "slowly remembering, embarrassed"
+    ],
+    [
+     "44j7",
+     "Ele tá com as ovelhas!",
+     "as if that explained it"
+    ],
+    [
+     "44j8",
+     "ESSE?",
+     "genuinely shocked"
+    ],
+    [
+     "45g1",
+     "Que barulho é esse?",
+     "suspicious homeowner"
+    ],
+    [
+     "45g2",
+     "Isso é o meu TETO?",
+     "horrified"
+    ],
+    [
+     "45g3",
+     "Mas tem PORTA!",
+     "desperate"
+    ],
+    [
+     "45g4",
+     "E a JANELA?",
+     "more desperate"
+    ],
+    [
+     "45g5",
+     "Ele quem?",
+     "dread"
+    ],
+    [
+     "45g6",
+     "Vocês furaram a minha casa pra trazer um amigo?",
+     "furious, slow"
+    ],
+    [
+     "45g7",
+     "Furava.",
+     "quiet, defeated, moved"
+    ],
+    [
+     "45g8",
+     "Que coisa linda!",
+     "crying with joy, sincere"
+    ],
+    [
+     "45g9",
+     "Valeu. E ele já pode me ajudar com o telhado?",
+     "wiping tears, practical"
+    ]
+   ]
+  },
+  "nobre2": {
+   "voz": "pt-br-storyteller-2",
+   "falas": [
+    [
+     "46h1",
+     "Eu sou o rei.",
+     "cold, seated power"
+    ],
+    [
+     "46h2",
+     "Que NOVO?",
+     "dangerous, low"
+    ],
+    [
+     "46h3",
+     "Pra mim?",
+     "softening, hopeful"
+    ],
+    [
+     "46h4",
+     "Achem o menino e me avisem. Eu também quero adorar.",
+     "fake sweetness, sinister"
+    ],
+    [
+     "48g1",
+     "Acorda você.",
+     "nervous, passing the job"
+    ],
+    [
+     "48g2",
+     "Quem sabe que vai dormir.",
+     "thoughtful, calm for a second"
+    ],
+    [
+     "48g3",
+     "Mestre? Com licença. A gente tá morrendo.",
+     "very polite, embarrassed, terrified"
+    ],
+    [
+     "48g4",
+     "E o vento obedeceu.",
+     "whispering, trembling, sincere"
+    ],
+    [
+     "48g5",
+     "Ele perguntou cadê a nossa fé.",
+     "ashamed, sincere"
+    ],
+    [
+     "48g6",
+     "Ele voltou a dormir.",
+     "peeking"
+    ],
+    [
+     "49e1",
+     "Chega. Eu desisto de tudo.",
+     "dramatic, exhausted prophet"
+    ],
+    [
+     "49e2",
+     "Eu tô triste.",
+     "sulking, sincere"
+    ],
+    [
+     "49e3",
+     "É uma tristeza PROFUNDA.",
+     "offended"
+    ],
+    [
+     "49e4",
+     "Ontem?",
+     "thinking, unsure"
+    ],
+    [
+     "49e5",
+     "Hum. Isso aqui é bom.",
+     "mouth full, surprised"
+    ],
+    [
+     "49e6",
+     "Agora eu tô triste de barriga cheia.",
+     "honest"
+    ],
+    [
+     "49e7",
+     "Ué. O mundo ficou mais claro.",
+     "waking, surprised, lighter"
+    ],
+    [
+     "49e8",
+     "E Deus não tá bravo comigo?",
+     "vulnerable, small"
+    ],
+    [
+     "49e9",
+     "Então eu não ia morrer?",
+     "relieved"
+    ],
+    [
+     "50l1",
+     "Moço, você tá bem?",
+     "distant, not stopping"
+    ],
+    [
+     "50l2",
+     "Ai, é que eu tenho uma reunião.",
+     "apologetic, looking at the sky"
+    ],
+    [
+     "50l3",
+     "Sobre ajudar o próximo.",
+     "proud, no irony"
+    ],
+    [
+     "50l4",
+     "Hoje é só o planejamento.",
+     "explaining patiently"
+    ],
+    [
+     "50l5",
+     "Eu vou mandar energia boa.",
+     "stepping back"
+    ],
+    [
+     "50l6",
+     "Vou colocar na pauta!",
+     "already far away, waving"
+    ]
+   ]
+  },
+  "esposa": {
+   "voz": "pt-br-training-2",
+   "falas": [
+    [
+     "43e1",
+     "Eu apaguei o fogo da cozinha?",
+     "worried, walking"
+    ],
+    [
+     "43e2",
+     "Eu não vou olhar. Eu só tô pensando.",
+     "defensive"
+    ],
+    [
+     "43e3",
+     "Que barulho foi esse?",
+     "tempted"
+    ],
+    [
+     "43e4",
+     "Parecia lá em casa.",
+     "very worried"
+    ],
+    [
+     "43e5",
+     "E as minhas panelas?",
+     "heartbroken"
+    ],
+    [
+     "43e6",
+     "Era o jogo COMPLETO, Ló!",
+     "voice breaking"
+    ],
+    [
+     "43e7",
+     "Tá bom.",
+     "calm, too calm"
+    ],
+    [
+     "47e1",
+     "Que cheiro é esse?",
+     "sniffing, suspicious wife"
+    ],
+    [
+     "47e2",
+     "Esse. Que tá saindo do pote.",
+     "pointing"
+    ],
+    [
+     "47e3",
+     "O que você tá sentado em cima.",
+     "flat, tired"
+    ],
+    [
+     "47e4",
+     "Você guardou o MANÁ?",
+     "exploding"
+    ],
+    [
+     "47e5",
+     "Caiu ontem?",
+     "like a lawyer"
+    ],
+    [
+     "47e6",
+     "E anteontem?",
+     "closing in"
+    ],
+    [
+     "47e7",
+     "Deus esqueceu algum dia?",
+     "softer, sincere"
+    ],
+    [
+     "47e8",
+     "Então abre.",
+     "bracing herself"
+    ],
+    [
+     "47e9",
+     "CRESCEU?!",
+     "disgusted scream"
+    ]
+   ]
+  }
+ }
+}
