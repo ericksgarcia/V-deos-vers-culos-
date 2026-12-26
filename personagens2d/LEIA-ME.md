@@ -103,3 +103,5 @@ espanto = nova(.3, lambda t: dict(cab_y=S(t*26)), mao_f=(-96, 24), mao_t=(124, 1
 ## Licença da fonte
 
 IM Fell English, sob a SIL Open Font License (`fonte/LICENSE-OFL.txt`).
+
+Baloo 2 (legendas e placas dos vídeos), também sob a OFL (`fonte/LICENSE-Baloo2.txt`).

@@ -3,3 +3,5 @@ __pycache__/
 .env
 narracao/narracao.wav
 narracao/resposta_gemini.json
+producao/*/bruto-*.json
+producao/*/quadros/

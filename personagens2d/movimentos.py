@@ -130,7 +130,7 @@ def gira_para(f,v,de=None,dur=1.):
     return g
 _D={n:f for n,f,d in LISTA}
 LISTA+=[('andar em perfil',gira_para(andar,90),2.6),('correr em perfil',gira_para(correr,90),2.2),('vir de frente',gira_para(andar,4),2.6),('ir embora',gira_para(andar,176),2.4),('levar a luz em perfil',gira_para(_D['levar a luz'],90),2.6),('orar em perfil',gira_para(_D['ajoelhar e orar'],90),2.4),('falar de frente',gira_para(falar,2),2.6),('virar para olhar',gira_para(_D['parado'],-50,90,1.5),2.4),('acolher de frente',gira_para(_D['acolher'],0),2.)]
-def _fusao(a,b):return [k for k in a if k not in DISC and k not in('t','sim')]
+def _fusao(a,b):return [k for k in a if k not in DISC and k not in('t','sim','cel','cel_e','tela','galo')]
 # tempo de cada parte numa troca: o quadril puxa, o tronco segue, o braco vem depois e os dedos chegam por ultimo
 TEMPO=dict(quadril=.84,tronco=.92,curva=1.02,ombros=.95,torce=.9,pe_f=.9,pe_t=.9,mao_f=1.08,mao_t=1.08,cab=1.12,cab_x=1.1,cab_y=1.1,giro=.85,inclina=1.05,olhar=.45,ang_f=1.2,ang_t=1.2,dedos_f=1.3,dedos_t=1.3,sob_alt=.7,sob_ang=.7,sorriso=.9)
 ANTEC=dict(mao_f=.05,mao_t=.05,tronco=.10,curva=.08,cab=.08,quadril=.05)

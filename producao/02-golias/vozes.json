@@ -1,0 +1,20 @@
+{"modelo":"gemini-3.8-flash-tts",
+ "vozes":{
+  "golias":{"voz":"pt-br-storyteller-4","falas":[
+   ["g1","<sob> Moça... quero denunciar uma CRIANÇA.","crying like a big baby, wounded pride, comedic"],
+   ["g2","Um metro... <short pause> e meio.","embarrassed, lowering his voice, muttering"],
+   ["g3","Isso não vem ao CASO!","defensive, offended, loud, comedic"],
+   ["g4","ESTAVA! Com uma PEDRINHA!","outraged shouting, voice cracking, comedic"],
+   ["g5","Só espada, lança, escudo, capacete e... armadura.","speaking rapidly, casual, pretending it is nothing"],
+   ["g6","<gasp> SOCORROOO!","screaming in panic, running away"],
+   ["g7","<whimper> Ele tá vindo...","terrified whisper"]]},
+  "atendente":{"voz":"pt-br-csagent-5","falas":[
+   ["a1","Qual a altura do agressor?","bored call center agent, polite, flat"],
+   ["a2","E a do senhor?","bored, flat, slightly suspicious"],
+   ["a3","Ele estava armado?","professional, a little concerned"],
+   ["a4","E o senhor?","dry, suspicious"],
+   ["a5","Senhor... <short pause> ele está aí?","whispering, tense"],
+   ["a6","Senhor? <short pause> Senhor?","confused, calling out"]]},
+  "davi":{"voz":"pt-br-training-7","falas":[
+   ["d1","Oi, moço! Achei OUTRA!","high pitch, cheerful playful little kid"],
+   ["d2","Moça, achei um gigante. <short pause> Vocês vêm BUSCAR?","high pitch, innocent, polite little kid"]]}}}

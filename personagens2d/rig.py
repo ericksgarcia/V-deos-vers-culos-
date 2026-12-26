@@ -312,7 +312,7 @@ def _desenha(c,q,F,semente=0,ossos=False,malha=False):
     if tr:costas_cabeca(p,F,q['cabelo'],q['t']*2.2);chapeu(p,F)
     else:
         def tq():
-            g_=gira(q['giro'],q['inclina']);m_=mapa('rosto',psi);p.g=g_;p.w=lambda P:m_(g_(P));cabeca(p,F,q['piscar'],q['olhar'],q['cabelo']*.5,q['t'],q['boca'],q['sorriso'],q['palp'],q['sob_alt'],q['sob_ang'],q['larg'],q['giro'],q['lagrima']);p.re(9);p.w=g_;cabelo_frente(p,F,q['cabelo'],q['t']*2.2);p.w=None;c.save();c.translate(q['giro']*34,q['inclina']*12);chapeu(p,F);c.restore()
+            g_=gira(q['giro'],q['inclina']);m_=mapa('rosto',psi);p.g=g_;p.w=lambda P:m_(g_(P));cabeca(p,F,q['piscar'],q['olhar'],q['cabelo']*.5,q['t'],q['boca'],q['sorriso'],q['palp'],q['sob_alt'],q['sob_ang'],q['larg'],q['giro'],q['lagrima']);p.re(9);p.w=g_;cabelo_frente(p,F,q['cabelo'],q['t']*2.2);_=galo(p,F,q.get('galo',1.)) if F.get('galo') else None;p.w=None;c.save();c.translate(q['giro']*34,q['inclina']*12);chapeu(p,F);_=fone(p) if F.get('fone') else None;c.restore()
         def pf():c.save();c.translate(0,q['inclina']*10);perfil_frente(p,F,q['piscar'],q['olhar'],q['cabelo'],q['t']*2.2,q['boca'],q['sorriso'],q['palp'],q['sob_alt'],q['sob_ang'],q['larg'],q['lagrima']);chapeu(p,F,True);c.restore()
         if fp_<1:tq()
         if fp_>0:c.saveLayerAlpha(None,int(255*fp_));pf();c.restore()
