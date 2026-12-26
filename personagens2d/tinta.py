@@ -3,14 +3,16 @@ import skia,numpy as np
 TINTA=(22,16,14)
 def cor(c,a=255):return skia.Color(int(c[0]),int(c[1]),int(c[2]),int(a))
 def mix(a,b,t):return tuple(np.array(a)*(1-t)+np.array(b)*t)
+_PS={}
+def _pesos(n):# pesos da curva de Catmull-Rom, calculados uma vez por numero de passos
+    if n not in _PS:t=np.linspace(0,1,n,endpoint=False);_PS[n]=.5*np.stack([-t+2*t**2-t**3,2-5*t**2+3*t**3,t+4*t**2-3*t**3,-t**2+t**3],1)
+    return _PS[n]
 def curva(P,fecha=False,n=10):
     P=np.asarray(P,float)
     if fecha:Q=np.vstack([P[-1],P,P[0],P[1]])
     else:Q=np.vstack([2*P[0]-P[1],P,2*P[-1]-P[-2]])
-    t=np.linspace(0,1,n,endpoint=False)[:,None];o=[]
-    for i in range(1,len(Q)-2):
-        a,b,c,d=Q[i-1],Q[i],Q[i+1],Q[i+2];o.append(.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t**2+(-a+3*b-3*c+d)*t**3))
-    o=np.vstack(o);return o if fecha else np.vstack([o,Q[-2]])
+    m=len(Q)-3;G=Q[np.arange(m)[:,None]+np.arange(4)];o=np.einsum('nk,mkd->mnd',_pesos(n),G).reshape(-1,2)
+    return o if fecha else np.vstack([o,Q[-2]])
 MOLDE=[None]# deformacao suave aplicada a tudo que a cabeca desenha: da a cada pessoa o seu formato de rosto
 def ponto(x,y):
     if MOLDE[0] is None:return float(x),float(y)
@@ -20,9 +22,7 @@ class sem_molde:
     def __exit__(s,*a):MOLDE[0]=s.v
 def caminho(p,fecha=True):
     if MOLDE[0] is not None:p=MOLDE[0](np.asarray(p,float))
-    k=skia.Path();k.moveTo(*map(float,p[0]));[k.lineTo(float(a),float(b)) for a,b in p[1:]]
-    if fecha:k.close()
-    return k
+    k=skia.Path();k.addPoly([skia.Point(a,b) for a,b in np.asarray(p,float).tolist()],bool(fecha));return k
 _T=np.random.default_rng(77).normal(0,1,(997,128))
 def ruido(S,k,passo=22.):
     return np.interp((S/passo)%127,np.arange(128),_T[k%997])

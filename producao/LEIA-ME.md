@@ -28,3 +28,20 @@ Se mudar o desenho, apague os `quadros/*.jpg`: quadro que já existe não é ref
 - `personagens2d/estudio.py`: câmera com camadas, Vale de Elá de dia, sombra e luz, poeira, placas e legenda palavra por palavra.
 - `personagens2d/som.py`: tratamento de voz, boca a partir do som, efeitos e música. Tudo por síntese, sem material de terceiros.
 - Acessórios novos: objeto `celular`, `galo` na testa e `fone` de atendente (na ficha do personagem: `'galo':1`, `'fone':1`).
+
+## Lote de episódios (`lote-01`)
+
+Os episódios 01 e 03 a 10 ficam em `lote-01/`, um arquivo pequeno por episódio, e dividem as mesmas 8 gravações.
+
+1. Vozes: `python narracao/vozes.py producao/lote-01 <voz>` (uma chamada por voz, serve para todos os episódios).
+2. Achar cada fala na gravação: `python narracao/alinha.py producao/lote-01`. Cria os `falas-<voz>.json`.
+3. Ver todas as cenas de um episódio numa imagem: `python 04-moises.py folha saida.png`. Um instante: `python 04-moises.py ver mar+.5,pedra saida.png`.
+4. Vídeo pronto, com som: `python 04-moises.py tudo` (4 a 6 minutos).
+5. Conferir: `python producao/confere.py pasta_das_folhas video.mp4 ...`
+
+Quem faz o quê: `personagens2d/filme.py` (cenas, câmera, boca, som e vídeo), `cenarios.py` (10 lugares) e `objetos.py` (os objetos das piadas).
+
+## Publicação
+
+- `legendas-tiktok.json`: legenda de cada vídeo.
+- `agenda.py`: agenda no Buffer, no TikTok @luzdapalavraamem, às 11h, 16h e 19h. O plano gratuito aceita 10 posts na fila. A chave nunca vai para arquivo.

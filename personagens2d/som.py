@@ -26,10 +26,14 @@ def piu(d=.5):return .16*tom(lambda t:2500+700*np.sin(2*np.pi*11*t),d,.3)
 def dig():return .22*(tom(1209,.09,.2)+tom(697,.09,.2))
 def beliscada(f,d=.4):# pizzicato
     return tom(f,d,.11,(1,.55,.3,.16,.08))+.05*filtra(ruido(d),900,4000)*env(int(d*R),.001,.012)
-def musica(d,bpm=118):
-    """marchinha de pizzicato em la menor, com tuba e estalos"""
-    o=np.zeros(int((d+2)*R));b=60/bpm;N=lambda m:440*2**((m-69)/12);C=[(45,(57,60,64)),(45,(57,60,64)),(40,(56,59,64)),(45,(57,60,64)),(41,(57,60,65)),(45,(57,60,64)),(40,(56,59,62)),(45,(57,60,64))]
-    M=[76,None,72,71,69,None,72,None,71,68,64,None,69,None,None,None,77,None,76,74,72,None,71,69,68,None,71,None,69,None,64,None]
+MUS=dict(# acordes (baixo, triade) e melodia de 32 notas
+ marcha=([(45,(57,60,64)),(45,(57,60,64)),(40,(56,59,64)),(45,(57,60,64)),(41,(57,60,65)),(45,(57,60,64)),(40,(56,59,62)),(45,(57,60,64))],[76,None,72,71,69,None,72,None,71,68,64,None,69,None,None,None,77,None,76,74,72,None,71,69,68,None,71,None,69,None,64,None]),
+ alegre=([(48,(60,64,67)),(43,(59,62,67)),(45,(60,64,69)),(41,(60,65,69)),(48,(60,64,67)),(43,(59,62,67)),(41,(60,65,69)),(43,(59,62,65))],[72,None,76,79,None,76,74,None,72,None,76,81,79,None,None,None,77,None,76,74,72,None,71,72,74,None,71,None,67,None,None,None]),
+ deserto=([(45,(57,61,64)),(45,(57,61,64)),(46,(58,62,65)),(45,(57,61,64)),(46,(58,62,65)),(43,(58,62,67)),(46,(58,62,65)),(45,(57,61,64))],[69,70,73,None,74,73,70,None,69,None,70,73,70,69,None,None,76,77,76,None,74,73,74,None,73,70,69,None,69,None,None,None]),
+ malandra=([(43,(58,62,65)),(48,(58,63,67)),(43,(58,62,65)),(43,(58,62,65)),(48,(60,63,67)),(43,(58,62,65)),(50,(57,60,66)),(43,(58,62,67))],[None,74,77,74,None,72,70,None,67,None,None,70,72,70,67,None,None,75,79,75,None,74,72,None,74,None,69,None,67,None,None,None]))
+def musica(d,bpm=118,estilo='marcha',tom_=0):
+    """fundo leve de pizzicato com tuba e estalos"""
+    o=np.zeros(int((d+2)*R));b=60/bpm;N=lambda m:440*2**((m+tom_-69)/12);C,M=MUS[estilo]
     def poe(x,t,g):
         i=int(t*R)
         if i<len(o):x=x[:len(o)-i];o[i:i+len(x)]+=g*x
@@ -42,6 +46,23 @@ def musica(d,bpm=118):
             if m:poe(beliscada(N(m),.5),t+j*b/2,.24)
         k+=1
     return o[:int(d*R)]
+# ---- mais efeitos
+def agua(d=1.2,a=300,b=2200):x=filtra(ruido(d),a,b);n=len(x);return .45*x/np.abs(x).max()*np.minimum(1,np.arange(n)/(.05*R))*np.exp(-np.arange(n)/R/(d*.45))
+def ondas(d=2.):x=filtra(ruido(d),200,1400);t=T(d);return .22*x/np.abs(x).max()*(.55+.45*np.sin(2*np.pi*.45*t[:len(x)]))
+def sapo(d=.28):t=T(d);return .5*np.sin(2*np.pi*165*t+3*np.sin(2*np.pi*33*t))*(np.sin(2*np.pi*36*t)>-.2)*env(len(t),.01,.14)
+def tesoura():return .35*filtra(ruido(.09),3200)*env(int(.09*R),.002,.03)+np.pad(.25*tom(3900,.05,.015),(0,int(.09*R)-int(.05*R)))
+def tesouras(n=4,v=.17):o=np.zeros(int((n*v+.2)*R));[o.__setitem__(slice(int(i*v*R),int(i*v*R)+len(z)),o[int(i*v*R):int(i*v*R)+len(z)]+z) for i in range(n) for z in[tesoura()]];return o
+def madeira(d=.5):x=filtra(ruido(d),180,2600)*env(int(d*R),.001,.05);return .9*x+.6*tom(150,d,.08,(1,.6,.4))+np.roll(x,int(.06*R))*.5
+def roer(d=1.):t=T(d);return .28*filtra(ruido(d),1500,5000)*(np.sin(2*np.pi*13*t)>.35)
+def bica(n=6,v=.09):o=np.zeros(int((n*v+.15)*R));[o.__setitem__(slice(int(i*v*R),int(i*v*R)+int(.08*R)),.7*tom(820,.08,.02,(1,.5,.3))) for i in range(n)];return o
+def erro():return .28*np.r_[tom(330,.16,.3,(1,0,.4,0,.25)),tom(247,.34,.3,(1,0,.4,0,.25))]
+def plim():return .3*np.r_[tom(1046,.1,.2,(1,.3)),tom(1568,.5,.25,(1,.3))]
+def brilho():return sum(np.pad(.12*tom(f,.6,.2,(1,.4)),(int(i*.07*R),int((5-i)*.07*R))) for i,f in enumerate((1318,1568,1976,2349,2637)))
+def enxame(d=1.5):t=T(d);return .16*sum(np.sign(np.sin(2*np.pi*f*t+np.sin(2*np.pi*7*t))) for f in(178,193,211))*np.sin(np.pi*np.linspace(0,1,len(t)))**.5
+def cobra(d=.7):return .3*filtra(ruido(d),4200)*np.sin(np.pi*np.linspace(0,1,int(d*R)))
+def triste():return .3*np.concatenate([tom(f,.28 if i<3 else .8,.4,(1,.5,.35,.2)) for i,f in enumerate((311,293,277,261))])
+def tambor():return .8*tom(lambda t:90+60*np.exp(-t*30),.5,.16)
+def raspa(d=.3):return .3*filtra(ruido(d),900,3600)*np.sin(np.pi*np.linspace(0,1,int(d*R)))
 def ff(x,f,r0=R):
     p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(r0),'-ac','1','-i','-','-af',f,'-ar',str(R),'-ac','1','-f','f32le','-'],input=np.asarray(x,np.float32).tobytes(),capture_output=True,check=True);return np.frombuffer(p.stdout,np.float32).astype(float)
 def le(p):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ar',str(R),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
@@ -57,6 +78,22 @@ def fala(x,partes,vel=1.,semi=0.,extra=''):
             o+=b-a
         return o/vel
     return np.tanh(y*1.1)/1.1,t
+def partes(x,a,b,pausa=.16):
+    """tira os silencios longos de dentro de uma fala: devolve os trechos com som"""
+    y=x[int(a*R):int(b*R)];h=R//100;e=np.sqrt(np.convolve(y**2,np.ones(h*2)/(h*2),'same'))[::h];lim=max(.004,np.percentile(e,92)*.05);v=e>lim;o=[];i=0
+    if not v.any():return[(a,b)]
+    L=[]
+    while i<len(v):
+        if v[i]:
+            j=i
+            while j<len(v) and v[j]:j+=1
+            L.append([i,j]);i=j
+        else:i+=1
+    M=[L[0]]
+    for z in L[1:]:
+        if z[0]-M[-1][1]<pausa*100+4:M[-1][1]=z[1]
+        else:M.append(z)
+    M=[z for z in M if z[1]-z[0]>4] or M;n=len(M);return[(a+max(0,z[0]*.01-(.03 if i==0 else pausa/2)),a+min(b-a,z[1]*.01+(.05 if i==n-1 else pausa/2))) for i,z in enumerate(M)]
 def boca(y,fps=30):
     """abertura e largura da boca, quadro a quadro, a partir do som"""
     n=R//fps;o=[]

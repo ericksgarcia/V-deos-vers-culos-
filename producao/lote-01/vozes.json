@@ -1,0 +1,615 @@
+{
+ "modelo": "gemini-3.8-flash-tts",
+ "vozes": {
+  "comico": {
+   "voz": "pt-br-storyteller-4",
+   "falas": [
+    [
+     "01m1",
+     "Eu me empolguei.",
+     "sheepish, guilty, comedic"
+    ],
+    [
+     "01m2",
+     "E você, trouxe o quê?",
+     "curious, playful"
+    ],
+    [
+     "01m3",
+     "E o meu era OURO!",
+     "crying like a big baby, comedic"
+    ],
+    [
+     "01m4",
+     "Já volto!",
+     "determined, excited, running off"
+    ],
+    [
+     "01m5",
+     "Eu me empolguei de novo.",
+     "sheepish, guilty, muffled, comedic"
+    ],
+    [
+     "03a1",
+     "Só cliquei em aceitar.",
+     "mouth full, innocent, comedic"
+    ],
+    [
+     "03a2",
+     "Ah, mas quem lê isso tudo?",
+     "dismissive, smug"
+    ],
+    [
+     "03a3",
+     "Foi ELA que clicou!",
+     "panicked, blaming someone else"
+    ],
+    [
+     "03a4",
+     "Eva... <short pause> que roupa é essa?",
+     "confused, slowly realizing"
+    ],
+    [
+     "03a5",
+     "Agora eu leio TUDO.",
+     "sad, defeated, comedic"
+    ],
+    [
+     "05s1",
+     "Só as pontinhas, tá?",
+     "relaxed, trusting, naive tough guy"
+    ],
+    [
+     "05s2",
+     "Ela só me enganou três vezes.",
+     "sleepy, smiling, almost snoring"
+    ],
+    [
+     "05s3",
+     "<gasp> CADÊ?!",
+     "shocked shouting, voice cracking"
+    ],
+    [
+     "05s4",
+     "Amor... era a pontinha de CIMA?",
+     "on the verge of tears, comedic"
+    ],
+    [
+     "05s5",
+     "Essa porta... tá... PESADA!",
+     "straining with huge physical effort, out of breath"
+    ],
+    [
+     "05s6",
+     "Eu carregava PORTÕES!",
+     "sobbing, comedic, wounded pride"
+    ],
+    [
+     "09j1",
+     "Uma estrela. O quarto me ENGOLIU!",
+     "outraged customer recording a review"
+    ],
+    [
+     "09j2",
+     "Oi? <short pause> Recepção?",
+     "scared, calling out in the dark"
+    ],
+    [
+     "09j3",
+     "O anúncio dizia vista pro mar.",
+     "annoyed, sarcastic"
+    ],
+    [
+     "09j4",
+     "Era. Por dentro.",
+     "dry, deadpan"
+    ],
+    [
+     "09j5",
+     "Café da manhã? Eu ERA o café!",
+     "indignant, comedic"
+    ],
+    [
+     "09j6",
+     "Senhor, eu vou pra Nínive! Eu VOU!",
+     "sincere, pleading, emotional prayer"
+    ],
+    [
+     "09j7",
+     "EU que dei azia?!",
+     "deeply offended, shouting"
+    ],
+    [
+     "09j8",
+     "Nínive! Tô indo! A PÉ!",
+     "shouting while running away in panic"
+    ]
+   ]
+  },
+  "nobre": {
+   "voz": "pt-br-storyteller-2",
+   "falas": [
+    [
+     "01g1",
+     "OURO?! O limite era TRINTA reais!",
+     "shocked, outraged, comedic shouting"
+    ],
+    [
+     "01g2",
+     "Eu trouxe incenso, gente!",
+     "embarrassed, whining"
+    ],
+    [
+     "01g3",
+     "Isso é de comer?",
+     "genuinely confused, sniffing something"
+    ],
+    [
+     "06r1",
+     "Corta o carregador NO MEIO!",
+     "booming solemn king, theatrical"
+    ],
+    [
+     "06r2",
+     "Dois filhos. Um carregador.",
+     "solemn judge, dramatic"
+    ],
+    [
+     "06r3",
+     "Parem tudo.",
+     "calm, commanding, solemn"
+    ],
+    [
+     "06r4",
+     "Quem ama, não corta.",
+     "wise, warm, solemn"
+    ],
+    [
+     "06r5",
+     "Não.",
+     "dry, flat, instantly"
+    ],
+    [
+     "06r6",
+     "Esse aqui sumiu do MEU quarto.",
+     "suspicious, accusing"
+    ],
+    [
+     "06r7",
+     "NÃO! Pode levar! Tadinho do fio!",
+     "crying desperately, comedic, voice cracking"
+    ],
+    [
+     "08f1",
+     "Está tudo sob controle.",
+     "fake calm politician"
+    ],
+    [
+     "08f2",
+     "É decoração.",
+     "fake calm, denying the obvious"
+    ],
+    [
+     "08f3",
+     "Tá bom, eu DEIXO!",
+     "giving up, annoyed"
+    ],
+    [
+     "08f4",
+     "Mudei de ideia.",
+     "smug, quick"
+    ],
+    [
+     "08f5",
+     "Tudo sob... <short pause> quem apagou a luz?",
+     "fake calm turning into fear"
+    ],
+    [
+     "08f6",
+     "Pode ir! E LEVA os sapos!",
+     "desperate shouting"
+    ],
+    [
+     "10p1",
+     "Quarto naufrágio! Já tenho CARTÃO fidelidade!",
+     "cheerful, breathless, soaked, comedic"
+    ],
+    [
+     "10p2",
+     "Eu avisei! Falei pra não sair do porto!",
+     "I told you so, scolding, comedic"
+    ],
+    [
+     "10p3",
+     "Quatorze dias de garoa.",
+     "dry, sarcastic"
+    ],
+    [
+     "10p4",
+     "Cheguei em cima de uma TÁBUA.",
+     "indignant, comedic"
+    ],
+    [
+     "10p5",
+     "Mas chegou todo mundo vivo. Todo mundo.",
+     "sincere, moved, grateful, warm"
+    ],
+    [
+     "10p6",
+     "Vou acender a fogueira e já penso.",
+     "relaxed, casual"
+    ],
+    [
+     "10p7",
+     "Meia estrela.",
+     "completely calm, deadpan"
+    ],
+    [
+     "10p8",
+     "Tem outro navio saindo?",
+     "cheerful, casual, innocent"
+    ]
+   ]
+  },
+  "velho": {
+   "voz": "pt-br-csagent-9",
+   "falas": [
+    [
+     "04m1",
+     "Em frente é o MAR!",
+     "panicked old man shouting, comedic"
+    ],
+    [
+     "04m2",
+     "Ó! Água! Tá vendo?",
+     "irritated, explaining to a machine"
+    ],
+    [
+     "04m3",
+     "Eu sei o caminho!",
+     "stubborn, proud"
+    ],
+    [
+     "04m4",
+     "Eu falei que sabia!",
+     "triumphant, running, out of breath"
+    ],
+    [
+     "04m5",
+     "Conheço um atalho.",
+     "overconfident, smug"
+    ],
+    [
+     "04m6",
+     "Era ida e VOLTA, Miriã!",
+     "dead serious, defending himself, comedic"
+    ],
+    [
+     "07n1",
+     "QUEM trouxe os CUPINS?!",
+     "furious old father shouting, comedic"
+    ],
+    [
+     "07n2",
+     "E cadê os dois?",
+     "suspicious, investigating"
+    ],
+    [
+     "07n3",
+     "Vou pedir ajuda no grupo!",
+     "urgent, having an idea"
+    ],
+    [
+     "07n4",
+     "O bicho-preguiça só VISUALIZOU!",
+     "outraged, comedic"
+    ],
+    [
+     "07n5",
+     "Prego! Tábua! ALGUÉM!",
+     "desperate shouting"
+    ],
+    [
+     "07n6",
+     "Castores! Meus heróis!",
+     "relieved, moved, tender"
+    ],
+    [
+     "07n7",
+     "QUEM trouxe os PICA-PAUS?!",
+     "furious old father shouting, voice cracking, comedic"
+    ],
+    [
+     "08m1",
+     "Deixa o povo ir?",
+     "patient, calm, polite, a bit tired"
+    ],
+    [
+     "08m2",
+     "Os sapos ficam.",
+     "calm, dry, deadpan"
+    ]
+   ]
+  },
+  "esperto": {
+   "voz": "pt-br-training-10",
+   "falas": [
+    [
+     "01b1",
+     "Mirra.",
+     "embarrassed whisper"
+    ],
+    [
+     "01b2",
+     "A vendedora falou que tá na MODA!",
+     "defensive, offended, comedic"
+    ],
+    [
+     "01p1",
+     "Cheguei! Trouxe FRALDA!",
+     "out of breath, cheerful, shouting"
+    ],
+    [
+     "03c1",
+     "Parabéns! <short pause> Você foi sorteado!",
+     "sleazy whispering scammer, hissing"
+    ],
+    [
+     "03j1",
+     "Sessão expirada.",
+     "cold, solemn, robotic guard"
+    ],
+    [
+     "07s1",
+     "O senhor falou dois de cada!",
+     "defensive, nervous"
+    ],
+    [
+     "07s2",
+     "Eram... <short pause> dois.",
+     "guilty, scared, trailing off"
+    ],
+    [
+     "07s3",
+     "Pai! Tá entrando ÁGUA!",
+     "panicked shouting"
+    ],
+    [
+     "07s4",
+     "Pai... eles roem madeira também.",
+     "worried whisper"
+    ],
+    [
+     "07s5",
+     "Resolvi! Chamei quem COME cupim!",
+     "proud, excited"
+    ],
+    [
+     "08s1",
+     "Ao vivo do Egito: tem GENTE.",
+     "deep croaky frog voice, serious news anchor"
+    ],
+    [
+     "09x1",
+     "O hóspede me deu azia. Três NOITES.",
+     "deep, offended hotel owner, slow"
+    ],
+    [
+     "09x2",
+     "Volte sempre! A próxima é GRÁTIS!",
+     "overly friendly salesman, slightly menacing, deep"
+    ],
+    [
+     "10c1",
+     "A gente devia ter te ouvido.",
+     "exhausted, ashamed soldier"
+    ],
+    [
+     "10c2",
+     "O piloto disse que era só uma garoa.",
+     "embarrassed excuse"
+    ],
+    [
+     "10c3",
+     "E o transporte?",
+     "curious, shy"
+    ],
+    [
+     "10c4",
+     "Então... cinco estrelas?",
+     "hopeful, smiling"
+    ],
+    [
+     "10c5",
+     "Uma COBRA! Na sua MÃO!",
+     "terrified scream, comedic"
+    ],
+    [
+     "10c6",
+     "NÃÃÃO!",
+     "long desperate scream, comedic"
+    ]
+   ]
+  },
+  "esposa": {
+   "voz": "pt-br-training-2",
+   "falas": [
+    [
+     "01v1",
+     "Que lindo, gente. Amei tudo.",
+     "warm, tender, sincere young mother"
+    ],
+    [
+     "01v2",
+     "José... <short pause> e a fralda?",
+     "whispering, worried, comedic"
+    ],
+    [
+     "03e1",
+     "Adão, você LEU os termos?",
+     "angry wife, comedic"
+    ],
+    [
+     "03e2",
+     "Tinha UMA regra!",
+     "exasperated, shouting"
+    ],
+    [
+     "03e3",
+     "A cobra que mandou o link!",
+     "defensive, shouting"
+    ],
+    [
+     "03e4",
+     "Adão, você LEU?",
+     "angry wife again, exasperated, comedic"
+    ],
+    [
+     "04i1",
+     "Pergunta pra alguém, homem!",
+     "impatient sister, comedic"
+    ],
+    [
+     "04i2",
+     "Essa pedra. <short pause> De NOVO.",
+     "tired, dry, furious"
+    ],
+    [
+     "04i3",
+     "Dá esse celular aqui!",
+     "angry, grabbing something"
+    ],
+    [
+     "04i4",
+     "QUARENTA ANOS por causa de PEDÁGIO?!",
+     "exploding with rage, comedic shouting"
+    ]
+   ]
+  },
+  "radialista": {
+   "voz": "pt-br-podcaster-4",
+   "falas": [
+    [
+     "05d1",
+     "Só as pontinhas.",
+     "sweet, fake, sly"
+    ],
+    [
+     "05d2",
+     "Prontinho! Amei!",
+     "bubbly hairdresser"
+    ],
+    [
+     "05d3",
+     "Cresce rapidinho!",
+     "bubbly, dismissive, cheerful"
+    ],
+    [
+     "06q1",
+     "Salomão! Esse carregador é MEU!",
+     "furious queen storming in"
+    ],
+    [
+     "06q2",
+     "Então corta no MEIO!",
+     "furious, theatrical"
+    ],
+    [
+     "08r1",
+     "Ao vivo do Egito: tem SAPO!",
+     "frantic live TV reporter, shouting over chaos"
+    ],
+    [
+     "08r2",
+     "MUITO sapo!",
+     "horrified, comedic"
+    ],
+    [
+     "08r3",
+     "Faraó! Uma palavrinha!",
+     "reporter chasing a politician, out of breath"
+    ],
+    [
+     "08r4",
+     "Tem um na sua coroa.",
+     "dry, pointing out the obvious"
+    ],
+    [
+     "08r5",
+     "Gafanhoto! CORRE, produção!",
+     "screaming in panic, running"
+    ],
+    [
+     "08r6",
+     "Tchau! Me demito!",
+     "shouting while running away, relieved"
+    ]
+   ]
+  },
+  "crianca": {
+   "voz": "pt-br-training-7",
+   "falas": [
+    [
+     "05n1",
+     "Licença, tio.",
+     "high pitch, polite little kid"
+    ],
+    [
+     "06k1",
+     "É MEU!",
+     "high pitch, screaming spoiled little kid"
+    ],
+    [
+     "06k2",
+     "Pode cortar!",
+     "high pitch, very excited little kid"
+    ],
+    [
+     "06a1",
+     "É meu!",
+     "high pitch, angry little girl"
+    ],
+    [
+     "06a2",
+     "Não! Dá pra ele! Tadinho do fio!",
+     "high pitch, crying dramatically, little girl"
+    ],
+    [
+     "06a3",
+     "Então é meu?",
+     "high pitch, suddenly happy, hopeful"
+    ]
+   ]
+  },
+  "maquina": {
+   "voz": "pt-br-csagent-5",
+   "falas": [
+    [
+     "03t1",
+     "Aceitar cookies?",
+     "cheerful automated computer voice"
+    ],
+    [
+     "04g1",
+     "Siga em frente.",
+     "calm flat GPS voice"
+    ],
+    [
+     "04g2",
+     "Siga em frente.",
+     "calm flat GPS voice, identical"
+    ],
+    [
+     "04g3",
+     "Rota mais rápida encontrada.",
+     "calm cheerful GPS voice"
+    ],
+    [
+     "04g4",
+     "Destino a onze dias.",
+     "calm flat GPS voice"
+    ]
+   ]
+  }
+ }
+}

@@ -2,6 +2,7 @@
 import os
 from movimentos import *
 from personagens import *
+from rig import LUZ
 AQ=os.path.dirname(os.path.abspath(__file__));W,H=1080,1920;YH=-150.
 _tf=skia.Typeface.MakeFromFile(AQ+'/fonte/Baloo2-ExtraBold.ttf')
 LIN=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)
@@ -52,14 +53,24 @@ def vale():
     return[(camada(-1400,-2700,1400,200,ceu,1.),.06),(camada(-1700,-520,1700,60,longe,1.4),.22),(camada(-1900,-560,1900,80,meio,1.7),.55),(camada(-1600,-153,3400,900,chao,1.5),1.)]
 def fundo(c,cam,L):
     for(im,x,y,e_),p in L:c.save();cam.poe(c,p);c.drawImageRect(im,skia.Rect.MakeXYWH(x,y,im.width()/e_,im.height()/e_),LIN);c.restore()
-def ator(c,cam,x,q,F,y=0,e_=1.,sem=1,luz=1,sombra=True,ar=0.):
+def ator(c,cam,x,q,F,y=0,e_=1.,sem=1,luz=1,sombra=True,ar=0.,esp=False):
     """personagem com sombra no chao e luz do sol no contorno"""
     ex=F.get('escala',(1,1))[0]
     if sombra:
-        c.save();cam.poe(c);k=1/(1+ar/160);w=92*ex*e_*k*(1 if abs(q['rot'])<40 else 2.6);X=x+q['x']*ex+(0 if abs(q['rot'])<40 else -235*ex);c.drawOval(skia.Rect.MakeLTRB(X-w,-9*k,X+w,13*k),skia.Paint(AntiAlias=True,Color=cor((74,44,40),150*k),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,4)));c.restore()
-    s=skia.Surface(W,H);d=s.getCanvas();cam.poe(d);d.translate(x,y);d.scale(e_,e_);desenhar(d,q,F,sem);im=s.makeImageSnapshot();c.drawImage(im,0,0)
-    if luz:
-        B=skia.Surface(W,H);b=B.getCanvas();z=cam.z*e_;b.drawImage(im,0,0,skia.SamplingOptions(),skia.Paint(ColorFilter=skia.ColorFilters.Blend(cor((255,214,140)),skia.BlendMode.kSrcIn)));b.drawImage(im,-5*z,4*z,skia.SamplingOptions(),skia.Paint(BlendMode=skia.BlendMode.kDstOut,ImageFilter=skia.ImageFilters.Blur(1.6*z,1.6*z)));c.drawImage(B.makeImageSnapshot(),0,0,skia.SamplingOptions(),skia.Paint(BlendMode=skia.BlendMode.kPlus,Alpha=95))
+        c.save();cam.poe(c);k=1/(1+ar/160);w=92*ex*e_*k*(1 if abs(q['rot'])<40 else 2.6);X=x+(-1 if esp else 1)*q['x']*ex+(0 if abs(q['rot'])<40 else -235*ex);c.drawOval(skia.Rect.MakeLTRB(X-w,-9*k,X+w,13*k),skia.Paint(AntiAlias=True,Color=cor((74,44,40),150*k),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,4)));c.restore()
+    s=skia.Surface(W,H);d=s.getCanvas();cam.poe(d);d.translate(x,y);d.scale(-e_ if esp else e_,e_);desenhar(d,q,F,sem,luz=None);acende(c,s.makeImageSnapshot(),cam.z*e_*F.get('escala',(1,1))[1],cam.z*e_,luz)
+def acende(c,im,z,zc,luz=1):
+    """volume, brilho e contorno de sol sobre o desenho pronto. Os desfoques sao feitos em tamanho reduzido: mesmo resultado, muito mais rapido"""
+    B=skia.BlendMode;dx,dy=LUZ['dir'];S=skia.Surface(W,H);s=S.getCanvas();s.drawImage(im,0,0)
+    def faixa(k,ox,oy,b,co):
+        P=skia.Surface(W//k,H//k);p=P.getCanvas();r=skia.Rect.MakeWH(W/k,H/k);p.drawImageRect(im,r,LIN,skia.Paint(ColorFilter=skia.ColorFilters.Blend(cor(co),B.kSrcIn)))
+        m=P.makeImageSnapshot();p.drawImage(m,ox/k,oy/k,LIN,skia.Paint(BlendMode=B.kDstOut,ImageFilter=skia.ImageFilters.Blur(b/k,b/k)));return P.makeImageSnapshot()
+    T=skia.Rect.MakeWH(W,H);s.drawImageRect(faixa(4,24*dx*z,24*dy*z,13*z,LUZ['sombra']),T,LIN,skia.Paint(BlendMode=B.kSrcATop,Alpha=int(LUZ['fs'])))
+    s.drawImageRect(faixa(2,-6*dx*z,-6*dy*z,3*z,LUZ['brilho']),T,LIN,skia.Paint(BlendMode=B.kSoftLight,Alpha=int(LUZ['fb'])))
+    if luz:s.drawImageRect(faixa(2,-5*zc,4*zc,1.6*zc,SOL[0]),T,LIN,skia.Paint(BlendMode=B.kPlus,Alpha=SOL[1]))
+    if luz:s.drawImage(im,0,0,skia.SamplingOptions(),skia.Paint(BlendMode=B.kDstIn))
+    c.drawImage(S.makeImageSnapshot(),0,0)
+SOL=[(255,214,140),95]
 def poeira(c,cam,x,y,t,k=1.,sem=0,n=9):
     """nuvem de poeira que abre e some; t de 0 a 1"""
     if not 0<=t<1:return
